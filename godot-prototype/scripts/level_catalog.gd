@@ -59,6 +59,8 @@ func _init() -> void:
 			continue
 		entry["engine"] = record.engine
 		entry["content_path"] = path
+		if record.has("runner_path"):
+			entry["runner_path"] = record.runner_path
 		if record.has("skin_path"):
 			entry["skin_path"] = record.skin_path
 		entry["description"] = record.get("description", entry.description)
@@ -97,7 +99,7 @@ func runner_for(id: String) -> String:
 	if not _new_levels.has(id) and not entry.get("was_playable", false):
 		return ""
 	var engine: String = entry.get("engine", "")
-	var path: String = RUNNERS.get(engine, "")
+	var path: String = entry.get("runner_path", RUNNERS.get(engine, ""))
 	if path.is_empty() or not ResourceLoader.exists(path, "PackedScene"):
 		return ""
 	if _new_levels.has(id):

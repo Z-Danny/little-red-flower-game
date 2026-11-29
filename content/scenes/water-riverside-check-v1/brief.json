@@ -1,7 +1,9 @@
 {
   "style": "paperbook",
-  "scene": "TODO 场景、时间、机位、空间关系和各隐患的可见判据",
-  "characters": "TODO 人物身份、服装、表情及站位",
-  "safetySources": [],
-  "sourceReview": "not_run"
+  "scene": "高处俯视，步道和河水间有护栏、湿滑岸坡和禁入标识。",
+  "characters": "红衣少年翻栏，两人在湿滑岸沿推搡，黄衣少年越过禁入牌，巡护员在步道上呼喊。",
+  "safetySources": [
+    "https://jw.beijing.gov.cn/xxgk/2024zcwj/2024qtwj/202407/t20240722_3756487.html"
+  ],
+  "sourceReview": "已按北京市教委防溺水要求核对。"
 }

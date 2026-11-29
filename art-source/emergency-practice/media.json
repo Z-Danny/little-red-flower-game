@@ -1,0 +1,22 @@
+{
+  "imageGenerator": "OpenAI ImageGen",
+  "style": "9:16，中国城市公益应急教育纪实摄影，自然光、正常人体比例。",
+  "openingFrames": {
+    "faint": {"file":"faint.png","prompt":"高处斜视，一名灰衬衫男子仰卧在平坦步道，旁有路人，远处可见台阶和有车驶过的道路。"},
+    "airway": {"file":"airway.png","prompt":"中国家庭餐桌旁，灰衣父亲突然捂住喉咙，身旁的家人注意到他的求救手势。"},
+    "river": {"file":"../hunts/water-riverside-check-v1/paperbook/scene-original.png","prompt":"滨河公园安全演练，分开呈现翻越护栏、在湿滑岸沿打闹、越过禁入牌涉水，以及步道上的绿色制服巡护员。"}
+  },
+  "feedbackShots": {
+    "side": "灰衣成人侧卧，头侧向一边、手托脸、上侧膝盖屈曲支撑。",
+    "relief": "用气道关首帧编辑，同一家人、同一餐厅，父亲放下双手，恢复呼吸。",
+    "shore": "用岸上救援场景编辑，同一位水中演练人员握住救生圈，岸上人员留在护栏后。"
+  },
+  "props": "新生成的透明摄影道具图包含拳头、救生圈和薄毯，按透明通道分别裁取。路人从晕倒关的新首帧提取。",
+  "voice": {"provider":"MiniMax","model":"speech-2.8-hd","voice":"female-tianmei"},
+  "video": {
+    "runtime":"Godot Theora OGV",
+    "draft":"新生成的首帧和反馈画面加轻微镜头移动及配音，每段 5 秒。",
+    "requestedGeneration":"MiniMax-Hailuo-2.3, --first-frame",
+    "generationStatus":"新版首帧提交时视频日额度已用完，5/5；H3 返回 HTTP 402。"
+  }
+}

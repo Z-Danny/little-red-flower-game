@@ -3,7 +3,7 @@
   "seconds": 50,
   "markMs": 800,
   "revealMs": 5500,
-  "summary": "TODO 核实后的结算知识",
+  "summary": "在护栏内观察。发现有人落水，立即大声呼救并报警，儿童留在安全处。",
   "timeout": "fail",
   "id": "water-riverside-check-v1",
   "title": "河岸游玩找险",
@@ -11,23 +11,18 @@
   "targets": [
     {
       "id": "target-1",
-      "name": "TODO 目标名称",
-      "lesson": "TODO 经核实的知识"
+      "name": "翻越护栏",
+      "lesson": "留在护栏内的开放步道。"
     },
     {
       "id": "target-2",
-      "name": "TODO 目标名称",
-      "lesson": "TODO 经核实的知识"
+      "name": "湿滑岸沿推搡",
+      "lesson": "岸沿易滑，退到干燥步道再活动。"
     },
     {
       "id": "target-3",
-      "name": "TODO 目标名称",
-      "lesson": "TODO 经核实的知识"
-    },
-    {
-      "id": "target-4",
-      "name": "TODO 目标名称",
-      "lesson": "TODO 经核实的知识"
+      "name": "越过禁入牌涉水",
+      "lesson": "见禁止下水标识就停步。"
     }
   ]
 }

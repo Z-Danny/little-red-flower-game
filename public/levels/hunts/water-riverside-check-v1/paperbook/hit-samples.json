@@ -1,0 +1,32 @@
+{
+  "world": [
+    720,
+    1280
+  ],
+  "targets": {
+    "target-1": [
+      140,
+      386
+    ],
+    "target-2": [
+      591,
+      396
+    ],
+    "target-3": [
+      485,
+      656
+    ]
+  },
+  "background": [
+    373,
+    984
+  ],
+  "targetInteriorRadius": {
+    "target-1": 31.827660925679098,
+    "target-2": 34.40930106817051,
+    "target-3": 32.2490309931942
+  },
+  "backgroundRadius": 196.0,
+  "method": "max Euclidean distance to exterior of real object-mask; no bbox centers",
+  "visualStatus": "samples require browser/semantic confirmation"
+}

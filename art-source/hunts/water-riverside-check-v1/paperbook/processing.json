@@ -1,0 +1,120 @@
+{
+  "compilerVersion": 1,
+  "id": "water-riverside-check-v1",
+  "authorId": "water-riverside-check-v1",
+  "sourceSha256": "887e97312e6e2913f23cafad15a22473c2a1dbf422329f92ed9eac4bb9f9861b",
+  "sourceSize": [
+    720,
+    1280
+  ],
+  "world": [
+    720,
+    1280
+  ],
+  "inputHashes": {
+    "scene-original.png": "887e97312e6e2913f23cafad15a22473c2a1dbf422329f92ed9eac4bb9f9861b",
+    "mask-candidate.png": "fa779398c9316429d97396b21279df8db876018a5ec3a442a807df983bb2f86e",
+    "clean-candidate.png": "60affcee3ff1b436459d5b4a360f4338c95c9456f68229189d06e2a835a03284",
+    "ending.png": "91ad697fc23048ec6f8ac9c5ec9b258f93f2d2d8f29538db3e8d4ab18135e9e6"
+  },
+  "specSha256": "b2487b7a65a871b1d419440e59791c5f8770689c8d4942275f313f90445f2cb1",
+  "corrections": {
+    "targets": {},
+    "characters": {}
+  },
+  "targetPixels": {
+    "target-1": 11760,
+    "target-2": 22326,
+    "target-3": 11861
+  },
+  "hitPixels": {
+    "target-1": 11760,
+    "target-2": 22326,
+    "target-3": 11861
+  },
+  "familyBox": {
+    "x": 65,
+    "y": 562,
+    "w": 112,
+    "h": 392
+  },
+  "familyPixels": 26468,
+  "effectsPixels": {
+    "weather": 0,
+    "water": 0,
+    "sky": 0,
+    "fire": 0,
+    "smoke": 0
+  },
+  "unchangedOutsideAllowedRepair": true,
+  "hazardPixelsUnchanged": true,
+  "effectMasksExcludeTargetsAndCharacters": true,
+  "objectAndHitMasksIdentical": true,
+  "approval": "draft; semantic visual inspection and runtime tests pending",
+  "files": [
+    {
+      "path": "character-mask.png",
+      "sha256": "188f34759ab959d577941818c92ab7ceb54557b5264fad12c24ccf5eb6f5fc58"
+    },
+    {
+      "path": "clean.webp",
+      "sha256": "e8090f2ec4aafd160ec685162f83110ed02e9dd9f42bbc8d1bcf6aae9abc4b09"
+    },
+    {
+      "path": "ending.webp",
+      "sha256": "7d9cfc39240870f21bf49458bd58243832cc6d885785badc3c66dbb7911c3914"
+    },
+    {
+      "path": "family.png",
+      "sha256": "d9b500c2c321d9373c176a0a444501013864d036767048927b3f94c022e27677"
+    },
+    {
+      "path": "fire-mask.png",
+      "sha256": "4e62b270bf4c58a2f92e723650fe6b6c269cc4aa01e14e5a884bfb195d83f5b1"
+    },
+    {
+      "path": "hit-samples.json",
+      "sha256": "917fcabc908dca8699ebe82b44d3b5b16e8f2b5820b514b36ca6333b3039118e"
+    },
+    {
+      "path": "id-mask.png",
+      "sha256": "147bcb8ffc158b3aba3898ff231bba5bb12e09c8f5535ca1a3285c242c68373d"
+    },
+    {
+      "path": "object-mask.png",
+      "sha256": "147bcb8ffc158b3aba3898ff231bba5bb12e09c8f5535ca1a3285c242c68373d"
+    },
+    {
+      "path": "scene.webp",
+      "sha256": "a85ba14d67ab1e1971dc7b271abf5a74158e8634301cdbfcbc2fc66deefe89a0"
+    },
+    {
+      "path": "sky-mask.png",
+      "sha256": "4e62b270bf4c58a2f92e723650fe6b6c269cc4aa01e14e5a884bfb195d83f5b1"
+    },
+    {
+      "path": "smoke-mask.png",
+      "sha256": "4e62b270bf4c58a2f92e723650fe6b6c269cc4aa01e14e5a884bfb195d83f5b1"
+    },
+    {
+      "path": "target-1.png",
+      "sha256": "42458ac2f0f4cb50963df85f30e6fcebd2ef9f4c2344ae45bc41322777e9b0f7"
+    },
+    {
+      "path": "target-2.png",
+      "sha256": "08ea5edb3c1301949738bda821bc044040d1127f343ef8a875cc4879b986b225"
+    },
+    {
+      "path": "target-3.png",
+      "sha256": "b8010ac9b134934c6cf5e2b12bc023a8c49b5b3a10ef5da2e1ae6a271b086fc6"
+    },
+    {
+      "path": "water-mask.png",
+      "sha256": "4e62b270bf4c58a2f92e723650fe6b6c269cc4aa01e14e5a884bfb195d83f5b1"
+    },
+    {
+      "path": "weather-mask.png",
+      "sha256": "4e62b270bf4c58a2f92e723650fe6b6c269cc4aa01e14e5a884bfb195d83f5b1"
+    }
+  ]
+}

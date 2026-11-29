@@ -53,17 +53,18 @@
       "knowledge": "扭伤先停止活动，可隔布冷敷。无法负重或疼痛严重时及时就医。"
     },
     "first-aid-fainting": {
-      "engine": "safety-choices",
-      "content_path": "res://data/safety_choices_more.json",
-      "description": "根据有无反应、是否正常呼吸选择报警和后续行动。",
-      "knowledge": "发现无反应者立即呼救和拨打 120，观察呼吸并听调度指引。"
+      "engine": "scene-actions",
+      "runner_path": "res://scenes/emergency_practice.tscn",
+      "content_path": "res://data/emergency_practice.json",
+      "description": "靠近前，点出两处需要避开的地方",
+      "knowledge": "无反应时立即呼救、拨打120，判断有无正常呼吸。有正常呼吸且无创伤嫌疑，可侧卧保暖并持续观察。"
     },
     "first-aid-airway": {
       "engine": "scene-actions",
-      "content_path": "res://data/scene_actions_extra.json",
-      "skin_path": "res://data/scene_actions_extra_skin.json",
-      "description": "先观察能否说话和咳嗽，情况转重后立即模拟呼救。",
-      "knowledge": "还能有力咳嗽时鼓励继续咳嗽，留在身边观察。无法说话、有效咳嗽或呼吸时，立即求助并拨打 120。"
+      "runner_path": "res://scenes/emergency_practice.tscn",
+      "content_path": "res://data/emergency_practice.json",
+      "description": "饭桌旁传来响亮的咳嗽声",
+      "knowledge": "能有效咳嗽就鼓励咳嗽。成人严重梗阻立即呼救，最多五次拍背，仍无效再最多五次腹部冲击，交替进行。异物排出即停，失去反应转心肺复苏。儿童目击者先喊大人、拨120。"
     },
     "campus-canteen-check-v1": {
       "engine": "find-three",
@@ -144,10 +145,10 @@
     },
     "water-riverside-check-v1": {
       "engine": "scene-actions",
-      "content_path": "res://data/scene_actions_extra.json",
-      "skin_path": "res://data/scene_actions_extra_skin.json",
-      "description": "从护栏内喊工作人员，并用模拟手机报清落水位置。",
-      "knowledge": "看到有人落水，从安全处立刻呼救报警，说明位置。儿童不要翻栏、下水或手拉手施救。"
+      "runner_path": "res://scenes/emergency_practice.tscn",
+      "content_path": "res://data/emergency_practice.json",
+      "description": "有人落水！先移动自己的站位",
+      "knowledge": "孩子遇到落水者，在安全处呼救、报警，可投递浮具。下水或拉人链可能让更多人落水。"
     },
     "outdoor-sun-check-v1": {
       "engine": "scene-actions",

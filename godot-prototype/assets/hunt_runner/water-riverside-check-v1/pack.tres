@@ -1,0 +1,275 @@
+[gd_resource type="Resource" load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/water-riverside-check-v1/scene.webp" id="1"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/water-riverside-check-v1/clean.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/water-riverside-check-v1/ending.webp" id="3"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/water-riverside-check-v1/family.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/water-riverside-check-v1/id-mask.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/water-riverside-check-v1/target-1.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/water-riverside-check-v1/target-2.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/water-riverside-check-v1/target-3.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/water-riverside-check-v1/character-mask.png" id="9"]
+
+[resource]
+metadata/rules = {
+  "feedbackVersion": 2,
+  "seconds": 50,
+  "markMs": 800,
+  "revealMs": 5500,
+  "summary": "在护栏内观察。发现有人落水，立即大声呼救并报警，儿童留在安全处。",
+  "timeout": "fail",
+  "id": "water-riverside-check-v1",
+  "title": "河岸游玩找险",
+  "order": 42,
+  "targets": [
+    {
+      "id": "target-1",
+      "name": "翻越护栏",
+      "lesson": "留在护栏内的开放步道。"
+    },
+    {
+      "id": "target-2",
+      "name": "湿滑岸沿推搡",
+      "lesson": "岸沿易滑，退到干燥步道再活动。"
+    },
+    {
+      "id": "target-3",
+      "name": "越过禁入牌涉水",
+      "lesson": "见禁止下水标识就停步。"
+    }
+  ]
+}
+metadata/skin = {
+  "version": 1,
+  "width": 720,
+  "height": 1280,
+  "scene": "/levels/hunts/water-riverside-check-v1/paperbook/scene.webp",
+  "clean": "/levels/hunts/water-riverside-check-v1/paperbook/clean.webp",
+  "safe": "/levels/hunts/water-riverside-check-v1/paperbook/ending.webp",
+  "mask": "/levels/hunts/water-riverside-check-v1/paperbook/id-mask.png",
+  "family": "/levels/hunts/water-riverside-check-v1/paperbook/family.png",
+  "familyBox": {
+    "x": 65,
+    "y": 562,
+    "w": 112,
+    "h": 392
+  },
+  "targets": {
+    "target-1": {
+      "color": [
+        255,
+        0,
+        0
+      ],
+      "bounds": {
+        "x": 68,
+        "y": 340,
+        "w": 168,
+        "h": 212
+      },
+      "icon": "/levels/hunts/water-riverside-check-v1/paperbook/target-1.png"
+    },
+    "target-2": {
+      "color": [
+        0,
+        255,
+        0
+      ],
+      "bounds": {
+        "x": 410,
+        "y": 335,
+        "w": 242,
+        "h": 227
+      },
+      "icon": "/levels/hunts/water-riverside-check-v1/paperbook/target-2.png"
+    },
+    "target-3": {
+      "color": [
+        0,
+        0,
+        255
+      ],
+      "bounds": {
+        "x": 423,
+        "y": 591,
+        "w": 144,
+        "h": 222
+      },
+      "icon": "/levels/hunts/water-riverside-check-v1/paperbook/target-3.png"
+    }
+  },
+  "effects": {
+    "characterMask": "/levels/hunts/water-riverside-check-v1/paperbook/character-mask.png"
+  },
+  "criticalRegions": [
+    {
+      "x": 92,
+      "y": 572,
+      "w": 60,
+      "h": 61
+    },
+    {
+      "x": 98,
+      "y": 338,
+      "w": 45,
+      "h": 46
+    },
+    {
+      "x": 452,
+      "y": 355,
+      "w": 40,
+      "h": 41
+    },
+    {
+      "x": 563,
+      "y": 332,
+      "w": 40,
+      "h": 47
+    },
+    {
+      "x": 481,
+      "y": 588,
+      "w": 44,
+      "h": 45
+    }
+  ]
+}
+metadata/presentation = {
+  "location": "滨河公园",
+  "environment": "none",
+  "characters": "breathing",
+  "audio": "quiet_electric",
+  "timer": "pressure-bar",
+  "opening": "观察场景，圈出隐患。",
+  "reveal": "巡护员招呼游人回到步道。",
+  "completeTitle": "观察完成",
+  "pauseNote": "只观察、不触碰。红圈只表示识别，不代表完成现实处置。未命中也不证明其他位置安全。",
+  "endingNote": "在巡护员引导下，游人已经退回步道。",
+  "preview": "站在步道上观察三个危险行为。",
+  "warnings": [],
+  "celebration": false,
+  "clues": "on-demand"
+}
+metadata/performance = {
+  "version": 2,
+  "atmosphere": "indoor",
+  "sound": "quiet_electric",
+  "retreatDirection": -1,
+  "missCaption": "这里没有识别目标，隐患仍未找齐。",
+  "stages": [
+    {
+      "atMs": 0,
+      "breathMs": 2800,
+      "breathPx": 2,
+      "retractPx": 0,
+      "vignette": 0,
+      "bpm": 64,
+      "rainCount": 0,
+      "smokeCount": 0,
+      "smokeAlpha": 0,
+      "flameScale": 1
+    },
+    {
+      "atMs": 30000,
+      "breathMs": 2300,
+      "breathPx": 2.4,
+      "retractPx": 4,
+      "vignette": 0.06,
+      "bpm": 70,
+      "rainCount": 0,
+      "smokeCount": 0,
+      "smokeAlpha": 0,
+      "flameScale": 1
+    },
+    {
+      "atMs": 60000,
+      "breathMs": 1900,
+      "breathPx": 2.8,
+      "retractPx": 7,
+      "vignette": 0.12,
+      "bpm": 76,
+      "rainCount": 0,
+      "smokeCount": 0,
+      "smokeAlpha": 0,
+      "flameScale": 1
+    },
+    {
+      "atMs": 90000,
+      "breathMs": 1700,
+      "breathPx": 3.2,
+      "retractPx": 10,
+      "vignette": 0.16,
+      "bpm": 82,
+      "rainCount": 0,
+      "smokeCount": 0,
+      "smokeAlpha": 0,
+      "flameScale": 1
+    }
+  ],
+  "timing": "quarters"
+}
+metadata/source = {
+  "rules": {
+    "path": "content/scenes/water-riverside-check-v1/rules.json",
+    "sha256": "42776101031fe73faaec9f44339dd2f5d576d9d4a077d0e81b60e2d50c2ddca0"
+  },
+  "skin": {
+    "path": "content/scenes/water-riverside-check-v1/skins/paperbook.json",
+    "sha256": "c7b73eb0c3b745e73e8d54f3d4afb70fa1b1dc424e88a701c77814e89ba92bb3"
+  },
+  "presentation": {
+    "path": "content/scenes/water-riverside-check-v1/presentation.json",
+    "sha256": "cac6ab4d9dfc36242bb5577ee133f5e890eb106904c10595d61f097140f3d140"
+  },
+  "performance": {
+    "path": "content/scenes/water-riverside-check-v1/performance.json",
+    "sha256": "33660c167e9f23ef5f99ff5cbbaf8d992e38347787cc1c9a2a801d3e4085e52e"
+  },
+  "scene": {
+    "path": "public/levels/hunts/water-riverside-check-v1/paperbook/scene.webp",
+    "sha256": "a85ba14d67ab1e1971dc7b271abf5a74158e8634301cdbfcbc2fc66deefe89a0"
+  },
+  "clean": {
+    "path": "public/levels/hunts/water-riverside-check-v1/paperbook/clean.webp",
+    "sha256": "e8090f2ec4aafd160ec685162f83110ed02e9dd9f42bbc8d1bcf6aae9abc4b09"
+  },
+  "safe": {
+    "path": "public/levels/hunts/water-riverside-check-v1/paperbook/ending.webp",
+    "sha256": "7d9cfc39240870f21bf49458bd58243832cc6d885785badc3c66dbb7911c3914"
+  },
+  "family": {
+    "path": "public/levels/hunts/water-riverside-check-v1/paperbook/family.png",
+    "sha256": "d9b500c2c321d9373c176a0a444501013864d036767048927b3f94c022e27677"
+  },
+  "mask": {
+    "path": "public/levels/hunts/water-riverside-check-v1/paperbook/id-mask.png",
+    "sha256": "147bcb8ffc158b3aba3898ff231bba5bb12e09c8f5535ca1a3285c242c68373d"
+  },
+  "icon:target-1": {
+    "path": "public/levels/hunts/water-riverside-check-v1/paperbook/target-1.png",
+    "sha256": "42458ac2f0f4cb50963df85f30e6fcebd2ef9f4c2344ae45bc41322777e9b0f7"
+  },
+  "icon:target-2": {
+    "path": "public/levels/hunts/water-riverside-check-v1/paperbook/target-2.png",
+    "sha256": "08ea5edb3c1301949738bda821bc044040d1127f343ef8a875cc4879b986b225"
+  },
+  "icon:target-3": {
+    "path": "public/levels/hunts/water-riverside-check-v1/paperbook/target-3.png",
+    "sha256": "b8010ac9b134934c6cf5e2b12bc023a8c49b5b3a10ef5da2e1ae6a271b086fc6"
+  },
+  "characterMask": {
+    "path": "public/levels/hunts/water-riverside-check-v1/paperbook/character-mask.png",
+    "sha256": "188f34759ab959d577941818c92ab7ceb54557b5264fad12c24ccf5eb6f5fc58"
+  }
+}
+metadata/resources = {
+"scene": ExtResource("1"),
+"clean": ExtResource("2"),
+"safe": ExtResource("3"),
+"family": ExtResource("4"),
+"mask": ExtResource("5"),
+"icon:target-1": ExtResource("6"),
+"icon:target-2": ExtResource("7"),
+"icon:target-3": ExtResource("8"),
+"characterMask": ExtResource("9")
+}

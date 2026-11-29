@@ -16,12 +16,16 @@ const ORIGINAL_IDS = [
   'storm-street-check-v2', 'thunder-park-v2', 'forest-fire-sources-v2',
 ];
 const NATIVE_SKINS = {
+  'water-riverside-check-v1': 'skins/paperbook.json',
   'campus-classroom-check-v1': 'skins/realistic-campus.json',
   'campus-lab-check-v1': 'skins/realistic-campus-v2.json',
 };
 const args = process.argv.slice(2);
-if (args.length > 1 || (args.length && args[0] !== '--check')) throw Error('Usage: prepare_hunt_assets.mjs [--check]');
-const check = args[0] === '--check';
+const only = args[0] === '--native' ? args[1] : undefined;
+const check = args.length === 1 && args[0] === '--check';
+if (args.length && !check && !(args.length === 2 && Object.hasOwn(NATIVE_SKINS, only))) {
+  throw Error('Usage: prepare_hunt_assets.mjs [--check | --native LEVEL_ID]');
+}
 const outputs = new Map();
 const read = path => readFileSync(resolve(ROOT, path));
 const text = path => read(path).toString('utf8');
@@ -76,7 +80,10 @@ const nativeGroups = Object.entries(NATIVE_SKINS).map(([id, skin]) => {
 });
 
 const allowedProfiles = new Set();
-for (const paths of [...groups, ...nativeGroups]) {
+const selectedGroups = only
+  ? nativeGroups.filter(pack => pack.rules === `content/scenes/${only}/rules.json`)
+  : [...groups, ...nativeGroups];
+for (const paths of selectedGroups) {
   const values = Object.fromEntries(Object.entries(paths).map(([key, path]) => [key, json(path)]));
   const { rules, skin, presentation, performance } = values;
   const base = `content/scenes/${rules.id}/`;
@@ -246,10 +253,11 @@ function audit(dir = '') {
     else if (!outputs.has(path) && !path.endsWith('.import') && path !== 'verified.json' && path !== 'README.md') stale.push(path);
   }
 }
-audit();
+if (!only) audit();
 if (stale.length) throw Error(`Unexpected native hunt assets (inspect before removal): ${stale.join(', ')}`);
 const issues = [];
 for (const [path, bytes] of outputs) {
+  if (only && !path.startsWith(only + '/') && path !== 'shared/contract.tres') continue;
   const file = resolve(DEST, path);
   let data;
   try { data = readFileSync(file); } catch (err) { if (err.code !== 'ENOENT') throw err; }

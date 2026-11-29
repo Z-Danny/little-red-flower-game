@@ -1,0 +1,9 @@
+{
+  "compiler": "prepare-hazard-batch.py",
+  "version": 1,
+  "id": "water-riverside-check-v1",
+  "sourceSha256": "887e97312e6e2913f23cafad15a22473c2a1dbf422329f92ed9eac4bb9f9861b",
+  "specPath": "art-source/hunts/water-riverside-check-v1/paperbook/production.json",
+  "skinSha256": "c7b73eb0c3b745e73e8d54f3d4afb70fa1b1dc424e88a701c77814e89ba92bb3",
+  "createdAt": "2026-11-29T18:56:34.288247+00:00"
+}
