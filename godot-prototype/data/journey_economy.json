@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "seeds": {
+    "start": 10,
+    "max": 10,
+    "refill_minutes": 30,
+    "play_cost": 1
+  }
+}

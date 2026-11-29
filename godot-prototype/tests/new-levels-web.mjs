@@ -83,7 +83,6 @@ try {
     }
   });
   const page = await context.newPage();
-  const cdp = await context.newCDPSession(page);
   page.on('pageerror', error => report.errors.push(error.message));
   page.on('console', message => {
     if (message.type() === 'error' || /SCRIPT ERROR|^ERROR:/.test(message.text())) report.errors.push(message.text());
@@ -97,16 +96,6 @@ try {
   const tap = async (x, y) => {
     await page.touchscreen.tap(...await locate(x, y));
     await settle();
-  };
-  const drag = async (start, end) => {
-    const [a, b] = await Promise.all([locate(...start), locate(...end)]);
-    const touch = (x, y) => [{x, y, id: 53}];
-    await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: touch(...a)});
-    for (let i = 1; i <= 8; i++) {
-      await cdp.send('Input.dispatchTouchEvent', {type:'touchMove', touchPoints:touch(a[0]+(b[0]-a[0])*i/8, a[1]+(b[1]-a[1])*i/8)});
-    }
-    await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
-    await page.waitForTimeout(850);
   };
   const shot = name => page.screenshot({path: path.join(output, name + '.png')});
   const ready = () => page.locator('#status').waitFor({ state: 'detached', timeout: 60000 });
@@ -180,12 +169,14 @@ try {
   await waitForMedia('scene-location-rain-school');
   await page.waitForTimeout(1600);
   await shot('06-rain-scene');
-  await drag([126,751],[140,545]);
-  await drag([447,752],[433,580]);
-  await tap(288, 959);
+  await tap(142, 623);
+  await tap(290, 760);
+  await tap(288, 937);
+  await tap(288, 683);
+  await tap(288, 968);
   await waitForSave('campus-rain-check-v1');
   await shot('07-rain-settlement');
-  report.checks.push('winning level 01 unlocks level 02; animated scene loads on demand and two touchscreen drags complete it');
+  report.checks.push('winning level 01 unlocks level 02; rain scene loads on demand and touchscreen inspection, report, and safe waiting complete it');
 
   await page.reload();
   await ready();

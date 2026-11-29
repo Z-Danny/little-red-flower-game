@@ -77,6 +77,7 @@ func _ready() -> void:
 	_background = Chrome.image(self, load(ART_PATH + _skin.background + ".webp"), Rect2(), TextureRect.STRETCH_KEEP_ASPECT_COVERED)
 	_background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_design = Control.new()
+	_design.name = "Design"
 	_design.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(_design)
 	_design.size = DESIGN
@@ -121,12 +122,16 @@ func _show_load_error() -> void:
 
 func _build_hud() -> void:
 	var header := _panel(_design, Rect2(16, 14, 544, 72), "header")
+	header.name = "Header"
+	header.set_meta(&"page_layout_selectable", true)
 	var back := _button(header, Rect2(3, 0, 76, 72), "")
 	back.name = "Back"
 	Chrome.hud(back, Chrome.BACK, "返回地图")
 	back.accessibility_name = "返回地图"
 	back.pressed.connect(_leave)
 	_title = _label(header, Rect2(76, 2, 401, 68), str(_entry.get("title", "")), 28, PARCHMENT)
+	_title.name = "Title"
+	_title.set_meta(&"page_layout_selectable", true)
 	_title.add_theme_color_override("font_outline_color", Color("23372d"))
 	_title.add_theme_constant_override("outline_size", 5)
 	_pause_button = _button(header, Rect2(465, 0, 76, 72), "")
@@ -135,9 +140,19 @@ func _build_hud() -> void:
 	_pause_button.accessibility_name = "暂停"
 	_pause_button.pressed.connect(func() -> void: _set_pause(true))
 	var recipe := _panel(_design, Rect2(28, 98, 520, 145), "recipe")
+	recipe.name = "Recipe"
+	recipe.set_meta(&"page_layout_selectable", true)
 	_counter = _label(recipe, Rect2(18, 7, 484, 30), "", 21, _ink)
+	_counter.name = "Count"
+	_counter.set_meta(&"page_layout_selectable", true)
 	_clue = _label(recipe, Rect2(14, 42, 492, 48), "", 27, _ink)
+	_clue.name = "Clue"
+	_clue.set_meta(&"page_layout_selectable", true)
+	_clue.set_meta(&"page_layout_dynamic_text", true)
 	_instruction = _label(recipe, Rect2(16, 97, 488, 32), "", 21, _ink)
+	_instruction.name = "Instruction"
+	_instruction.set_meta(&"page_layout_selectable", true)
+	_instruction.set_meta(&"page_layout_dynamic_text", true)
 
 func _build_board() -> void:
 	_board = Control.new()
@@ -151,6 +166,7 @@ func _build_board() -> void:
 		var tag := str(labels.get(id, ""))
 		var piece := _button(_board, Rect2(POSITIONS[i] - Vector2(45, 48), Vector2(90, 98)), "", true)
 		piece.name = "Item_" + id
+		piece.set_meta(&"page_layout_selectable", true)
 		piece.tooltip_text = prop_label if tag.is_empty() or tag == prop_label else prop_label + " · " + tag
 		piece.accessibility_name = piece.tooltip_text
 		piece.pressed.connect(_pick.bind(id))
@@ -162,25 +178,36 @@ func _build_board() -> void:
 
 func _build_tray() -> void:
 	_tray_area = _panel(_design, Rect2(20, 814, 536, 186), "tray")
+	_tray_area.name = "TrayCard"
+	_tray_area.set_meta(&"page_layout_selectable", true)
 	_notice = _label(_tray_area, Rect2(18, 4, 500, 50), "", 22, PARCHMENT, true)
+	_notice.name = "Notice"
+	_notice.set_meta(&"page_layout_selectable", true)
+	_notice.set_meta(&"page_layout_dynamic_text", true)
 	_notice.add_theme_color_override("font_outline_color", Color("23372d"))
 	_notice.add_theme_constant_override("outline_size", 4)
 	_slots = HBoxContainer.new()
 	_slots.name = "Tray"
+	_slots.set_meta(&"page_layout_selectable", true)
 	_slots.position = Vector2(18, 54)
 	_slots.add_theme_constant_override("separation", 10)
 	_tray_area.add_child(_slots)
 	var instructions := _label(_tray_area, Rect2(5, 148, 526, 28), "点暂存格里的物件可放回桌上", 22, PARCHMENT)
+	instructions.name = "TrayTip"
+	instructions.set_meta(&"page_layout_selectable", true)
 	instructions.add_theme_color_override("font_outline_color", Color("23372d"))
 	instructions.add_theme_constant_override("outline_size", 4)
 
 func _build_pause() -> void:
 	var overlay := Control.new()
+	overlay.name = "PauseOverlay"
 	overlay.mouse_filter = MOUSE_FILTER_STOP
 	add_child(overlay)
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_pause = overlay
 	var dialog := _panel(overlay, Rect2(), "dialog")
+	dialog.name = "Card"
+	dialog.set_meta(&"page_layout_selectable", true)
 	dialog.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	dialog.position -= Vector2(202, 150)
 	dialog.size = Vector2(404, 300)
@@ -267,14 +294,12 @@ func _pick(id: String) -> void:
 	match _run.pick(id):
 		"picked":
 			cue_requested.emit("pickup")
-			_last_notice = "已放入「%s」。" % _prop_names[id]
 			_refresh()
 			if has_focus:
 				_focus_next_piece()
 		"full":
 			cue_requested.emit("wrong")
-			_last_notice = "暂存格满了。点格子放回一件，再继续找。"
-			_notice.text = _last_notice
+			_notice.text = "暂存格满了，先放回一件。"
 		"combined":
 			cue_requested.emit("confirm")
 			_last_notice = recipe.feedback
@@ -291,7 +316,6 @@ func _pick(id: String) -> void:
 func _put_back(id: String) -> void:
 	if _paused or _terminal or not _run.put_back(id):
 		return
-	_last_notice = "「%s」已放回桌上。" % _prop_names[id]
 	cue_requested.emit("putback")
 	_refresh()
 	_pieces[id].grab_focus()
@@ -312,6 +336,7 @@ func _refresh() -> void:
 		var slot := _button(_slots, Rect2(0, 0, 92, 89), "", false, "slot")
 		slot.custom_minimum_size = Vector2(92, 89)
 		slot.name = "Slot%d" % (i + 1)
+		slot.set_meta(&"page_layout_selectable", true)
 		if i < _run.tray.size():
 			var id: String = _run.tray[i]
 			Chrome.image(slot, _texture(id), Rect2(14, 3, 64, 56), TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
@@ -334,12 +359,15 @@ func _start_sequence() -> void:
 	_clue.text = "按顺序点出洗手动作"
 	_instruction.text = "已完成 0 / 3 步"
 	_sequence_panel = _panel(_design, CONTENT_RECT, "dialog")
+	_sequence_panel.name = "Sequence"
+	_sequence_panel.set_meta(&"page_layout_selectable", true)
 	_sequence_notice = _label(_sequence_panel, Rect2(24, 15, 464, 104), _last_notice, 23, _ink, true)
 	for i in _level.sequence_order.size():
 		var id: String = _level.sequence_order[i]
 		var action := _action_for(id)
 		var button := _button(_sequence_panel, Rect2(35, 131 + i * 102, 442, 80), action.name)
 		button.name = "Action_" + id
+		button.set_meta(&"page_layout_selectable", true)
 		button.pressed.connect(_choose_action.bind(id))
 		_sequence_buttons[id] = button
 	_sequence_buttons[_level.sequence_order[0]].grab_focus()

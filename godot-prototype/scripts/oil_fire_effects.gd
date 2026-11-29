@@ -1,7 +1,7 @@
 extends Node2D
 ## Lightweight procedural smoke, water splash and drop-zone affordances.
 
-@export var pan_art: TextureRect
+@export var pan_mouth: Marker2D
 
 var _clock := 0.0
 var _smoke := 0.0
@@ -25,9 +25,9 @@ func update_view(clock: float, smoke: float, splash: float, target: ReferenceRec
 
 
 func _draw() -> void:
-	if pan_art == null:
+	if pan_mouth == null:
 		return
-	var mouth := pan_art.position + pan_art.size * Vector2(0.39, 0.10)
+	var mouth := pan_mouth.position
 	if _smoke > 0.001:
 		for i in range(6):
 			var progress := fposmod(_clock * 0.52 + float(i) / 6.0, 1.0)

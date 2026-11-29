@@ -32,6 +32,9 @@ func _play(id: String, path: String) -> void:
 	if data.get("mode") == "device":
 		await _play_device(id, path, data)
 		return
+	if data.get("mode") == "dialogue":
+		await _play_dialogue(id, path, data)
+		return
 	var player := Scene.instantiate() as Control
 	player.configure({"id": id, "title": "界面文字排版测试", "content_path": path})
 	player.finished.connect(func(won: bool, elapsed: float) -> void:
@@ -109,7 +112,74 @@ func _play(id: String, path: String) -> void:
 func _check(condition: bool, message: String) -> void:
 	if not condition: _failures.append(message)
 
+func _play_dialogue(id: String, path: String, data: Dictionary) -> void:
+	var player := Scene.instantiate() as Control
+	player.configure({"id": id, "content_path": path})
+	player.finished.connect(func(won: bool, elapsed: float) -> void:
+		_check(won and elapsed >= 0.0, "%s dialogue result" % id)
+		_completed += 1
+	)
+	root.add_child(player)
+	await process_frame
+	await process_frame
+	var dialogue := player.get_node("%Interface/SafetyDialogue") as Control
+	var actions := dialogue.get_node("%DialogueActions") as Control
+	var step := dialogue.get_node("%Step") as Label
+	var line := dialogue.get_node("%Line") as Label
+	var speech := dialogue.get_node("%Speech") as Control
+	var art := dialogue.get_node("%Artwork") as TextureRect
+	var scroll := dialogue.get_node("%DialogueScroll") as ScrollContainer
+	var before := _completed
+	_check(art.texture != null, "%s dialogue artwork loaded" % id)
+	var opening: Dictionary = data.stages[0]
+	actions.get_node(opening.controls[0].id).pressed.emit()
+	await process_frame
+	player.get_node("%Pause").pressed.emit()
+	_check(not actions.is_visible_in_tree(), "%s dialogue hides on pause" % id)
+	player.get_node("%Restart").pressed.emit()
+	await process_frame
+	await process_frame
+	_check(actions.is_visible_in_tree() and line.text == opening.instruction, "%s restart restores opening" % id)
+	var origin := art.global_position
+	for index in range(data.stages.size()):
+		var stage: Dictionary = data.stages[index]
+		var marker := "%d / %d" % [index + 1, data.stages.size()]
+		_check(step.text == marker and line.text == stage.instruction, "%s shows dialogue %s" % [id, marker])
+		_check(line.get_line_count() <= line.max_lines_visible, "%s dialogue %s fits the bubble" % [id, marker])
+		_check(art.global_position.is_equal_approx(origin), "%s keeps the scene in place" % id)
+		var face_top := art.global_position.y + art.size.y * 0.31
+		var bubble_bottom := speech.get_global_rect().end.y
+		_check(id != "network-message-check-v1" or bubble_bottom < face_top, "%s bubble stage %s ends at %.0f (characters at %.0f)" % [id, marker, bubble_bottom, face_top])
+		var advance: Dictionary
+		for item: Dictionary in stage.controls:
+			var button := actions.get_node(NodePath(item.id)) as Button
+			_check(button.text == item.label and button.size.y >= 80 and scroll.get_global_rect().encloses(button.get_global_rect()), "%s shows full-size choice %s" % [id, item.id])
+			if item.kind == "advance":
+				advance = item
+				continue
+			button.pressed.emit()
+			await process_frame
+			_check(line.text == item.feedback and step.text == marker and _completed == before, "%s wrong choice stays in the conversation" % id)
+			_check(line.get_line_count() <= line.max_lines_visible, "%s wrong-choice reply %s fits the bubble" % [id, item.id])
+			actions.get_child(0).pressed.emit()
+			await process_frame
+			_check(line.text == stage.instruction, "%s retry restores the question" % id)
+		var answer := actions.get_node(NodePath(advance.id)) as Button
+		answer.pressed.emit()
+		answer.pressed.emit()
+		await process_frame
+		if not advance.feedback.is_empty():
+			_check(line.text == advance.feedback and step.text == marker, "%s correct choice gives a reply" % id)
+			_check(line.get_line_count() <= line.max_lines_visible, "%s correct-choice reply %s fits the bubble" % [id, advance.id])
+			actions.get_child(0).pressed.emit()
+		await process_frame
+		await process_frame
+	_check(_completed == before + 1, "%s dialogue completes exactly once" % id)
+	player.queue_free()
+	await process_frame
+
 func _play_device(id: String, path: String, data: Dictionary) -> void:
+	var handheld: bool = not data.get("handheld_art", "").is_empty()
 	var player := Scene.instantiate() as Control
 	player.configure({"id": id, "title": "界面文字排版测试", "content_path": path})
 	player.finished.connect(func(won: bool, elapsed: float) -> void:
@@ -133,16 +203,38 @@ func _play_device(id: String, path: String, data: Dictionary) -> void:
 	player.get_node("%Pause").pressed.emit()
 	_check(not row.is_visible_in_tree(), "%s device hides on pause" % id)
 	player.get_node("%Resume").pressed.emit()
-	_check(row.is_visible_in_tree(), "%s device resumes" % id)
 	for i in range(data.stages.size()):
 		var stage: Dictionary = data.stages[i]
+		if stage.has("clip"):
+			var clip: Control = player.get_node("%Interface").get_node_or_null("SafetyChoicesClip")
+			_check(clip != null and clip.is_visible_in_tree() and not row.is_visible_in_tree(), "%s clip pauses device actions" % id)
+			if clip != null:
+				var video: VideoStreamPlayer = clip.get_node("%Video")
+				var play: Button = clip.get_node("%PlayClip")
+				var skip: Button = clip.get_node("%ContinueClip")
+				if video.stream == null:
+					_check(not play.visible and skip.text == "继续剧情", "%s clip has readable fallback" % id)
+				else:
+					if play.visible: play.pressed.emit()
+					_check(video.is_playing(), "%s clip plays" % id)
+					player.get_node("%Pause").pressed.emit()
+					var position := video.stream_position
+					await process_frame
+					_check(video.paused and position == video.stream_position, "%s clip pauses with the level" % id)
+					player.get_node("%Resume").pressed.emit()
+					_check(not video.paused, "%s clip resumes with the level" % id)
+				skip.pressed.emit()
+				await process_frame
+				await process_frame
+		_check(row.is_visible_in_tree(), "%s device is visible after resuming or continuing" % id)
 		var advance: Button
 		var pending := false
 		var marker := "%d / %d" % [i + 1, data.stages.size()]
 		for item: Dictionary in stage.controls:
 			var button := row.get_node(NodePath(item.id)) as Button
 			_check(button.size.y >= 80 and scroll.get_global_rect().encloses(button.get_global_rect()), "%s stage %d control %s fits" % [id, i, item.id])
-			_check(button.get_theme_stylebox("normal") is StyleBoxTexture, "%s device uses painted controls" % id)
+			var style := button.get_theme_stylebox("normal")
+			_check(style is StyleBoxFlat if handheld else style is StyleBoxTexture, "%s device uses its declared style" % id)
 			if item.kind == "advance": advance = button
 			if item.kind in ["mark", "drop"] or (item.kind == "switch" and item.initial != item.goal):
 				pending = true

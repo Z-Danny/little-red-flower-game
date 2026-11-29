@@ -3,7 +3,7 @@ extends TextureButton
 const IslandInfo = preload("res://scripts/island_info.gd")
 const FILLED_STAR = preload("res://assets/ui/island-progress-star-full.webp")
 const EMPTY_STAR = preload("res://assets/ui/island-progress-star-empty.webp")
-const MAX_PROGRESS_STARS := 12
+const MAX_PROGRESS_STARS := 14
 
 @onready var _name_plaque: TextureRect = $IslandNamePlaque
 @onready var _name_label: Label = $IslandNamePlaque/IslandName
@@ -31,7 +31,9 @@ func display(island: IslandInfo, counts: Vector2i) -> void:
 	_lit_stars = mini(counts.x, visible_stars)
 	if is_instance_valid(_star_pulse):
 		_star_pulse.kill()
-	var star_size := 19.0 if visible_stars > 9 else 24.0
+	var star_size := 24.0
+	if visible_stars > 9:
+		star_size = minf(19.0, floorf((_stars.size.x - (visible_stars - 1)) / visible_stars))
 	for index in MAX_PROGRESS_STARS:
 		var star: TextureRect = _stars.get_child(index)
 		star.custom_minimum_size = Vector2.ONE * star_size

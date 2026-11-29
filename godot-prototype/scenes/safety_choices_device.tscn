@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/safety_choices_device.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/safety_choices/card.webp" id="2"]
 [ext_resource type="Texture2D" path="res://assets/safety_choices/device_frame.webp" id="3"]
 [ext_resource type="Texture2D" path="res://assets/safety_choices/device_student.webp" id="4"]
 [ext_resource type="Texture2D" path="res://assets/safety_choices/device_point.webp" id="5"]
+[ext_resource type="Script" path="res://scripts/safety_choices_phone.gd" id="6"]
 
 [sub_resource type="StyleBoxTexture" id="Screen"]
 texture = ExtResource("2")
@@ -59,6 +60,16 @@ offset_right = 448.0
 offset_bottom = 1014.0
 mouse_filter = 2
 
+[node name="PhoneChrome" type="Control" parent="Device"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("6")
+
 [node name="Screen" type="PanelContainer" parent="Device"]
 layout_mode = 1
 anchors_preset = 15
@@ -98,6 +109,12 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.26, 0.39, 0.28, 1)
 theme_override_font_sizes/font_size = 21
+
+[node name="DeviceDivider" type="HSeparator" parent="Device/Screen/DeviceScroll/DeviceContents"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
 
 [node name="DeviceInstruction" type="Label" parent="Device/Screen/DeviceScroll/DeviceContents"]
 unique_name_in_owner = true
@@ -140,3 +157,20 @@ anchor_bottom = 1.0
 mouse_filter = 2
 texture = ExtResource("3")
 expand_mode = 1
+
+[node name="HandGrip" type="TextureRect" parent="Device"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -17.0
+offset_top = -316.0
+offset_right = 218.0
+offset_bottom = -17.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5

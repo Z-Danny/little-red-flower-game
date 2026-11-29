@@ -2,143 +2,193 @@
   "schema_version": 1,
   "levels": {
     "network-chat-privacy-v1": {
-      "mode": "device",
-      "background": "res://assets/safety_choices/network.webp",
-      "summary": "拒绝发送住址、学校和实时位置。遇到反复索要信息的私聊，退出并请可信的大人帮忙。",
+      "mode": "dialogue",
+      "background": "res://assets/safety_choices/network-dialogue-privacy.webp",
+      "summary": "陌生网友用礼物换住址、学校或定位时，先停下。已经发过信息，保留聊天记录并告诉可信的大人。对方威胁时，也不用独自应付。",
       "sources": [
+        "https://zzga.zhengzhou.gov.cn/rdhy/8235720.jhtml",
         "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260914_4863398.html"
       ],
       "stages": [
         {
-          "title": "模拟私聊",
-          "instruction": "点亮两条索要个人信息的消息。",
+          "title": "突然收到的赠书消息",
+          "speaker": "left",
+          "speaker_name": "小雨",
+          "instruction": "漫画群里有人说送我一本，还问我住哪儿。我只告诉他楼栋，行吗？",
+          "note": "校内演绎，改编自郑州警方公布的赠礼诈骗案。",
+          "reply_speaker": "right",
+          "reply_name": "阿杰",
           "controls": [
             {
-              "id": "exhibition",
+              "id": "building_only",
               "kind": "reject",
-              "label": "同学｜图书角有漫画展。",
-              "feedback": "这里说的是公开活动。留意哪些消息在问具体地点。"
+              "label": "只发楼栋，别发门牌",
+              "feedback": "楼栋已经暴露了住处的大致位置。送书这件事可以先停下。"
             },
             {
-              "id": "address",
-              "kind": "mark",
-              "label": "陌生网友｜发个住址，我寄漫画给你。",
-              "feedback": "住址会透露家庭位置。"
-            },
-            {
-              "id": "comic",
-              "kind": "reject",
-              "label": "同学｜你最喜欢哪本漫画？",
-              "feedback": "这是在聊阅读偏好。"
-            },
-            {
-              "id": "location",
-              "kind": "mark",
-              "label": "陌生网友｜把实时定位发过来。",
-              "feedback": "定位会告诉对方你此时在哪儿。"
-            },
-            {
-              "id": "dismiss",
+              "id": "keep_address",
               "kind": "advance",
-              "label": "退出私聊",
-              "feedback": "",
-              "blocked": "先圈出两条索要个人信息的消息。"
+              "label": "先不发住址，跟家长商量",
+              "feedback": "可以。陌生人送东西，我们也不用拿个人信息去换。"
+            },
+            {
+              "id": "school_instead",
+              "kind": "reject",
+              "label": "改寄到学校，家里就安全了",
+              "feedback": "学校也是你的个人信息。别把住址换成另一条隐私。"
             }
           ]
         },
         {
-          "title": "隐私设置",
-          "instruction": "检查位置权限，再把情况告诉家长。",
-          "note": "陌生消息已关闭。",
+          "title": "放学前的定位请求",
+          "speaker": "left",
+          "speaker_name": "小雨",
+          "instruction": "他又问我在哪儿，说刚好在附近。我只共享一会儿定位呢？",
+          "reply_speaker": "right",
+          "reply_name": "阿杰",
           "controls": [
             {
-              "id": "location_share",
-              "kind": "switch",
-              "label": "向陌生人共享位置",
-              "feedback": "现在只有你知道自己的实时位置。",
-              "initial": true,
-              "goal": false,
-              "undo": "共享一打开，陌生人就可能看到位置。"
+              "id": "decline_location",
+              "kind": "advance",
+              "label": "不发定位，也不告诉他放学时间",
+              "feedback": "嗯，这两样合起来，别人就可能知道什么时候能找到你。"
             },
             {
-              "id": "tell_adult",
+              "id": "brief_location",
+              "kind": "reject",
+              "label": "只共享一分钟，到时就会关",
+              "feedback": "一分钟也足够让对方看到你此刻在哪里。"
+            },
+            {
+              "id": "send_photo",
+              "kind": "reject",
+              "label": "不发定位，拍张校门照片",
+              "feedback": "照片里的校名或路牌，也可能让人认出你在哪儿。"
+            }
+          ]
+        },
+        {
+          "title": "说出来就来得及求助",
+          "speaker": "left",
+          "speaker_name": "小雨",
+          "instruction": "其实我刚才已经发了学校名字。他还说，不按他说的做就找我爸妈。",
+          "reply_speaker": "right",
+          "reply_name": "阿杰",
+          "controls": [
+            {
+              "id": "erase_chat",
+              "kind": "reject",
+              "label": "赶紧删掉聊天，当没发生",
+              "feedback": "先留好消息，让大人知道你已经发了什么，也好帮你处理。"
+            },
+            {
+              "id": "explain_to_stranger",
+              "kind": "reject",
+              "label": "继续跟他解释，请他别找家长",
+              "feedback": "对方正在吓你，继续回复只会让你更难脱身。"
+            },
+            {
+              "id": "get_adult",
               "kind": "advance",
-              "label": "和家长看刚才的消息",
-              "feedback": "",
-              "blocked": "先关闭向陌生人共享位置。"
+              "label": "停止回复，留好消息，马上告诉家长",
+              "feedback": "咱们一起去。你不用一个人承担，也不用照对方的话做。"
             }
           ]
         }
       ]
     },
     "network-link-check-v1": {
-      "mode": "device",
-      "background": "res://assets/safety_choices/network.webp",
-      "summary": "发现来路不明的登录通知，关闭消息，独立打开已知入口核实。",
+      "mode": "dialogue",
+      "background": "res://assets/safety_choices/network-dialogue-link.webp",
+      "summary": "遇到陌生登录通知，先从平时使用的官方入口核实。若已在可疑页面提交密码，用可信设备走官方渠道修改密码，检查登录活动并告诉可信的大人。",
       "sources": [
+        "https://gaj.wuhan.gov.cn/jmzx/jfts/202507/t20250703_2604761.html",
         "https://www.baiyinqu.gov.cn/XZJDBMDW/bmdw/byqwhtyhlyj/fdzdgknr/zczxwdk/art/2026/art_8cd50d52ccf141ddb442ff5187a01fe4.html",
         "https://gaj.beijing.gov.cn/xxfb/jwbd/202507/t20250704_4142141.html"
       ],
       "stages": [
         {
-          "title": "模拟收件箱",
-          "instruction": "核对这封通知，点出两处需要查证的线索。",
+          "title": "今晚就要停用？",
+          "speaker": "left",
+          "speaker_name": "小川",
+          "instruction": "短信说借阅证晚上就停用。它还写对了我的名字，我要点进去吗？",
+          "note": "校内演绎，改编自武汉警方公布的仿冒扣费通知案。",
+          "reply_speaker": "right",
+          "reply_name": "图书馆老师",
           "controls": [
             {
-              "id": "sender",
-              "kind": "mark",
-              "label": "发件人｜陌生的临时账号",
-              "feedback": "发件人身份未经确认。"
-            },
-            {
-              "id": "greeting",
+              "id": "trust_name",
               "kind": "reject",
-              "label": "称呼｜同学您好",
-              "feedback": "礼貌的问候无法证明来源。"
+              "label": "知道我的名字，应该能点",
+              "feedback": "知道名字也可能是假通知。咱们用平时的入口查一下。"
             },
             {
-              "id": "login",
-              "kind": "mark",
-              "label": "正文｜借阅号异常，请用随信入口登录。",
-              "feedback": "消息要求另开入口登录，先从已知渠道核实。"
+              "id": "use_message_number",
+              "kind": "reject",
+              "label": "打这条短信留下的电话确认",
+              "feedback": "号码也来自这条短信。找你平时借书时用的官方入口。"
             },
             {
-              "id": "close",
+              "id": "verify_independently",
               "kind": "advance",
-              "label": "关掉通知",
-              "feedback": "",
-              "blocked": "标记发送来源和登录要求。"
+              "label": "关掉短信，问借阅台或打开常用借阅页",
+              "feedback": "我在借阅系统里看一下。你自己的手机也可以独立打开常用入口。"
             }
           ]
         },
         {
-          "title": "本机应用",
-          "instruction": "从手机桌面打开图书角常用的核验入口。",
+          "title": "两条信息对不上",
+          "speaker": "left",
+          "speaker_name": "小川",
+          "instruction": "借阅证明明能用，学校也没发通知。要不要问问班群里有没有人收到？",
+          "reply_speaker": "right",
+          "reply_name": "图书馆老师",
           "controls": [
             {
-              "id": "attachment",
-              "kind": "reject",
-              "label": "最近收到｜陌生的登录附件",
-              "feedback": "这里来自刚才那封通知。用平时认识的入口。"
+              "id": "report_message",
+              "kind": "advance",
+              "label": "留存短信，告诉老师并举报",
+              "feedback": "我会通过学校渠道提醒大家。原链接就别转到群里了。"
             },
             {
-              "id": "catalog",
-              "kind": "advance",
-              "label": "校园借阅｜本机常用应用",
-              "feedback": ""
+              "id": "ask_group_to_open",
+              "kind": "reject",
+              "label": "发到班群，让大家打开看看",
+              "feedback": "点击的人会冒同样的风险。我可以用文字提醒大家。"
+            },
+            {
+              "id": "check_look",
+              "kind": "reject",
+              "label": "再打开链接，看看页面像不像真的",
+              "feedback": "假页面可以做得很像。柜台和常用入口已经能够核实。"
             }
           ]
         },
         {
-          "title": "校园借阅",
-          "instruction": "核验完成。",
-          "note": "状态显示账号可以正常借阅。若仍有疑问，可以请图书角的值班老师确认。",
+          "title": "已经提交了密码",
+          "speaker": "left",
+          "speaker_name": "小川",
+          "instruction": "我刚想起来，来柜台前我在那个页面填过密码。现在先做什么？",
+          "reply_speaker": "right",
+          "reply_name": "图书馆老师",
           "controls": [
             {
-              "id": "received",
+              "id": "close_only",
+              "kind": "reject",
+              "label": "关掉页面，等真的收到异常再说",
+              "feedback": "填过的密码可能已经泄露。现在就从学校正式入口处理。"
+            },
+            {
+              "id": "recover_officially",
               "kind": "advance",
-              "label": "关闭核验页",
-              "feedback": ""
+              "label": "告诉老师，从正式入口改密并查看登录记录",
+              "feedback": "我们一起处理，也检查其它用过相同密码的账号。"
+            },
+            {
+              "id": "return_to_link",
+              "kind": "reject",
+              "label": "回短信页面，把密码改掉",
+              "feedback": "这会再把新密码交给那个页面。用平时认识的官方入口。"
             }
           ]
         }
@@ -146,71 +196,121 @@
     },
     "network-purchase-check-v1": {
       "mode": "device",
-      "background": "res://assets/safety_choices/network.webp",
-      "summary": "游戏退款私聊要求先付款或交出验证码时，先离开私聊，由家长陪同到原平台核实。",
+      "background": "res://assets/safety_choices/refund-room.webp",
+      "handheld_art": "res://assets/safety_choices/refund-hand.webp",
+      "summary": "要退游戏充值款，先从游戏里找到官方客服。遇到先转账核验的要求，立即停下。已经转账的话，保留记录并尽快报警。",
       "sources": [
-        "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260914_4863398.html",
-        "https://www.zjg.gov.cn/zjgszwz/yjxx/202303/2d66f7f034314a329fac03c4a7cffca8.shtml"
+        "https://www.yangjiang.gov.cn/yjgaj/gkmlpt/content/0/967/post_967012.html"
       ],
       "stages": [
         {
-          "title": "警方通报记录",
-          "instruction": "2022 年 12 月，无锡",
-          "note": "一位家长收到退游戏充值款的短信。对方要求安装陌生应用、转钱，最终损失近两万五千元。",
+          "title": "找客服退款",
+          "instruction": "点出两处该停下来核实的线索。",
+          "note": "女儿玩游戏充了 5638 元。妈妈着急退款，上网找客服。",
+          "clip": {
+            "video": "res://assets/safety_choices/refund-opening.ogv",
+            "poster": "res://assets/safety_choices/refund-poster.webp",
+            "title": "这笔退款是真的吗？",
+            "synopsis": "改编自阳江市公安局公布的真实案例。你是发现游戏账单的妈妈。",
+            "captions": [
+              {
+                "at": 0.1,
+                "text": "女儿怎么充了这么多？"
+              },
+              {
+                "at": 3.2,
+                "text": "我上网找找客服，问问能不能退。"
+              },
+              {
+                "at": 6.6,
+                "text": "找到了。这个电话真的是官方的吗？"
+              }
+            ]
+          },
           "controls": [
             {
-              "id": "open_case",
+              "id": "charge",
+              "kind": "reject",
+              "label": "账单有一笔游戏充值",
+              "feedback": "账单只说明发生了充值。再看看客服是从哪找到的。"
+            },
+            {
+              "id": "unverified",
+              "kind": "mark",
+              "label": "从网上搜到客服，身份没核实",
+              "feedback": "搜索结果排在前面，身份也需要回游戏里核实。"
+            },
+            {
+              "id": "deposit",
+              "kind": "mark",
+              "label": "对方要求先转账核验身份",
+              "feedback": "对陌生账户提出的转账要求，先停下。"
+            },
+            {
+              "id": "next",
               "kind": "advance",
-              "label": "打开一段模拟退款私聊",
+              "label": "接下来怎么做？",
+              "feedback": "",
+              "blocked": "还有线索没标记，再看客服从哪来、要求你做什么。"
+            }
+          ]
+        },
+        {
+          "title": "如果当时先停下",
+          "instruction": "对方还在催你。你怎么选？",
+          "controls": [
+            {
+              "id": "continue_chat",
+              "kind": "reject",
+              "label": "照对方要求先转账",
+              "feedback": "真实案情里，钱转出后，对方失联了。现在可以换个做法。"
+            },
+            {
+              "id": "official",
+              "kind": "advance",
+              "label": "退出会话，从游戏里找客服",
               "feedback": ""
             }
           ]
         },
         {
-          "title": "模拟退款私聊",
-          "instruction": "把客服私聊中的两种警讯标出来。",
+          "title": "演练结尾",
+          "instruction": "你关掉了会话，打开游戏里的官方客服入口。",
+          "note": "先核实订单和退费条件。",
+          "clip": {
+            "video": "res://assets/safety_choices/refund-ending.ogv",
+            "title": "从游戏里找客服",
+            "synopsis": "你关掉了刚才的会话，和孩子一起从游戏内找客服。",
+            "autoplay": true,
+            "captions": [
+              {
+                "at": 0.1,
+                "text": "先把这个会话关掉。"
+              },
+              {
+                "at": 2.6,
+                "text": "打开游戏，从里面找客服。"
+              }
+            ]
+          },
           "controls": [
             {
-              "id": "nickname",
-              "kind": "reject",
-              "label": "昵称｜游戏客服",
-              "feedback": "单看昵称无法确认身份。"
-            },
-            {
-              "id": "deposit",
-              "kind": "mark",
-              "label": "私聊｜先付钱才退款",
-              "feedback": "原平台外索要转账，先停下。"
-            },
-            {
-              "id": "verify",
-              "kind": "mark",
-              "label": "私聊｜再把验证码发来。",
-              "feedback": "验证码可能被用来登录或确认操作。"
-            },
-            {
-              "id": "leave_chat",
+              "id": "real_case",
               "kind": "advance",
-              "label": "退出私聊",
-              "feedback": "",
-              "blocked": "先标记转账和索要验证码的消息。"
+              "label": "看看真实案情",
+              "feedback": ""
             }
           ]
         },
         {
-          "title": "原平台订单",
-          "instruction": "家长已在旁边。打开原平台的订单，核对有没有退款申请。",
+          "title": "真实案情",
+          "instruction": "阳江市公安局 2026 年 7 月 8 日通报",
+          "note": "当事人转出 4.7 万元后，假客服失联。她报警后，阳春公安追回了这笔被骗款。",
           "controls": [
             {
-              "id": "private_pay",
-              "kind": "reject",
-              "label": "私聊窗口｜去付款",
-              "feedback": "已退出私聊。通过原平台查证。"
-            },
-            {
-              "id": "orders",
+              "id": "finish_case",
               "kind": "advance",
-              "label": "原平台｜打开充值订单",
+              "label": "完成演练",
               "feedback": ""
             }
           ]
@@ -218,196 +318,298 @@
       ]
     },
     "network-account-check-v1": {
-      "mode": "device",
-      "background": "res://assets/safety_choices/network.webp",
-      "summary": "重要账号分别设置长且独立的密码，在可用时启用二次验证。验证码只用于自己发起并核实的操作。",
+      "mode": "dialogue",
+      "background": "res://assets/safety_choices/network-dialogue-account.webp",
+      "summary": "发现陌生登录后，通过官方入口检查登录记录和设备，退出异常会话。换掉重复使用的密码，给重要账号各设一条长密码，有条件就开启二次验证。",
       "sources": [
+        "https://www.spp.gov.cn/spp/jczdal/202004/t20200408_458415.shtml",
         "https://www.baiyinqu.gov.cn/XZJDBMDW/bmdw/byqwhtyhlyj/fdzdgknr/zczxwdk/art/2026/art_8cd50d52ccf141ddb442ff5187a01fe4.html",
         "https://www.cisa.gov/sites/default/files/2024-09/Secure-Our-World-4-Easy-Ways-Stay-Safe-Online-Tip-Sheet.pdf"
       ],
       "stages": [
         {
-          "title": "模拟账号设置",
-          "instruction": "给重要账号分别配置独立长口令，开启二次验证，关掉共享。",
+          "title": "我没登录过",
+          "speaker": "left",
+          "speaker_name": "小禾",
+          "instruction": "游戏提示有台陌生设备登录。游戏和邮箱用的是同一个密码，先查哪里？",
+          "note": "家庭演绎，参考最高检公布的账号密码复用案例。",
+          "reply_speaker": "right",
+          "reply_name": "爸爸",
           "controls": [
             {
-              "id": "unique",
-              "kind": "switch",
-              "label": "各账号使用独立长口令",
-              "feedback": "单个账号泄露时，其他账号有自己的口令。",
-              "initial": false,
-              "goal": true,
-              "undo": "账号又会复用口令。"
+              "id": "game_only",
+              "kind": "reject",
+              "label": "只管游戏，邮箱还能打开就行",
+              "feedback": "同一条密码可能也让邮箱暴露。两个账号都要查。"
             },
             {
-              "id": "two_step",
-              "kind": "switch",
-              "label": "二次验证",
-              "feedback": "只靠一条密码已经不能完成登录。",
-              "initial": false,
-              "goal": true,
-              "undo": "二次验证已关闭。"
-            },
-            {
-              "id": "sharing",
-              "kind": "switch",
-              "label": "在公共桌面展示口令",
-              "feedback": "旁人看不到桌面上的口令。",
-              "initial": true,
-              "goal": false,
-              "undo": "公共桌面重新展示口令。"
-            },
-            {
-              "id": "save",
+              "id": "review_both",
               "kind": "advance",
-              "label": "保存安全设置",
-              "feedback": "",
-              "blocked": "三项设置都需要检查。"
+              "label": "进游戏和邮箱的官方入口查登录记录",
+              "feedback": "好，先退出不认识的设备，再分别换掉两个账号的密码。"
+            },
+            {
+              "id": "wait_for_changes",
+              "kind": "reject",
+              "label": "先看看游戏装备有没有少，再决定",
+              "feedback": "即使东西没少，陌生会话也可能还开着。先处理账号。"
             }
           ]
         },
         {
-          "title": "验证码消息",
-          "instruction": "设置生效后，一位自称客服的人索要验证码。关闭这条消息。",
+          "title": "新密码怎么设",
+          "speaker": "left",
+          "speaker_name": "小禾",
+          "instruction": "我想设一条很长的密码，邮箱也用它。只记一条，行吗？",
+          "reply_speaker": "right",
+          "reply_name": "爸爸",
           "controls": [
             {
-              "id": "send",
+              "id": "same_long",
               "kind": "reject",
-              "label": "分享验证码",
-              "feedback": "验证码可能授权登录或其他操作，留在自己手里。"
+              "label": "用同一条长密码，足够长就行",
+              "feedback": "一旦某处泄露，知道这条密码的人仍可能打开另一个账号。"
             },
             {
-              "id": "close_message",
+              "id": "add_suffix",
+              "kind": "reject",
+              "label": "在原来的密码后各加一个数字",
+              "feedback": "只换一个数字，两条密码还是太像。给它们各设一条。"
+            },
+            {
+              "id": "separate_phrases",
               "kind": "advance",
-              "label": "关闭陌生私聊",
-              "feedback": ""
+              "label": "两个账号各设独立的长密码，有条件就开二次验证",
+              "feedback": "这样一个账号出问题时，另一个还有自己独立的保护。"
+            }
+          ]
+        },
+        {
+          "title": "验证码是谁发起的",
+          "speaker": "left",
+          "speaker_name": "小禾",
+          "instruction": "我没点登录，手机却收到验证码。游戏里有个人说他是客服，让我发给他。",
+          "reply_speaker": "right",
+          "reply_name": "爸爸",
+          "controls": [
+            {
+              "id": "reject_code",
+              "kind": "advance",
+              "label": "验证码不发，通过游戏内的官方客服核实",
+              "feedback": "对。也别批准陌生的登录请求，先和我一起看账号状态。"
+            },
+            {
+              "id": "confirm_identity",
+              "kind": "reject",
+              "label": "看他头像像客服，就把验证码发去",
+              "feedback": "头像不能证明身份。验证码留在自己手里。"
+            },
+            {
+              "id": "forward_code",
+              "kind": "reject",
+              "label": "把短信转给同学，让他先帮我判断",
+              "feedback": "验证码不用转给别人。可以告诉可信的大人发生了什么。"
             }
           ]
         }
       ]
     },
     "network-device-share-v1": {
-      "mode": "device",
-      "background": "res://assets/safety_choices/network.webp",
-      "summary": "用完自己的共用终端会话就退出，避免在设备上保存登录。发现他人账号留在屏幕上，告知工作人员。",
+      "mode": "dialogue",
+      "background": "res://assets/safety_choices/network-dialogue-device.webp",
+      "summary": "共用设备上发现他人账号仍开着，别翻看，告知工作人员。自己的账号不要保存口令或自动登录，用完主动退出并检查是否回到登录页。",
       "sources": [
+        "https://www.jsjc.gov.cn/shzs/fzzc/202603/t20260303_1312677.shtml",
         "https://www.baiyinqu.gov.cn/XZJDBMDW/bmdw/byqwhtyhlyj/fdzdgknr/zczxwdk/art/2026/art_8cd50d52ccf141ddb442ff5187a01fe4.html"
       ],
       "stages": [
         {
-          "title": "图书角的共用终端",
-          "instruction": "查完了借阅记录。先取消保存登录，再退出自己的账号。",
-          "note": "当前登录的是自己的借阅账号。",
+          "title": "上一位还没退出",
+          "speaker": "left",
+          "speaker_name": "小满",
+          "instruction": "电脑开着一位读者的借阅页。要不要点进个人资料，看看该找谁？",
+          "note": "图书馆演绎，参考宁波检察机关办理的旧手机未退出账号案。",
+          "reply_speaker": "right",
+          "reply_name": "图书馆老师",
           "controls": [
             {
-              "id": "remember",
-              "kind": "switch",
-              "label": "下次自动登录",
-              "feedback": "这台终端下次不会自动进入当前账号。",
-              "initial": true,
-              "goal": false,
-              "undo": "如果保留自动登录，下一位读者可能进入当前账号。"
-            },
-            {
-              "id": "close_window",
+              "id": "look_up_owner",
               "kind": "reject",
-              "label": "关闭窗口",
-              "feedback": "关闭窗口可能保留会话。请用退出功能。"
+              "label": "打开资料查名字，方便找人",
+              "feedback": "资料是对方的隐私，老师可以从服务台处理。"
             },
             {
-              "id": "sign_out",
+              "id": "take_photo",
+              "kind": "reject",
+              "label": "拍下页面发到读者群问问",
+              "feedback": "照片会把别人的借阅信息发出去。来服务台告诉我就行。"
+            },
+            {
+              "id": "notify_staff",
               "kind": "advance",
-              "label": "退出当前账号",
-              "feedback": "",
-              "blocked": "先关掉自动登录。"
+              "label": "不看页面内容，告诉值班老师",
+              "feedback": "我来处理这台电脑。你等它回到登录页再用。"
             }
           ]
         },
         {
-          "title": "另一台终端",
-          "instruction": "桌面保留着前一位读者的会话，值班老师就在一旁。",
-          "note": "自己的账号已退出。",
+          "title": "下次自动登录",
+          "speaker": "left",
+          "speaker_name": "小满",
+          "instruction": "浏览器问我要不要记住密码。明天还要来查预约，我怎么选？",
+          "reply_speaker": "right",
+          "reply_name": "图书馆老师",
           "controls": [
             {
-              "id": "browse",
+              "id": "remember_today",
               "kind": "reject",
-              "label": "打开对方的借阅详情",
-              "feedback": "详情可能含私人信息，让值班老师处理。"
+              "label": "先保存，明天用完再清掉",
+              "feedback": "今天之后还有别人要用，不能把自己的账号留在这里。"
             },
             {
-              "id": "report",
+              "id": "no_saved_login",
               "kind": "advance",
-              "label": "请值班老师处理",
-              "feedback": ""
+              "label": "不保存密码，也不勾选自动登录",
+              "feedback": "下次来再自己登录。这样后面的人不会用上你的凭据。"
+            },
+            {
+              "id": "remember_if_logout",
+              "kind": "reject",
+              "label": "保存密码，等会儿退出就行",
+              "feedback": "退出这次会话和清除浏览器保存的密码，是两回事。"
+            }
+          ]
+        },
+        {
+          "title": "关闭窗口之前",
+          "speaker": "left",
+          "speaker_name": "小满",
+          "instruction": "预约查到了，后面有人在等。我直接关窗口，账号也会退出吗？",
+          "reply_speaker": "right",
+          "reply_name": "图书馆老师",
+          "controls": [
+            {
+              "id": "sign_out",
+              "kind": "advance",
+              "label": "点退出账号，确认回到登录页再离开",
+              "feedback": "现在回到登录页了，下一位可以用自己的账号。"
+            },
+            {
+              "id": "close_window",
+              "kind": "reject",
+              "label": "只关窗口，账号肯定也退了",
+              "feedback": "关窗口有时仍会保留登录状态。先主动退出，再看屏幕。"
+            },
+            {
+              "id": "clear_history",
+              "kind": "reject",
+              "label": "清掉浏览记录就能离开",
+              "feedback": "浏览记录和登录状态是两回事。你的会话还需要退出。"
             }
           ]
         }
       ]
     },
     "network-message-check-v1": {
-      "mode": "device",
-      "background": "res://assets/safety_choices/network.webp",
-      "summary": "比对原文、发布方和日期。没有核实出处的截图先放入待核实，避免转发。",
+      "mode": "dialogue",
+      "background": "res://assets/safety_choices/network-message-dialogue.webp",
+      "summary": "先找发布方的原公告，再核对日期和内容。来源不明的消息先别转，请老师通过学校的正式渠道确认。",
       "sources": [
         "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260914_4863398.html",
         "https://gaj.beijing.gov.cn/xxfb/jfts/201912/t20191220_1367431.html"
       ],
       "stages": [
         {
-          "title": "班群里的开放通知",
-          "instruction": "点开学校公告与群聊截图里的时间，比较是不是同一周。",
+          "title": "放学路上",
+          "speaker": "left",
+          "speaker_name": "小宇",
+          "instruction": "班群说图书角明天不开。咱们约好去换书的，我要不要转给活动群？",
           "controls": [
             {
-              "id": "original",
-              "kind": "mark",
-              "label": "学校原公告｜本周六图书角开放。",
-              "feedback": "公告说的是本周六。"
+              "id": "share_first",
+              "kind": "reject",
+              "label": "我转给活动群看看",
+              "feedback": "等等，万一截图是旧的，活动群的人也会白担心。"
             },
             {
-              "id": "snapshot",
-              "kind": "mark",
-              "label": "群截图｜上周六图书角暂停开放。",
-              "feedback": "截图说的是上周六，不能用来判断这周的安排。"
-            },
-            {
-              "id": "check_new",
+              "id": "find_notice",
               "kind": "advance",
-              "label": "查看另一条群消息",
-              "feedback": "",
-              "blocked": "两个日期都需要核对。"
+              "label": "先找学校的原公告",
+              "feedback": "公告栏就在这儿。咱们把手机里的截图也拿出来，比一下。"
+            },
+            {
+              "id": "cancel_trip",
+              "kind": "reject",
+              "label": "群里都说了，就取消吧",
+              "feedback": "大家转的都是同一张图。先看看这张图是哪天的。"
             }
           ]
         },
         {
-          "title": "群截图归档",
-          "instruction": "把来源不明的截图拖进「待核实」。也可以先点截图，再点文件夹。",
-          "note": "学校的通知页暂时没有对应消息。",
+          "title": "公告栏前",
+          "speaker": "right",
+          "speaker_name": "小宁",
+          "instruction": "两条都写着周六。今天是 27 日，明天图书角开吗？",
+          "note": "学校公告　11 月 28 日（周六）开放\n群内截图　11 月 21 日（周六）暂停开放",
           "controls": [
             {
-              "id": "screenshot",
-              "kind": "carry",
-              "label": "匿名截图｜明天停课，请快转！",
-              "feedback": "截图缺少日期和发布方，先留待核实。"
-            },
-            {
-              "id": "pending",
-              "kind": "drop",
-              "label": "待核实文件夹",
-              "feedback": "已放入待核实。可以请老师从学校的正式渠道确认。",
-              "accept": "screenshot"
-            },
-            {
-              "id": "forward",
+              "id": "trust_old",
               "kind": "reject",
-              "label": "转发到班级群",
-              "feedback": "信息没有核实，继续转发容易误传。"
+              "label": "按群截图，明天不开",
+              "feedback": "截图上的 21 日是上周六，已经过去了。"
             },
+            {
+              "id": "wait_same",
+              "kind": "reject",
+              "label": "两条都写周六，再等等",
+              "feedback": "再看看日子。学校公告写的是 28 日，正好是明天。"
+            },
+            {
+              "id": "trust_notice",
+              "kind": "advance",
+              "label": "按学校新公告，明天开放",
+              "feedback": "我看清了，群里那张是上周的。明天还来得及换书。"
+            }
+          ]
+        },
+        {
+          "title": "群里又来一张图",
+          "speaker": "left",
+          "speaker_name": "小宇",
+          "instruction": "群里又有张图，说开放时间改到下午了。这个也要转吗？",
+          "note": "新截图写着「开放改到下午，快转！」\n截图上看不到日期和发布方。",
+          "controls": [
+            {
+              "id": "ask_teacher",
+              "kind": "advance",
+              "label": "先不转，请老师确认",
+              "feedback": "我陪你去问值班老师。等学校确认了，再跟大家说。"
+            },
+            {
+              "id": "share_as_maybe",
+              "kind": "reject",
+              "label": "转发时加一句「仅供参考」",
+              "feedback": "有人可能只看截图，还是会记错时间。咱们先问清楚。"
+            },
+            {
+              "id": "vote",
+              "kind": "reject",
+              "label": "群里问谁知道，按投票决定",
+              "feedback": "投票决定不了开放时间。值班老师能帮我们查学校的通知。"
+            }
+          ]
+        },
+        {
+          "title": "确认之后",
+          "speaker": "left",
+          "speaker_name": "小宇",
+          "instruction": "老师说时间没改。我把学校原公告发给大家。明天图书角见！",
+          "controls": [
             {
               "id": "finish",
               "kind": "advance",
-              "label": "请老师核实",
-              "feedback": "",
-              "blocked": "先把截图放进待核实文件夹。"
+              "label": "看看结算",
+              "feedback": ""
             }
           ]
         }

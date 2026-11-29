@@ -25,7 +25,7 @@ func _run() -> void:
 	var ids := catalogue.playable_ids()
 	var cues: Array[String] = []
 	app._journey_audio.cue_played.connect(func(cue: String) -> void: cues.append(cue))
-	_check(ids.size() == 60, "all old and new map stops are playable")
+	_check(ids.size() == 59, "all remaining map stops are playable")
 	var source := Catalog.read_json(Catalog.MANIFEST)
 	for island: Dictionary in source.maps:
 		for i in island.stops.size():
@@ -42,8 +42,8 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	var map: Control = app._screen
-	var start_id := "campus-canteen-check-v1"
-	var next_id := "campus-rain-check-v1"
+	var start_id := "campus-rain-check-v1"
+	var next_id := "campus-stairs-check-v1"
 	var before := map.get_node("%Map").scroll_vertical as int
 	var gesture := InputEventScreenTouch.new()
 	gesture.index = 47
@@ -55,7 +55,7 @@ func _run() -> void:
 	map._intro.start_button.pressed.emit()
 	await process_frame
 	var player: Control = app._screen
-	_check(player.scene_file_path.ends_with("find_three.tscn"), "first marker launches from ordinary map")
+	_check(player.scene_file_path.ends_with("scene_actions.tscn"), "first marker launches from ordinary map")
 	app._journey_audio._input(gesture)
 	_check(navigation_music.stream_paused, "navigation music stays paused after a gameplay touch")
 	player.finished.emit(true, 1.0)
@@ -68,14 +68,14 @@ func _run() -> void:
 	_check(not navigation_music.stream_paused, "returning to the map resumes navigation music")
 	_check(catalogue.status_for(start_id, app._save) == "complete", "first clear persists")
 	_check(catalogue.status_for(next_id, app._save) == "available", "next numbered stop unlocks")
-	_check(not catalogue.can_play("campus-stairs-check-v1", app._save), "third stop stays locked")
+	_check(not catalogue.can_play("campus-playground-check-v1", app._save), "third stop stays locked")
 	_check(map.get_node("%Map").scroll_vertical < before, "map pans up after the first clear")
 	_check(cues.count("plant-unlock") == 1, "first clear returns with one planting and unlock sequence")
 	map.get_node("%Back").pressed.emit()
 	await process_frame
 	picker = app._screen
 	var campus := picker.get_node("%SelectedIsland")
-	_check(campus.accessibility_name.contains("已完成 1 关，共 8 关"), "the center exposes the updated first clear")
+	_check(campus.accessibility_name.contains("已完成 1 关，共 7 关"), "the center exposes the updated first clear")
 	var stars := campus.get_node("Progress/ProgressStars")
 	_check(stars.get_child(0).visible and stars.get_child(0).texture.resource_path.ends_with("island-progress-star-full.webp"), "the first level keeps its filled star on the campus card")
 	_check(stars.get_child(1).visible and stars.get_child(1).texture.resource_path.ends_with("island-progress-star-empty.webp"), "the newly unlocked level keeps its empty star until cleared")
@@ -127,7 +127,7 @@ func _run() -> void:
 		DirAccess.remove_absolute(folder.path_join(file))
 	DirAccess.remove_absolute(folder)
 	if failures == 0:
-		print("PASS: all 60 levels, in-order unlocks, map pan, test unlock, music and two-tab local ranking")
+		print("PASS: all 59 levels, in-order unlocks, map pan, test unlock, music and two-tab local ranking")
 	quit(failures)
 
 func _check(condition: bool, label: String) -> void:

@@ -1,0 +1,41 @@
+{
+  "levels": {
+    "campus-rain-check-v1": {
+      "opening": "放学原定走东连廊，雨却还没停。从门厅找出两处隐患。",
+      "evidence": {
+        "courtyard": {
+          "label": "庭院积水",
+          "feedback": "庭院已经积水，看不清脚下的路。"
+        },
+        "threshold": {
+          "label": "门口湿滑",
+          "feedback": "门口的地砖湿了，跑过去容易滑倒。"
+        }
+      },
+      "routes": {
+        "courtyard": "穿过庭院",
+        "corridor": "走东连廊",
+        "foyer": "留在门厅"
+      },
+      "notices": [
+        {
+          "message": "东连廊入口临时封闭。请各班留在教学楼内的等候点。",
+          "destination": "foyer",
+          "feedback": "大家留在等候点，老师清点了人数。",
+          "result": "全班安全等候"
+        },
+        {
+          "message": "东连廊已检查并开放。请各班由老师带队通过。",
+          "destination": "corridor",
+          "feedback": "大家跟着老师走东连廊，绕开了积水。",
+          "result": "全班安全通过"
+        }
+      ],
+      "summary": "发现积水和湿滑处，留在安全的地方告诉老师。能否走某条路，以校方最新通知为准。",
+      "sources": [
+        "https://yjglj.beijing.gov.cn/art/2022/11/19/art_3950_244120.html",
+        "https://jw.beijing.gov.cn/xxgk/2024zcwj/2024qtwj/202404/t20240417_3620292.html"
+      ]
+    }
+  }
+}

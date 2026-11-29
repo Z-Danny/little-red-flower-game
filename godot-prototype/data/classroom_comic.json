@@ -1,0 +1,424 @@
+{
+  "hint": "先听同学说完。你可以陪他去找老师，也可以直接私下告诉老师你亲眼看到的事。",
+  "shots": [
+    {
+      "speaker": "我",
+      "line": "彩排散了，话筒还在讲台上。小宇走得很急。",
+      "bubble": "left"
+    },
+    {
+      "speaker": "我",
+      "line": "节目单还空着。午休时，小宇找我听他的开场白。",
+      "bubble": "right"
+    },
+    {
+      "speaker": "午休时",
+      "line": "他举起练习稿，让我看台词边上的几道记号。",
+      "bubble": "left",
+      "interaction": {
+        "type": "inspect",
+        "prompt": "看看台词边的记号。",
+        "options": [
+          {
+            "label": "看台词旁的斜线",
+            "reply": "斜线在两句中间，小宇练习时会在这里换气。",
+            "valid": true
+          }
+        ],
+        "art_area": [
+          0.61,
+          0.545,
+          0.26,
+          0.162
+        ]
+      }
+    },
+    {
+      "speaker": "小宇",
+      "line": "我容易念到一半停住。你坐前排，等我说完，好吗？",
+      "bubble": "left",
+      "balloon_layout": [
+        0.037,
+        0.51,
+        0.61
+      ]
+    },
+    {
+      "speaker": "彩排时",
+      "line": "轮到开场白。小宇拿着稿子，走到话筒前。",
+      "bubble": "left"
+    },
+    {
+      "speaker": "我",
+      "line": "第一句很顺。第二句刚开头，他张着嘴停了一下。",
+      "bubble": "right",
+      "balloon_layout": [
+        0.53,
+        0.435,
+        0.72
+      ]
+    },
+    {
+      "speaker": "我",
+      "line": "后排两人跟着学他。我旁边的人还在看自己的台本。",
+      "bubble": "left"
+    },
+    {
+      "speaker": "小宇",
+      "line": "我不演了。",
+      "bubble": "right",
+      "interaction": {
+        "type": "choice",
+        "prompt": "哪句是你亲眼看到的？",
+        "options": [
+          {
+            "label": "后排有人学他",
+            "reply": "我看见后排两个人学他停住的样子。",
+            "valid": true
+          },
+          {
+            "label": "他早就不想演",
+            "reply": "他折起了稿子。还想不想演，等他自己说。",
+            "valid": false
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "我",
+      "line": "大家还在收拾，小宇一个人往走廊那头走。",
+      "bubble": "left"
+    },
+    {
+      "speaker": "我",
+      "line": "走廊安静了。我离他几步远，轻轻叫他。",
+      "bubble": "right",
+      "interaction": {
+        "type": "choice",
+        "prompt": "这时怎么帮他？",
+        "options": [
+          {
+            "label": "先私下问问他",
+            "reply": "我先听他怎么想，也可以请老师来帮忙。",
+            "valid": true
+          },
+          {
+            "label": "把全班叫出来",
+            "reply": "先给他一点空间。也可以直接私下找老师。",
+            "valid": false
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "小宇",
+      "line": "他们学我，已经是第三次了。我还想演。",
+      "bubble": "left",
+      "balloon_layout": [
+        0.037,
+        0.495,
+        0.67
+      ]
+    },
+    {
+      "speaker": "小宇",
+      "line": "我想告诉陈老师。能私下说吗？我怕他们又笑。",
+      "bubble": "right",
+      "interaction": {
+        "type": "route",
+        "prompt": "怎么请陈老师帮忙？",
+        "options": [
+          {
+            "label": "陪他去找老师",
+            "reply": "小宇点点头，说想自己开口，也想让我陪着。",
+            "valid": true,
+            "route": "together"
+          },
+          {
+            "label": "我先去找老师",
+            "reply": "我告诉小宇，只跟老师说我亲眼看见的事。",
+            "valid": true,
+            "route": "private"
+          }
+        ]
+      },
+      "balloon_layout": [
+        0.51,
+        0.455,
+        0.63
+      ]
+    },
+    {
+      "speaker": "办公室门口",
+      "line": "办公室门开着。陈老师抬头看向走廊。",
+      "bubble": "left",
+      "routes": {
+        "together": {
+          "speaker": "小宇",
+          "line": "老师，我想单独说件事。能让他留下陪我吗？"
+        },
+        "private": {
+          "speaker": "我",
+          "line": "老师，我想私下说说彩排的事。小宇还没准备好。"
+        }
+      }
+    },
+    {
+      "speaker": "陈老师",
+      "line": "进来吧。我有时间，你们慢慢说。",
+      "bubble": "left",
+      "routes": {
+        "together": {
+          "speaker": "小宇",
+          "line": "第二句卡了一下，他们就学我。以前也有过。"
+        },
+        "private": {
+          "speaker": "我",
+          "line": "他念到第二句停了一下。后排两个人学他。"
+        }
+      },
+      "balloon_layout": [
+        0.037,
+        0.495,
+        0.64
+      ]
+    },
+    {
+      "speaker": "陈老师",
+      "line": "我先记下发生的事，会分别找在场的人谈。",
+      "bubble": "left",
+      "routes": {
+        "together": {
+          "speaker": "陈老师",
+          "line": "我先记下时间和经过，剩下的我会找人了解。"
+        },
+        "private": {
+          "speaker": "陈老师",
+          "line": "我记下了。我会先找小宇，再单独问在场的人。"
+        }
+      }
+    },
+    {
+      "speaker": "办公室里",
+      "line": "杯子旁有一把空椅子。办公室里很安静。",
+      "bubble": "left",
+      "routes": {
+        "together": {
+          "speaker": "我",
+          "line": "陈老师倒了水。小宇把攥皱的台本放下了。"
+        },
+        "private": {
+          "speaker": "陈老师",
+          "line": "这把椅子留给小宇。等他来，我先听他怎么想。"
+        }
+      },
+      "balloon_layout": [
+        0.037,
+        0.52,
+        0.58
+      ]
+    },
+    {
+      "speaker": "放学后",
+      "line": "外面快没人了。我们在走廊那扇窗边碰了面。",
+      "bubble": "left",
+      "routes": {
+        "together": {
+          "speaker": "小宇",
+          "line": "老师问我明早要不要试。我想今晚再想想。"
+        },
+        "private": {
+          "speaker": "我",
+          "line": "陈老师叫住小宇。他点点头，跟老师进了空教室。"
+        }
+      }
+    },
+    {
+      "speaker": "当天的谈话",
+      "line": "先单独聊聊。接下来怎么安排，让小宇自己选。",
+      "bubble": "left",
+      "routes": {
+        "together": {
+          "speaker": "小宇",
+          "line": "我跟老师说，只想找个安静的地方先试试。"
+        },
+        "private": {
+          "speaker": "小宇",
+          "line": "老师单独听了我说。我想在空教室先试一遍。"
+        }
+      },
+      "balloon_layout": [
+        0.035,
+        0.51,
+        0.88
+      ]
+    },
+    {
+      "speaker": "第二天",
+      "line": "我们早到了几分钟。门开着，里面没有别人。",
+      "bubble": "left"
+    },
+    {
+      "speaker": "陈老师",
+      "line": "你可以先坐一会儿。想念的时候，我在门边。",
+      "bubble": "right",
+      "balloon_layout": [
+        0.4,
+        0.49,
+        0.84
+      ]
+    },
+    {
+      "speaker": "小宇",
+      "line": "我想试。让我看看第一句，好了就点头。",
+      "bubble": "left",
+      "interaction": {
+        "type": "choice",
+        "prompt": "现在怎么做？",
+        "options": [
+          {
+            "label": "等他点头",
+            "reply": "我坐在前排，等他抬起头来。",
+            "valid": true,
+            "wait_seconds": 1.0,
+            "after_wait": "小宇抬起头，朝我点了一下头。"
+          },
+          {
+            "label": "替他说第一句",
+            "reply": "小宇想按自己的节奏开口。先等他点头。",
+            "valid": false
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "小宇",
+      "line": "好了。要是我停住了，等我一下，我接着念。",
+      "bubble": "left",
+      "balloon_layout": [
+        0.035,
+        0.54,
+        0.89
+      ]
+    },
+    {
+      "speaker": "我",
+      "line": "他停了一拍。没人抢话，他抬头把下一句念完。",
+      "bubble": "left",
+      "balloon_layout": [
+        0.035,
+        0.45,
+        0.84
+      ]
+    },
+    {
+      "speaker": "小宇",
+      "line": "我写了「停一停，接着念」。下次我还想自己开场。",
+      "bubble": "right"
+    }
+  ],
+  "pages": [
+    {
+      "texture": "res://assets/classroom_comic/comic-01.jpg",
+      "cuts": [
+        [
+          0.2549,
+          0.2093
+        ],
+        [
+          0.4795,
+          0.526
+        ],
+        [
+          0.7617,
+          0.7171
+        ]
+      ]
+    },
+    {
+      "texture": "res://assets/classroom_comic/comic-02.jpg",
+      "cuts": [
+        [
+          0.2513,
+          0.2113
+        ],
+        [
+          0.4811,
+          0.5348
+        ],
+        [
+          0.779,
+          0.7354
+        ]
+      ]
+    },
+    {
+      "texture": "res://assets/classroom_comic/comic-03.jpg",
+      "cuts": [
+        [
+          0.25626,
+          0.20029
+        ],
+        [
+          0.4792,
+          0.52679
+        ],
+        [
+          0.7807,
+          0.72567
+        ]
+      ]
+    },
+    {
+      "texture": "res://assets/classroom_comic/comic-04.jpg",
+      "cuts": [
+        [
+          0.26858,
+          0.21299
+        ],
+        [
+          0.48344,
+          0.53328
+        ],
+        [
+          0.78063,
+          0.7271
+        ]
+      ]
+    },
+    {
+      "texture": "res://assets/classroom_comic/comic-05.jpg",
+      "cuts": [
+        [
+          0.2656,
+          0.2135
+        ],
+        [
+          0.4857,
+          0.5273
+        ],
+        [
+          0.7728,
+          0.7243
+        ]
+      ]
+    },
+    {
+      "texture": "res://assets/classroom_comic/comic-06.jpg",
+      "cuts": [
+        [
+          0.2868,
+          0.2262
+        ],
+        [
+          0.471,
+          0.5238
+        ],
+        [
+          0.7773,
+          0.7178
+        ]
+      ]
+    }
+  ]
+}

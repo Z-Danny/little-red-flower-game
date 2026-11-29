@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://scripts/archipelago.gd" id="1"]
 [ext_resource type="Theme" path="res://theme/storybook.tres" id="14"]
@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" path="res://assets/ui/island-campus.webp" id="5"]
 [ext_resource type="Texture2D" path="res://assets/ui/island-home.webp" id="6"]
 [ext_resource type="Texture2D" path="res://assets/ui/island-traffic.webp" id="7"]
-[ext_resource type="Texture2D" path="res://assets/ui/island-water.webp" id="8"]
 [ext_resource type="Texture2D" path="res://assets/ui/island-network.webp" id="9"]
 [ext_resource type="Texture2D" path="res://assets/ui/island-emergency.webp" id="10"]
 [ext_resource type="Texture2D" path="res://assets/ui/island-social.webp" id="11"]
@@ -36,16 +35,10 @@ island_id = &"traffic"
 title = "交通安全"
 art = ExtResource("7")
 
-[sub_resource type="Resource" id="Water"]
-script = ExtResource("3")
-island_id = &"water"
-title = "防溺水安全"
-art = ExtResource("8")
-
 [sub_resource type="Resource" id="Network"]
 script = ExtResource("3")
 island_id = &"network"
-title = "网络安全"
+title = "网络反诈"
 art = ExtResource("9")
 
 [sub_resource type="Resource" id="Emergency"]
@@ -81,7 +74,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("14")
 script = ExtResource("1")
-islands = Array[Resource]([SubResource("Campus"), SubResource("House"), SubResource("Traffic"), SubResource("Water"), SubResource("Network"), SubResource("Emergency"), SubResource("Social"), SubResource("Food"), SubResource("Outdoor")])
+islands = Array[Resource]([SubResource("Campus"), SubResource("House"), SubResource("Traffic"), SubResource("Network"), SubResource("Emergency"), SubResource("Social"), SubResource("Food"), SubResource("Outdoor")])
 
 [node name="Sky" type="TextureRect" parent="."]
 layout_mode = 1

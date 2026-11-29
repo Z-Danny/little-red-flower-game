@@ -4,6 +4,7 @@ signal play_requested(level_id: String)
 signal back_requested
 signal home_requested
 signal progress_requested
+signal construction_requested
 signal intro_layout_changed(level_id: String)
 
 const IslandInfo = preload("res://scripts/island_info.gd")
@@ -25,6 +26,7 @@ const TOOLBAR_BOOK_SIZE := Vector2(82.0, 54.0)
 const TOOLBAR_TITLE_SIZE := Vector2(262.0, 54.0)
 const TOOLBAR_HOME_SIZE := Vector2(48.0, 48.0)
 const TOOLBAR_FLOWER_SIZE := 46.0
+const CONSTRUCTION_PLOT_HEIGHT := 306.0
 
 var _catalog: Catalog
 var _save: Save
@@ -40,12 +42,14 @@ var _header_layout := _header_storage.value
 var _header_icon_offsets := _header_storage.icons.duplicate()
 var _header_icon_defaults := {}
 var _safe_top := 0.0
+var _safe_bottom := 0.0
 var _capsule := Vector2.ZERO
 var _source_size := Vector2i.ZERO
 var _source_points: Dictionary = {}
 var _source_scale := Vector2.ONE
 
 @onready var _map: ScrollContainer = %Map
+@onready var _region := $Region
 @onready var _painting: Control = %Painting
 @onready var _header: Control = $Header
 @onready var _corner_tools: CornerTools = %MapTools
@@ -53,6 +57,7 @@ var _source_scale := Vector2.ONE
 @onready var _back_button: TextureButton = %Back
 @onready var _home_button: TextureButton = _corner_tools.get_node("HomeButton")
 @onready var _progress_button: TextureButton = _corner_tools.get_node("ProgressButton")
+@onready var _construction_site: TextureButton = %ConstructionSite
 @onready var _header_icons := {"back": _back_button, "home": _home_button, "progress": _progress_button}
 
 func _ready() -> void:
@@ -63,6 +68,9 @@ func _ready() -> void:
 	_intro.started.connect(_start_selected)
 	_corner_tools.home_pressed.connect(_request_tool.bind(home_requested))
 	_corner_tools.progress_pressed.connect(_request_tool.bind(progress_requested))
+	_construction_site.pressed.connect(_request_tool.bind(construction_requested))
+	_region.level_selected.connect(inspect)
+	_region.construction_requested.connect(_request_tool.bind(construction_requested))
 	_map.get_v_scroll_bar().value_changed.connect(func(_scroll: float) -> void: _keep_plaques_clear())
 	_map.item_rect_changed.connect(_keep_plaques_clear)
 	_map.resized.connect(func() -> void: _reflow_map.call_deferred())
@@ -71,8 +79,9 @@ func _ready() -> void:
 	resized.connect(_layout_header)
 	_layout_header()
 
-func set_header_safe_area(safe_top: float, capsule: Vector2) -> void:
+func set_header_safe_area(safe_top: float, capsule: Vector2, safe_bottom := 0.0) -> void:
 	_safe_top = safe_top
+	_safe_bottom = safe_bottom
 	_capsule = capsule
 	_layout_header()
 
@@ -103,6 +112,7 @@ func _layout_header() -> void:
 	$Header/TitlePlate.position = Vector2(290.0 * horizontal, row_center) - $Header/TitlePlate.size * 0.5
 	%Title.add_theme_font_size_override("font_size", maxi(18, roundi(29.0 * fit)))
 	_layout_header_icons()
+	_region.layout_hud(_header.position.y + _header.size.y, _safe_bottom)
 
 func _icon_size(icon: Control) -> Vector2:
 	return icon.size * icon.scale
@@ -168,7 +178,7 @@ func _scroll_to_bottom() -> void:
 	var scrollbar := _map.get_v_scroll_bar()
 	_map.scroll_vertical = roundi(scrollbar.max_value - scrollbar.page)
 
-func setup(info: IslandInfo, _index: int, catalogue: Catalog, progress: Save, test_unlock: bool = false, focus_level: String = "", next_level: String = "", planting := false, enable_legacy_editor := true) -> void:
+func setup(info: IslandInfo, _index: int, catalogue: Catalog, progress: Save, test_unlock: bool = false, focus_level: String = "", next_level: String = "", planting := false, enable_legacy_editor := true, has_construction := false) -> void:
 	_catalog = catalogue
 	_save = progress
 	_test_unlock = test_unlock
@@ -179,12 +189,25 @@ func setup(info: IslandInfo, _index: int, catalogue: Catalog, progress: Save, te
 		_map.hide()
 		refresh_progress()
 		return
+	if layout.has("region_image"):
+		_map.hide()
+		_region.setup(layout)
+		refresh_progress()
+		if not next_level.is_empty():
+			_region.open_levels.call_deferred(next_level)
+		return
 	_source_size = Vector2i(int(layout.width), int(layout.height))
 	var map_size := _map_canvas_size()
 	_source_scale = map_size / Vector2(_source_size)
 	var positions := MapPositions.new()
-	_painting.custom_minimum_size = map_size
+	_construction_site.visible = has_construction
+	%ConstructionPlot.visible = has_construction
+	%Art.offset_bottom = -_construction_height()
+	_painting.custom_minimum_size = map_size + Vector2(0, _construction_height())
 	%Art.texture = load(layout.image) as Texture2D
+	var divider: Dictionary = layout.get("divider", {})
+	if not divider.is_empty():
+		_add_section_divider(divider)
 	for entry: Dictionary in layout.stops:
 		var fallback := Vector2i(int(entry.x), int(entry.y))
 		var point := positions.position_for(entry.id, fallback)
@@ -215,6 +238,41 @@ func setup(info: IslandInfo, _index: int, catalogue: Catalog, progress: Save, te
 	var next := _buttons.get(next_level) as MapStop
 	_arrive.call_deferred(focus if is_instance_valid(focus) else _first_playable, next, planting)
 
+func _construction_height() -> float:
+	return CONSTRUCTION_PLOT_HEIGHT if _construction_site.visible else 0.0
+
+func show_construction_site(state: Dictionary, art: Texture2D, plot: Texture2D) -> void:
+	if _region.visible:
+		_region.set_construction(state, art)
+		return
+	%ConstructionArt.texture = art
+	%ConstructionPlot.texture = plot
+	var activity := "  可建造" if state.can_build else ""
+	%ConstructionStatus.text = "岛屿建设 %d/%d%s" % [state.stage, state.stage_count, activity]
+	_construction_site.accessibility_name = %ConstructionStatus.text
+	_construction_site.tooltip_text = %ConstructionStatus.text
+
+func focus_construction() -> void:
+	if _region.visible:
+		_region.focus_site()
+		return
+	_stop_map_motion()
+	_scroll_to_bottom()
+
+func _add_section_divider(divider: Dictionary) -> void:
+	var label := Label.new()
+	label.name = "SectionDivider"
+	label.text = divider.title
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_font_size_override("font_size", 26)
+	label.add_theme_color_override("font_color", Color("344833"))
+	_painting.add_child(label)
+	label.anchor_right = 1.0
+	label.anchor_top = float(divider.top) / float(_source_size.y)
+	label.anchor_bottom = float(divider.top + divider.height) / float(_source_size.y)
+
 func _map_canvas_size() -> Vector2:
 	var width := _map.size.x if _map.size.x > 0.0 else DESIGN_WIDTH
 	var natural_height := width * _source_size.y / _source_size.x
@@ -224,13 +282,14 @@ func _reflow_map() -> void:
 	if _source_size.x <= 0 or _source_size.y <= 0:
 		return
 	var map_size := _map_canvas_size()
-	if _painting.custom_minimum_size.is_equal_approx(map_size):
+	var painting_size := map_size + Vector2(0, _construction_height())
+	if _painting.custom_minimum_size.is_equal_approx(painting_size):
 		return
 	var scroll := _map.get_v_scroll_bar()
 	var at_bottom := scroll.value >= scroll.max_value - scroll.page - 1.0
 	var source_top := scroll.value / _source_scale.y
 	_source_scale = map_size / Vector2(_source_size)
-	_painting.custom_minimum_size = map_size
+	_painting.custom_minimum_size = painting_size
 	if is_instance_valid(_position_editor):
 		_position_editor.set_source_scale(_source_scale)
 	for id: String in _buttons:
@@ -255,10 +314,25 @@ func _add_stop(entry: Dictionary, island_id: String, ground: Vector2, map_size: 
 	stop.selected.connect(inspect.bind(id))
 	_buttons[id] = stop
 
+## Spendable flowers (earned minus spent on construction). -1 falls back to
+## the journey total for callers that have no construction wallet.
+var wallet_flowers := -1
+
+func set_wallet_flowers(count: int) -> void:
+	wallet_flowers = count
+	_corner_tools.set_wallet(count)
+
+func set_map_seeds(count: int) -> void:
+	if _region.visible:
+		_region.set_seeds(count)
+
 func refresh_progress(progress: Save = null) -> void:
 	if progress != null:
 		_save = progress
-	_corner_tools.set_wallet(_save.total(_catalog.playable_ids()))
+	_corner_tools.set_wallet(wallet_flowers if wallet_flowers >= 0 else _save.total(_catalog.playable_ids()))
+	if _region.visible:
+		_region.refresh_progress(_catalog, _save, _test_unlock)
+		return
 	_first_playable = null
 	var first_complete: MapStop
 	for id: String in _buttons:
@@ -276,7 +350,7 @@ func inspect(id: String) -> void:
 	if %Intro.visible or _editing_layout():
 		return
 	_selected = _catalog.entry_for(id)
-	if _selected.is_empty() or not _buttons.has(id):
+	if _selected.is_empty() or not _has_level(id):
 		return
 	var status := _catalog.status_for(id, _save, _test_unlock)
 	var requirement := _status_text(status, id)
@@ -288,7 +362,7 @@ func inspect(id: String) -> void:
 	intro_layout_changed.emit(id)
 
 func _lock_map_input(value: bool) -> void:
-	for control: Control in [_map, $Header]:
+	for control: Control in [_map, _region, $Header]:
 		control.process_mode = Node.PROCESS_MODE_DISABLED if value else Node.PROCESS_MODE_INHERIT
 	if is_instance_valid(_position_editor):
 		_position_editor.set_entry_visible(not value)
@@ -296,8 +370,11 @@ func _lock_map_input(value: bool) -> void:
 
 func _start_selected() -> void:
 	var id: String = _selected.get("id", "")
-	if _buttons.has(id) and _catalog.can_play(id, _save, _test_unlock):
+	if _has_level(id) and _catalog.can_play(id, _save, _test_unlock):
 		play_requested.emit(id)
+
+func _has_level(id: String) -> bool:
+	return _region.has_level(id) if _region.visible else _buttons.has(id)
 
 func _request_tool(request: Signal) -> void:
 	if not %Intro.visible and not _editing_layout():
@@ -366,7 +443,7 @@ func _back() -> void:
 		_header_editor.request_close()
 	elif is_instance_valid(_position_editor) and _position_editor.is_editing():
 		_position_editor.request_close()
-	else:
+	elif not _region.visible or not _region.dismiss_levels():
 		back_requested.emit()
 
 func _dismiss_intro() -> void:
@@ -375,7 +452,9 @@ func _dismiss_intro() -> void:
 	_intro.hide()
 	intro_layout_changed.emit("")
 	_lock_map_input(false)
-	if _buttons.has(_selected.get("id", "")):
+	if _region.visible:
+		_region.focus_level(_selected.id)
+	elif _buttons.has(_selected.get("id", "")):
 		_buttons[_selected.id].focus_plaque()
 
 func _editing_layout() -> bool:

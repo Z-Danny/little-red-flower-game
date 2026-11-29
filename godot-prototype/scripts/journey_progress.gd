@@ -22,7 +22,7 @@ func _ready() -> void:
 	%RankTab.pressed.connect(_set_tab.bind(true))
 	_set_tab(false)
 
-func display(catalogue: Catalog, save: Save, profiles: Profiles) -> void:
+func display(catalogue: Catalog, save: Save, profiles: Profiles, construction: RefCounted = null) -> void:
 	_profiles = profiles
 	var ids := catalogue.playable_ids()
 	var cleared := 0
@@ -35,7 +35,7 @@ func display(catalogue: Catalog, save: Save, profiles: Profiles) -> void:
 		for row in list.get_children():
 			list.remove_child(row)
 			row.queue_free()
-	for row in profiles.rows(ids, save):
+	for row in profiles.rows(ids, save, construction):
 		_build_rank(row)
 	var source := Catalog.read_json(Catalog.MANIFEST)
 	for map: Dictionary in source.get("maps", []):
@@ -62,14 +62,14 @@ func _set_tab(ranking: bool) -> void:
 	%RankBody.visible = ranking
 	%RankTab.modulate = Color.WHITE if ranking else Color("c9b792")
 	%ProgressTab.modulate = Color("c9b792") if ranking else Color.WHITE
-	$Card/Note.text = "本机玩家按花数排名，同分并列。" if ranking else "重玩只补发超过原成绩的小红花。"
+	$Card/Note.text = "按片区建设进度排名，进度相同再比小红花。班级、年级排行暂未联网，目前只比本机玩家。" if ranking else "重玩只补发超过原成绩的小红花。"
 
 func _build_rank(row: Dictionary) -> void:
 	var button := Button.new()
 	var rank := "第 %d 名" % row.rank if row.rank > 0 else "未上榜"
 	var current: bool = row.id == _profiles.active_id
 	var region: String = row.region
-	button.text = "%s　%s　%d 朵%s" % [rank, row.name, row.flowers, " · 我" if current else ""]
+	button.text = "%s　%s　建设 %d/%d · %d 朵%s" % [rank, row.name, row.built, row.built_total, row.flowers, " · 我" if current else ""]
 	if not region.is_empty():
 		button.text += "\n" + region
 	button.custom_minimum_size.y = 65

@@ -33,13 +33,13 @@
       "path": "res://assets/configured_runner/levels/lift-wait.json"
     },
     "well-call": {
-      "skinId": "paperbook",
+      "skinId": "realistic-v1",
       "adapter": "legacy",
       "sourceHashes": {
-        "rules": "9514d7c390d00cb405bb2096e68944ae541e582c79825f874ededdc84d2aa9ee",
-        "skin": "6b6bda615bcc1a7c7b3123a1f08693e4d6f4cf15fa12ffab6d50cbd02a94b196"
+        "rules": "33dc4c823da396436ff057ca25fc6add0f2ab0ebe34078ca4b591b1ec703e0b0",
+        "skin": "233985d225cee1f878a79b8d9a1d7629b2d4e915f12d29b31381b286b8eb94bd"
       },
-      "packageSha256": "92a5d95c9903d6c459e3a8cca1c70a6a65513b9fb5cc99e9b3ac24ac79d4fea9",
+      "packageSha256": "987ca03252fa6704a4979d26f094d6c4c25b9d8589a5edfc59e343facff9dfb6",
       "path": "res://assets/configured_runner/levels/well-call.json"
     },
     "quake-cover-practice": {
@@ -63,13 +63,13 @@
       "path": "res://assets/configured_runner/levels/quake-exit-practice.json"
     },
     "collapse-signal-practice": {
-      "skinId": "paper-gouache",
+      "skinId": "realistic-v1",
       "adapter": "staged-practice",
       "sourceHashes": {
-        "rules": "909f1d8cf8af4f14f07bcc09eb85410ec03901b7864b4a5439625497c3ff20fe",
-        "skin": "c8c4b9cb08438a2f46dc11f30cbde582adaf3d6f51ac41ef21c137b782142337"
+        "rules": "055b8bdc7467ac950fe6284665dac4f91411546ffdd24cc58288c1bc89325d3e",
+        "skin": "f65ca429521d94fd0190efd08b2b1ce80bd54331c1edf9fb52621962953d576b"
       },
-      "packageSha256": "53005c1a5d21108950ccc3c7290c110d9c279aa26e55cfaeb2bf9b4add5d1a10",
+      "packageSha256": "7a49cd75949eedd91053f2f1159881cf373da3f77838b5d30c11cf61dfbc47ad",
       "path": "res://assets/configured_runner/levels/collapse-signal-practice.json"
     },
     "flood-highground-practice": {
@@ -83,13 +83,13 @@
       "path": "res://assets/configured_runner/levels/flood-highground-practice.json"
     },
     "car-window-practice": {
-      "skinId": "paper-gouache",
+      "skinId": "realistic-v1",
       "adapter": "staged-practice",
       "sourceHashes": {
-        "rules": "e04df3ed213ab62fc2737dad30a11792cbfda3c287130d54dc78d5e5a2b1af70",
-        "skin": "bccf7c2acfd98b90dac86f051c969c883c6133804d9980f8bae32e59c94533f4"
+        "rules": "a797996db160c42b68af27903f879003b82f6af4c5ecc889c5fa8983354984dd",
+        "skin": "7f74381ee5a3d71f79116d4f6fce50acfbd3b6d00e02385c24302240d316a4fb"
       },
-      "packageSha256": "aa552266005ce4e7d97df372bc4508ef40e93c6ed129df087606aeae7f9b54ca",
+      "packageSha256": "f0c0c76247f72dbbb0b9da35567669f2d39cda1e725b0b4b90a7e039af8b5acc",
       "path": "res://assets/configured_runner/levels/car-window-practice.json"
     },
     "lift-contact-practice": {
@@ -123,13 +123,13 @@
       "path": "res://assets/configured_runner/levels/fire-stairs-practice.json"
     },
     "first-aid-aed": {
-      "skinId": "realistic-v2",
+      "skinId": "handpainted-aed-v1",
       "adapter": "scenario-practice",
       "sourceHashes": {
         "rules": "c16a55a5dfbbe632f5b4412a4a28fab6bd0bbdd800d3402a2002a6b5e7d832c6",
-        "skin": "d164db7627d54bec7f845a467419382852da00453d77fee48755834713383348"
+        "skin": "5d7c67c8f98c3cd1f0f0c94416583acf8df09b2f47376c688cf92b4a038c8267"
       },
-      "packageSha256": "91b85f2483bc0ae39340f9999fc50010fa2a23eb7ec890381dc84a0944f14cbf",
+      "packageSha256": "7445ab219dd40c3e92ad84d1296596e88562b9b5a80aff252cc2279c4dcf9f13",
       "path": "res://assets/configured_runner/levels/first-aid-aed.json"
     }
   }

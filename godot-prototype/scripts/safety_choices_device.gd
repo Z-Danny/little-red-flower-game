@@ -2,13 +2,16 @@ extends Control
 
 signal solved
 signal cue_requested(cue: String)
+signal stage_changed(stage: Dictionary)
 
 const Painted = preload("res://scripts/painted_chrome.gd")
 const CARD_ART = preload("res://assets/safety_choices/card.webp")
 const BUTTON_ART = preload("res://assets/safety_choices/button.webp")
 const DeviceItem = preload("res://scripts/safety_choices_device_item.gd")
+const Phone = preload("res://scripts/safety_choices_phone.gd")
 
 var _stages: Array = []
+var _handheld_art := ""
 var _stage := 0
 var _state: Dictionary = {}
 var _rows: Dictionary = {}
@@ -43,13 +46,47 @@ static func is_valid(stages: Variant) -> bool:
 		if endings != 1: return false
 	return true
 
-func setup(stages: Array) -> void:
+func setup(stages: Array, handheld_art: String = "") -> void:
 	_stages = stages
+	_handheld_art = handheld_art
 
 func _ready() -> void:
+	if not _handheld_art.is_empty():
+		_setup_handheld()
 	_show_stage()
 
+func _setup_handheld() -> void:
+	%StudentRest.hide()
+	%StudentPoint.hide()
+	var device: Control = $Device
+	device.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	device.offset_left = -219.0
+	device.offset_top = 123.0
+	device.offset_right = 219.0
+	device.offset_bottom = 999.0
+	$Device/Bezel.hide()
+	%PhoneChrome.show()
+	var screen: PanelContainer = $Device/Screen
+	screen.offset_left = 24.0
+	screen.offset_top = 65.0
+	screen.offset_right = -24.0
+	screen.offset_bottom = -47.0
+	screen.clip_contents = true
+	screen.add_theme_stylebox_override("panel", Phone.inset(Phone.panel(Color.TRANSPARENT, 0), 10, 6))
+	%DeviceApp.add_theme_color_override("font_color", Phone.INK)
+	%DeviceStep.add_theme_color_override("font_color", Phone.SECONDARY)
+	%DeviceInstruction.add_theme_color_override("font_color", Phone.INK)
+	%DeviceNote.add_theme_color_override("font_color", Phone.SECONDARY)
+	%DeviceFeedback.add_theme_color_override("font_color", Phone.INK)
+	%DeviceFeedbackCard.add_theme_stylebox_override("panel", Phone.inset(Phone.panel(Color("e2edf9"), 13), 14, 11))
+	%DeviceDivider.add_theme_stylebox_override("separator", Phone.panel(Color("cbd8e8"), 1))
+	%DeviceDivider.show()
+	if ResourceLoader.exists(_handheld_art, "Texture2D"):
+		%HandGrip.texture = load(_handheld_art) as Texture2D
+		%HandGrip.show()
+
 func focus_action() -> void:
+	if not is_visible_in_tree(): return
 	var first: Button = %DeviceRows.get_child(0)
 	if first != null: first.grab_focus()
 
@@ -72,6 +109,8 @@ func _show_stage() -> void:
 		_state[item.id] = item.get("initial", false)
 		var button := DeviceItem.new()
 		button.name = item.id
+		button.set_meta(&"page_layout_selectable", true)
+		button.set_meta(&"page_layout_dynamic_text", true)
 		button.kind = item.kind
 		button.accepted_id = item.get("accept", "")
 		button.dropped.connect(_drop.bind(item))
@@ -85,6 +124,7 @@ func _show_stage() -> void:
 	_sync()
 	_animate(false, true)
 	%DeviceScroll.set_deferred("scroll_vertical", 0)
+	stage_changed.emit(stage)
 
 func _goal_met(item: Dictionary) -> bool:
 	return _state[item.id] == item.get("goal", true)
@@ -118,6 +158,9 @@ func _sync() -> void:
 				if marked: suffix = "　已归档"
 		button.text = item.label + suffix
 		var action: bool = item.kind in ["advance", "drop"]
+		if not _handheld_art.is_empty():
+			Phone.style_button(button, action, marked)
+			continue
 		Painted.action(button, BUTTON_ART if action else CARD_ART, Color("273c28") if marked else Color("382615"))
 		for style_name in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
 			var style := button.get_theme_stylebox(style_name) as StyleBoxTexture
@@ -142,6 +185,12 @@ func _press(item: Dictionary) -> void:
 		"carry":
 			if _state[item.id]: return
 			_carried = item.id
+			cue_requested.emit("pickup")
+			%DeviceFeedback.text = ""
+			%DeviceFeedbackCard.hide()
+			_animate(true, false)
+			_sync()
+			return
 		"drop":
 			_drop(_carried, item)
 			return
@@ -179,25 +228,27 @@ func _drop(id: String, item: Dictionary) -> void:
 	_sync()
 
 func _feedback(copy: String, positive: bool) -> void:
-	cue_requested.emit("pickup" if positive and not _carried.is_empty() else "correct" if positive else "wrong")
+	cue_requested.emit("correct" if positive else "wrong")
 	%DeviceFeedback.text = copy
 	%DeviceFeedbackCard.show()
 	_animate(positive, false)
 
 func _animate(positive: bool, transition: bool) -> void:
 	if _motion != null: _motion.kill()
-	%StudentRest.show()
-	%StudentRest.modulate.a = 1.0
-	%StudentPoint.visible = positive
-	%StudentPoint.position = _point_origin
-	%StudentPoint.modulate.a = 1.0
+	var show_student := _handheld_art.is_empty()
+	if show_student:
+		%StudentRest.show()
+		%StudentRest.modulate.a = 1.0
+		%StudentPoint.visible = positive
+		%StudentPoint.position = _point_origin
+		%StudentPoint.modulate.a = 1.0
 	%DeviceContents.modulate.a = 1.0
 	%DeviceFeedback.modulate.a = 1.0
 	_motion = create_tween()
 	if transition:
 		%DeviceContents.modulate.a = 0.0
 		_motion.tween_property(%DeviceContents, "modulate:a", 1.0, 0.28)
-	elif positive:
+	elif positive and show_student:
 		%StudentPoint.position.x += 8.0
 		%StudentPoint.modulate.a = 0.0
 		_motion.tween_property(%StudentPoint, "position:x", _point_origin.x, 0.27).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)

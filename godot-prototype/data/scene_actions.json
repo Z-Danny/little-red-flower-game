@@ -1,163 +1,312 @@
 {
   "levels": {
     "campus-playground-check-v1": {
-      "opening": "体育老师巡场。先把跑道清出来，再带学生热身。",
-      "result": "操场检查完毕",
-      "summary": "体育活动前由老师检查场地和器材，处理障碍，让学生远离损坏器材，再组织热身。",
+      "opening": "warmup",
+      "result": "操场安全练习完成",
+      "summary": "运动前先热身，绕开正在使用的跑道。听口令收球，碰撞后停下报告。器材分类放回原位，保持通道畅通。",
       "source": [
         {
           "publisher": "教育部",
-          "url": "https://www.moe.gov.cn/srcsite/A17/moe_943/moe_946/201505/t20150515_189495.html"
+          "url": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582362336303.pdf"
         },
         {
-          "publisher": "北京市人大常委会",
-          "url": "https://www.beijing.gov.cn/zhengce/dfxfg/202103/t20210313_2306746.html"
+          "publisher": "烟台八角中心小学",
+          "url": "https://www.yantai.gov.cn/col/col75775/art/2026/art_d48f670a19954831a1258ccf257d8e11.html"
+        },
+        {
+          "publisher": "烟台大学附属小学翡翠校区",
+          "url": "https://www.yantai.gov.cn/art/2025/5/26/art_86569_3183869.html"
         }
       ],
-      "zones": [
-        {
-          "id": "rack",
-          "label": "器材架"
+      "story": {
+        "warmup": {
+          "text": "大家还在做准备活动。\n小宇从器材筐拿了球，想先投一次。",
+          "actions": [
+            {
+              "label": "先和大家一起热身",
+              "next": "crossing"
+            },
+            {
+              "label": "趁排队前先投一次",
+              "next": "wrong_warmup"
+            }
+          ]
         },
-        {
-          "id": "stop",
-          "label": "损坏跨栏"
+        "wrong_warmup": {
+          "text": "老师举手叫停。\n「先和大家热身，等老师示意再开始。」",
+          "actions": [
+            {
+              "label": "回到刚才",
+              "next": "warmup"
+            }
+          ]
         },
-        {
-          "id": "warmup",
-          "label": "热身区"
+        "crossing": {
+          "text": "热完身，小宇想抄近路去投掷区。\n跑道上还有一组同学在慢跑。",
+          "actions": [
+            {
+              "label": "沿场边去投掷区",
+              "next": "wait"
+            },
+            {
+              "label": "趁空当横穿跑道",
+              "next": "wrong_crossing"
+            }
+          ]
+        },
+        "wrong_crossing": {
+          "text": "小宇刚抬脚，身前就有人跑过。\n老师提醒：「跑道上还有人，沿场边走。」",
+          "actions": [
+            {
+              "label": "回到刚才",
+              "next": "crossing"
+            }
+          ]
+        },
+        "wait": {
+          "text": "实心球停在投掷区，小宇想过去捡。\n旁边还有同学举着球。",
+          "actions": [
+            {
+              "label": "球停了，直接去捡",
+              "next": "wrong_wait"
+            },
+            {
+              "label": "留在线外，等老师口令",
+              "next": "permission"
+            }
+          ]
+        },
+        "wrong_wait": {
+          "text": "老师抬手：「先停，线外等一下。」\n还有同学没投完，投掷区得空着。",
+          "actions": [
+            {
+              "label": "回到刚才",
+              "next": "wait"
+            }
+          ]
+        },
+        "permission": {
+          "text": "老师确认大家都投完了。\n「都投完了，可以捡球了。」",
+          "actions": [
+            {
+              "label": "进场捡球",
+              "next": "collected"
+            }
+          ]
+        },
+        "collected": {
+          "text": "两人把实心球装进搬运筐。\n老师让各组收好器材，到场边集合。",
+          "actions": [
+            {
+              "label": "去集合",
+              "next": "collision"
+            }
+          ]
+        },
+        "collision": {
+          "text": "快下课时，两名同学在跑道边擦撞。\n一人捂着胳膊，说一动就疼。",
+          "actions": [
+            {
+              "label": "停下来，告诉老师哪里疼",
+              "next": "teacher_help"
+            },
+            {
+              "label": "扶起来，让他继续跑",
+              "next": "wrong_collision"
+            }
+          ]
+        },
+        "wrong_collision": {
+          "text": "他一动胳膊就喊疼。旁边同学说：\n「他胳膊还疼呢，先去叫老师。」",
+          "actions": [
+            {
+              "label": "回到刚才",
+              "next": "collision"
+            }
+          ]
+        },
+        "teacher_help": {
+          "text": "老师：「大家先停，给他留点位置。\n你哪里疼？」",
+          "actions": [
+            {
+              "label": "帮忙送器材",
+              "next": "store_balls"
+            }
+          ]
+        },
+        "store_balls": {
+          "text": "实心球、跳绳和标志桶，按位置放回去。\n小宇手里的实心球该放哪儿？",
+          "actions": [
+            {
+              "label": "放进低层球筐",
+              "next": "store_ropes"
+            },
+            {
+              "label": "放到架子最上层",
+              "next": "wrong_store_balls"
+            }
+          ]
+        },
+        "wrong_store_balls": {
+          "text": "老师指了指下层的球筐。\n实心球放高了，滚下来容易砸到人。",
+          "actions": [
+            {
+              "label": "回到刚才",
+              "next": "store_balls"
+            }
+          ]
+        },
+        "store_ropes": {
+          "text": "实心球放好了。小宇拿起跳绳。\n怎么收，下次才好拿？",
+          "actions": [
+            {
+              "label": "和球一起塞进球筐",
+              "next": "wrong_store_ropes"
+            },
+            {
+              "label": "盘成圈，挂到挂钩上",
+              "next": "store_cones"
+            }
+          ]
+        },
+        "wrong_store_ropes": {
+          "text": "老师指了指墙上的挂钩。\n绳子压在球下，下一班不好拿。",
+          "actions": [
+            {
+              "label": "回到刚才",
+              "next": "store_ropes"
+            }
+          ]
+        },
+        "store_cones": {
+          "text": "跳绳挂好了。还剩几个标志桶。\n小宇想先放门口，留给下一班。",
+          "actions": [
+            {
+              "label": "叠好放回标志桶格",
+              "next": "done"
+            },
+            {
+              "label": "在门口留一排",
+              "next": "wrong_store_cones"
+            }
+          ]
+        },
+        "wrong_store_cones": {
+          "text": "老师请小宇先把门口空出来。\n标志桶摆在通道上，进出时容易绊倒。",
+          "actions": [
+            {
+              "label": "回到刚才",
+              "next": "store_cones"
+            }
+          ]
+        },
+        "done": {
+          "text": "都归位了，门口也空出来了。\n大家集合，下课。"
         }
-      ],
-      "items": [
-        {
-          "id": "mat",
-          "label": "跑道上的垫子",
-          "zone": "rack",
-          "success": "垫子收上器材架，跑道空出来了。",
-          "wrong": "把跑道上的垫子收进器材架。"
-        },
-        {
-          "id": "cone",
-          "label": "停用警示锥",
-          "zone": "stop",
-          "success": "损坏的跨栏已做停用标记，等老师处理。",
-          "wrong": "把警示锥放到损坏的跨栏旁。"
-        },
-        {
-          "id": "boy",
-          "label": "等老师的学生",
-          "zone": "warmup",
-          "success": "老师带学生到安全区热身。",
-          "wrong": "带学生去热身区。",
-          "needs": [
-            "mat",
-            "cone"
-          ],
-          "blocked": "先清理跑道，在损坏的跨栏旁放上警示锥。"
-        }
-      ]
+      }
     },
     "food-fridge-check-v1": {
-      "opening": "看每盒食物的状态，再整理冰箱。",
-      "result": "冰箱分层整理好了",
-      "summary": "密封生肉放下层，熟食和即食食物分开存放。被生肉汁污染的即食食物应丢弃，并清洁污染处。",
+      "opening": "把食物拖到对应分区，沾了生肉汁的要丢弃。",
+      "result": "食物都分好了",
+      "summary": "速冻食品按包装冷冻。冷藏时生熟分开，短期存放的生肉密封放在底层。沾了生肉汁的即食食物应丢弃，并清洁污染处。",
+      "time_limit_seconds": 60,
       "source": [
         {
-          "publisher": "北京市疾控中心",
-          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202402/t20240210_3561570.html"
+          "publisher": "湖北省疾控中心",
+          "url": "https://wjw.hubei.gov.cn/bmdt/jkhb/spyy/202512/t20251231_5845980.shtml"
         },
         {
-          "publisher": "北京市市场监督管理局",
-          "url": "https://scjgj.beijing.gov.cn/zwxx/scjgdt/202602/t20260218_4525227.html"
+          "publisher": "市场监管总局",
+          "url": "https://www.samr.gov.cn/spcjs/yjjl/art/2020/art_5ff3d40ae22c4a7eb4215fd7b41ebb56.html"
+        },
+        {
+          "publisher": "市场监管总局《如何吃得更安全》",
+          "url": "https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20233/P020190618522322788915.pdf"
+        },
+        {
+          "publisher": "香港食物安全中心",
+          "url": "https://www.cfs.gov.hk/english/multimedia/multimedia_pub/multimedia_pub_fsf_161_01.html"
         }
       ],
       "zones": [
         {
+          "id": "freezer",
+          "label": "冷冻室"
+        },
+        {
           "id": "upper",
-          "label": "冷藏上层"
+          "label": "即食层"
+        },
+        {
+          "id": "cooked",
+          "label": "熟食层"
         },
         {
           "id": "lower",
-          "label": "冷藏下层"
+          "label": "生肉层"
+        },
+        {
+          "id": "produce",
+          "label": "果蔬抽屉"
+        },
+        {
+          "id": "door",
+          "label": "门架"
         },
         {
           "id": "discard",
-          "label": "丢弃"
+          "label": "垃圾桶"
         }
       ],
       "items": [
         {
-          "id": "raw",
-          "label": "密封生肉",
-          "zone": "lower",
-          "success": "生肉独立密封，放冷藏下层。",
-          "wrong": "密封生肉放下层，避免肉汁滴到其他食物上。"
+          "id": "dumplings",
+          "label": "速冻饺子",
+          "zone": "freezer",
+          "success": "速冻饺子按包装说明放进冷冻室。",
+          "wrong": "这袋饺子要保持冷冻，放进冷冻室。"
+        },
+        {
+          "id": "eggs",
+          "label": "番茄炒蛋",
+          "zone": "cooked",
+          "success": "刚做好并已装盒的番茄炒蛋，放在冷藏熟食层。",
+          "wrong": "这份炒蛋已装盒，放在冷藏熟食层。"
         },
         {
           "id": "salad",
-          "label": "密封即食沙拉",
+          "label": "即食沙拉",
           "zone": "upper",
-          "success": "即食沙拉与生肉分开，放冷藏上层。",
-          "wrong": "即食食物和生肉分开，放在冷藏上层。"
+          "success": "即食沙拉放在冷藏上层，与生肉分开。",
+          "wrong": "这盒沙拉开盖就能吃，放在冷藏即食层。"
+        },
+        {
+          "id": "raw",
+          "label": "密封生猪排",
+          "zone": "lower",
+          "success": "短期存放的生肉密封放在冷藏底层，防止肉汁滴到其他食物上。",
+          "wrong": "这盒生肉很快会用到，密封放冷藏底层。"
+        },
+        {
+          "id": "greens",
+          "label": "小白菜",
+          "zone": "produce",
+          "success": "新鲜小白菜放果蔬抽屉，和生肉分开。",
+          "wrong": "小白菜放果蔬抽屉。"
+        },
+        {
+          "id": "sauce",
+          "label": "开封辣酱",
+          "zone": "door",
+          "success": "这瓶辣酱的标签要求开封后冷藏，可以放冰箱门架。",
+          "wrong": "这瓶开封辣酱要按标签冷藏，放在这台冰箱的门架。"
         },
         {
           "id": "dripped",
-          "label": "被生肉汁滴到\n即食熟菜",
+          "label": "凉拌黄瓜\n沾了生肉汁",
           "zone": "discard",
-          "success": "受污染的即食熟菜已丢弃。还要请大人清洁漏汁处。",
-          "wrong": "这盒即食熟菜已经沾到生肉汁，应丢弃。"
-        }
-      ]
-    },
-    "food-leftovers-check-v1": {
-      "opening": "看三份熟菜的保存记录。哪盒该冷藏、哪盒该复热？",
-      "result": "剩菜分好了",
-      "summary": "熟菜尽快冷藏，吃前彻底热透。常温放了一整夜的熟菜应丢弃。",
-      "source": [
-        {
-          "publisher": "北京市市场监督管理局",
-          "url": "https://scjgj.beijing.gov.cn/zwxx/scjgdt/202602/t20260218_4525227.html"
-        },
-        {
-          "publisher": "北京市疾控中心",
-          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202402/t20240210_3561570.html"
-        }
-      ],
-      "zones": [
-        {
-          "id": "chill",
-          "label": "冷藏"
-        },
-        {
-          "id": "heat",
-          "label": "彻底热透"
-        },
-        {
-          "id": "discard",
-          "label": "丢弃"
-        }
-      ],
-      "items": [
-        {
-          "id": "fresh",
-          "label": "午餐刚收桌",
-          "zone": "chill",
-          "success": "刚收桌的熟菜及时密封冷藏。",
-          "wrong": "这盒刚收桌，密封后及时冷藏。"
-        },
-        {
-          "id": "cold",
-          "label": "昨晚及时冷藏\n下一餐准备吃",
-          "zone": "heat",
-          "success": "这盒及时冷藏，吃前由大人彻底热透。",
-          "wrong": "已及时冷藏的熟菜，准备吃时要热透。"
-        },
-        {
-          "id": "overnight",
-          "label": "昨晚至今\n一直放室温",
-          "zone": "discard",
-          "success": "这盒在室温放了一整夜，应该丢弃。",
-          "wrong": "室温放了一整夜的熟菜该丢弃，加热也不能补救。"
+          "success": "受污染的凉拌黄瓜已丢弃。还要请大人清洁沾污处。",
+          "wrong": "这份凉拌黄瓜沾了生肉汁，应当丢弃。"
         }
       ]
     },
@@ -202,61 +351,6 @@
           "zone": "hold",
           "success": "封口破损，先不吃，也别拆开。老师会处理。",
           "wrong": "这盒封口破损，应暂停发放并告诉老师。"
-        }
-      ]
-    },
-    "food-picnic-check-v1": {
-      "opening": "能带走的放进野餐篮，其余划掉。",
-      "result": "野餐篮准备好了",
-      "summary": "户外带安全饮水和能按标签妥善保存的食物。野生蘑菇留在原处，未经处理的河水不饮用。",
-      "source": [
-        {
-          "publisher": "北京市疾控中心",
-          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202402/t20240210_3561570.html"
-        },
-        {
-          "publisher": "北京市市场监督管理局",
-          "url": "https://scjgj.beijing.gov.cn/zwxx/scjgdt/202607/t20260706_4749522.html"
-        }
-      ],
-      "zones": [
-        {
-          "id": "basket",
-          "label": "装进野餐篮"
-        },
-        {
-          "id": "leave",
-          "label": "划掉备选"
-        }
-      ],
-      "items": [
-        {
-          "id": "bottle",
-          "label": "未开封瓶装水",
-          "zone": "basket",
-          "success": "用未开封的安全饮用水。",
-          "wrong": "这瓶水封口完好，可以装篮。"
-        },
-        {
-          "id": "biscuit",
-          "label": "原包装饼干\n标注可常温",
-          "zone": "basket",
-          "success": "这包饼干可按标签在常温存放，装进篮了。",
-          "wrong": "包装完好、标注可常温存放，可以装篮。"
-        },
-        {
-          "id": "river",
-          "label": "未经处理\n河水",
-          "zone": "leave",
-          "success": "从清单划掉河水。看着清澈也不能直接喝。",
-          "wrong": "这项是未经处理的河水，应该从清单划掉。"
-        },
-        {
-          "id": "mushroom",
-          "label": "路边的野生菌",
-          "zone": "leave",
-          "success": "野生菌留在原地，不能试吃。",
-          "wrong": "野生菌留在原地，从野餐清单划掉。"
         }
       ]
     }

@@ -1,344 +1,392 @@
 {
   "levels": {
     "campus-playground-check-v1": {
-      "background": "res://assets/scene_actions/campus-playground-check-v1/background.webp",
-      "zones": {
-        "rack": {
-          "art": "res://assets/scene_actions/shared/rack.webp",
-          "rect": [
-            40,
-            283,
-            157,
-            178
-          ],
-          "label_rect": [
-            38,
-            428,
-            157,
-            49
-          ]
-        },
-        "warmup": {
-          "art": "res://assets/scene_actions/shared/whistle.webp",
-          "rect": [
-            205,
-            289,
-            146,
-            166
-          ],
-          "label_rect": [
-            207,
-            426,
-            147,
-            49
-          ]
-        },
-        "stop": {
-          "art": "res://assets/scene_actions/shared/hurdle.webp",
-          "rect": [
-            366,
-            288,
-            167,
-            172
-          ],
-          "label_rect": [
-            367,
-            427,
-            165,
-            49
-          ]
-        }
-      },
-      "items": {
-        "mat": {
-          "art": "res://assets/scene_actions/shared/mat.webp",
-          "rect": [
-            34,
-            607,
-            174,
-            150
-          ],
-          "arrive": [
-            72,
-            342,
-            110,
-            63
-          ]
-        },
-        "cone": {
-          "art": "res://assets/scene_actions/shared/cone.webp",
-          "rect": [
-            215,
-            627,
-            137,
-            126
-          ],
-          "arrive": [
-            461,
-            336,
-            67,
-            80
-          ]
-        },
-        "boy": {
-          "art": "res://assets/scene_actions/shared/boy.webp",
-          "rect": [
-            367,
-            558,
-            150,
-            198
-          ],
-          "arrive": [
-            242,
-            297,
-            91,
-            125
-          ]
-        }
+      "background": "res://assets/scene_actions/campus-playground-check-v1/whistle-photoheads-lineup.webp",
+      "art_style": "混合风",
+      "story_ui": {
+        "panel": "res://assets/scene_actions/campus-playground-check-v1/whistle-card.webp",
+        "button": "res://assets/scene_actions/campus-playground-check-v1/whistle-option.webp",
+        "separate_controls": true
       },
       "intro": {
-        "art": "res://assets/scene_actions/shared/basketball.webp",
-        "from": [
-          466,
-          633,
-          88,
-          88
-        ],
-        "to": [
-          52,
-          661,
-          88,
-          88
-        ],
-        "seconds": 1.35,
-        "angle": -315,
-        "text": "体育课前，一颗球从跑道上滚过。老师开始检查场地。"
+        "video": "lesson-opening-motion.ogv",
+        "audio": "lesson-opening-motion.ogg",
+        "autoplay": true,
+        "captions": [
+          {
+            "at": 0,
+            "text": "老师：「同学们，先集合。\n今天先热身，再分组练习。」"
+          },
+          {
+            "at": 4.2,
+            "text": "同学们拉开距离，跟着老师热身。"
+          },
+          {
+            "at": 7.125,
+            "text": "跑道上，同学们留着间距慢跑。"
+          },
+          {
+            "at": 9.291667,
+            "text": "小宇拿起球，想先投一次。"
+          }
+        ]
+      },
+      "story": {
+        "warmup": {
+          "art": "res://assets/scene_actions/campus-playground-check-v1/lesson-warmup-ready.webp",
+          "motion": "lesson-warmup-motion.ogv"
+        },
+        "wrong_warmup": {
+          "art": "res://assets/scene_actions/campus-playground-check-v1/lesson-warmup-stop.webp",
+          "audio": "res://assets/scene_actions/campus-playground-check-v1/lesson-warmup.ogg"
+        },
+        "crossing": {
+          "art": "res://assets/scene_actions/campus-playground-check-v1/whistle-photoheads-track.webp"
+        },
+        "wrong_crossing": {
+          "art": "res://assets/scene_actions/campus-playground-check-v1/whistle-photoheads-track-stop.webp",
+          "audio": "res://assets/scene_actions/campus-playground-check-v1/lesson-track-stop.ogg"
+        },
+        "wait": {
+          "art": "res://assets/scene_actions/campus-playground-check-v1/whistle-photoheads-throws.webp"
+        },
+        "wrong_wait": {
+          "art": "res://assets/scene_actions/campus-playground-check-v1/whistle-photoheads-throw-stop.webp",
+          "audio": "res://assets/scene_actions/campus-playground-check-v1/lesson-throw-stop.ogg"
+        },
+        "permission": {
+          "art": "res://assets/scene_actions/campus-playground-check-v1/whistle-photoheads-permission.webp",
+          "audio": "res://assets/scene_actions/campus-playground-check-v1/lesson-permission.ogg"
+        },
+        "collected": {
+          "art": "res://assets/scene_actions/campus-playground-check-v1/whistle-photoheads-collect.webp"
+        },
+        "collision": {
+          "art": "res://assets/scene_actions/campus-playground-check-v1/lesson-collision.webp"
+        },
+        "wrong_collision": {
+          "art": "res://assets/scene_actions/campus-playground-check-v1/lesson-collision.webp",
+          "audio": "res://assets/scene_actions/campus-playground-check-v1/lesson-collision-stop.ogg"
+        },
+        "teacher_help": {
+          "art": "res://assets/scene_actions/campus-playground-check-v1/lesson-collision-help.webp",
+          "audio": "res://assets/scene_actions/campus-playground-check-v1/lesson-collision-help.ogg"
+        },
+        "store_balls": {
+          "art": "res://assets/scene_actions/campus-playground-check-v1/lesson-room-balls.webp",
+          "audio": "res://assets/scene_actions/campus-playground-check-v1/lesson-room-arrive.ogg"
+        },
+        "wrong_store_balls": {
+          "art": "res://assets/scene_actions/campus-playground-check-v1/lesson-room-balls.webp"
+        },
+        "store_ropes": {
+          "art": "res://assets/scene_actions/campus-playground-check-v1/lesson-room-ropes.webp"
+        },
+        "wrong_store_ropes": {
+          "art": "res://assets/scene_actions/campus-playground-check-v1/lesson-room-ropes.webp"
+        },
+        "store_cones": {
+          "art": "res://assets/scene_actions/campus-playground-check-v1/lesson-room-cones.webp"
+        },
+        "wrong_store_cones": {
+          "art": "res://assets/scene_actions/campus-playground-check-v1/lesson-room-cones.webp"
+        },
+        "done": {
+          "art": "res://assets/scene_actions/campus-playground-check-v1/lesson-room-stored.webp",
+          "audio": "res://assets/scene_actions/campus-playground-check-v1/lesson-room-end.ogg"
+        }
       }
     },
     "food-fridge-check-v1": {
-      "background": "res://assets/scene_actions/food-fridge-check-v1/background.webp",
+      "background": "res://assets/scene_actions/food-fridge-check-v1/kitchen-v2.webp",
+      "background_fit": "contain",
       "zones": {
-        "upper": {
+        "freezer": {
           "rect": [
-            175,
-            227,
-            239,
-            113
+            92,
+            211,
+            279,
+            81
           ],
           "label_rect": [
-            190,
-            296,
-            166,
-            47
-          ]
+            100,
+            238,
+            95,
+            33
+          ],
+          "caption_font_size": 19
+        },
+        "upper": {
+          "rect": [
+            92,
+            314,
+            279,
+            69
+          ],
+          "label_rect": [
+            100,
+            332,
+            95,
+            33
+          ],
+          "caption_font_size": 19
+        },
+        "cooked": {
+          "rect": [
+            92,
+            386,
+            279,
+            70
+          ],
+          "label_rect": [
+            100,
+            405,
+            95,
+            33
+          ],
+          "caption_font_size": 19
         },
         "lower": {
           "rect": [
-            170,
-            387,
-            237,
-            113
+            92,
+            459,
+            279,
+            49
           ],
           "label_rect": [
-            190,
-            472,
-            166,
-            47
-          ]
+            100,
+            466,
+            95,
+            33
+          ],
+          "caption_font_size": 19
+        },
+        "produce": {
+          "rect": [
+            92,
+            510,
+            279,
+            68
+          ],
+          "label_rect": [
+            100,
+            531,
+            95,
+            33
+          ],
+          "caption_font_size": 19
+        },
+        "door": {
+          "rect": [
+            384,
+            332,
+            137,
+            60
+          ],
+          "label_rect": [
+            388,
+            352,
+            63,
+            32
+          ],
+          "caption_font_size": 19
         },
         "discard": {
-          "art": "res://assets/scene_actions/shared/bin.webp",
           "rect": [
-            420,
-            468,
-            130,
-            133
+            437,
+            742,
+            120,
+            120
           ],
           "label_rect": [
-            427,
-            568,
-            108,
-            48
+            437,
+            829,
+            120,
+            31
+          ],
+          "caption_font_size": 17,
+          "art": "res://assets/scene_actions/food-fridge-check-v1/waste-bin.webp",
+          "art_rect": [
+            452,
+            748,
+            90,
+            87
+          ],
+          "lid_art": "res://assets/scene_actions/food-fridge-check-v1/waste-bin-lid.webp",
+          "lid_rect": [
+            451,
+            745,
+            92,
+            33
           ]
         }
       },
       "items": {
-        "raw": {
-          "art": "res://assets/scene_actions/shared/raw.webp",
+        "dumplings": {
+          "art": "res://assets/scene_actions/food-fridge-check-v1/dumplings.webp",
           "rect": [
-            39,
-            642,
-            160,
-            134
+            19,
+            623,
+            121,
+            88
           ],
+          "label_rect": [
+            19,
+            710,
+            121,
+            30
+          ],
+          "caption_font_size": 17,
           "arrive": [
-            229,
-            405,
-            103,
-            61
+            224,
+            221,
+            79,
+            65
+          ]
+        },
+        "eggs": {
+          "art": "res://assets/scene_actions/food-fridge-check-v1/cooked-egg.webp",
+          "rect": [
+            158,
+            623,
+            121,
+            88
+          ],
+          "label_rect": [
+            158,
+            710,
+            121,
+            30
+          ],
+          "caption_font_size": 17,
+          "arrive": [
+            224,
+            392,
+            107,
+            63
           ]
         },
         "salad": {
-          "art": "res://assets/scene_actions/shared/salad.webp",
+          "art": "res://assets/scene_actions/food-fridge-check-v1/ready-salad.webp",
           "rect": [
-            210,
-            663,
-            156,
-            115
-          ],
-          "arrive": [
-            229,
-            241,
-            105,
-            57
-          ]
-        },
-        "dripped": {
-          "art": "res://assets/scene_actions/shared/dripped.webp",
-          "rect": [
-            379,
-            645,
-            158,
-            132
-          ],
-          "arrive": [
-            466,
-            500,
-            65,
-            55
-          ],
-          "remove": true
-        }
-      }
-    },
-    "food-leftovers-check-v1": {
-      "background": "res://assets/scene_actions/food-leftovers-check-v1/background.webp",
-      "zones": {
-        "chill": {
-          "art": "res://assets/scene_actions/shared/mini_fridge.webp",
-          "rect": [
-            39,
-            322,
-            154,
-            175
+            297,
+            623,
+            121,
+            88
           ],
           "label_rect": [
-            38,
-            464,
-            156,
-            49
-          ]
-        },
-        "heat": {
-          "art": "res://assets/scene_actions/shared/microwave.webp",
-          "rect": [
-            204,
-            327,
-            166,
-            170
+            297,
+            710,
+            121,
+            30
           ],
-          "label_rect": [
-            202,
-            464,
-            170,
-            49
-          ]
-        },
-        "discard": {
-          "art": "res://assets/scene_actions/shared/bin.webp",
-          "rect": [
-            383,
-            327,
-            141,
-            170
-          ],
-          "label_rect": [
-            384,
-            464,
-            141,
-            49
-          ]
-        }
-      },
-      "items": {
-        "fresh": {
-          "art": "res://assets/scene_actions/shared/leftovers.webp",
-          "rect": [
-            32,
-            626,
-            160,
-            155
-          ],
+          "caption_font_size": 17,
           "arrive": [
-            79,
-            374,
-            69,
+            224,
+            319,
+            107,
+            62
+          ]
+        },
+        "raw": {
+          "art": "res://assets/scene_actions/food-fridge-check-v1/sealed-pork.webp",
+          "rect": [
+            436,
+            623,
+            121,
+            88
+          ],
+          "label_rect": [
+            436,
+            710,
+            121,
+            30
+          ],
+          "caption_font_size": 17,
+          "arrive": [
+            226,
+            459,
+            110,
+            47
+          ]
+        },
+        "greens": {
+          "art": "res://assets/scene_actions/food-fridge-check-v1/bok-choy.webp",
+          "rect": [
+            19,
+            745,
+            121,
+            86
+          ],
+          "label_rect": [
+            19,
+            829,
+            121,
+            31
+          ],
+          "caption_font_size": 17,
+          "arrive": [
+            224,
+            513,
+            103,
             59
           ]
         },
-        "cold": {
-          "art": "res://assets/scene_actions/shared/leftovers.webp",
+        "sauce": {
+          "art": "res://assets/scene_actions/food-fridge-check-v1/chili-sauce.webp",
           "rect": [
-            210,
-            620,
-            157,
-            156
+            158,
+            745,
+            121,
+            86
           ],
+          "label_rect": [
+            158,
+            829,
+            121,
+            31
+          ],
+          "caption_font_size": 17,
           "arrive": [
-            252,
-            359,
-            75,
+            455,
+            331,
+            54,
+            53
+          ]
+        },
+        "dripped": {
+          "art": "res://assets/scene_actions/food-fridge-check-v1/contaminated-cucumber.webp",
+          "rect": [
+            297,
+            742,
+            121,
+            69
+          ],
+          "label_rect": [
+            297,
+            807,
+            121,
             56
           ],
-          "effect": {
-            "art": "res://assets/scene_actions/shared/steam.webp",
-            "rect": [
-              241,
-              305,
-              95,
-              80
-            ],
-            "offset": [
-              10,
-              -54
-            ],
-            "seconds": 0.76
-          }
-        },
-        "overnight": {
-          "art": "res://assets/scene_actions/shared/leftovers.webp",
-          "rect": [
-            384,
-            628,
-            160,
-            154
-          ],
+          "caption_font_size": 17,
           "arrive": [
-            429,
-            381,
-            70,
-            58
+            477,
+            743,
+            40,
+            37
           ],
           "remove": true
         }
       },
-      "intro": {
-        "art": "res://assets/scene_actions/shared/leftovers.webp",
-        "from": [
-          472,
-          644,
-          129,
-          97
-        ],
-        "to": [
-          53,
-          633,
-          139,
-          110
-        ],
-        "seconds": 1.1,
-        "text": "三盒饭菜看起来一样。看看它们分别是怎么保存的。"
-      }
+      "shared_media": [
+        "res://assets/hunt_runner/shared/ui/timer-empty.webp",
+        "res://assets/hunt_runner/shared/ui/timer-full.webp",
+        "res://assets/hunt_runner/shared/ui/petal.webp",
+        "res://assets/find_three/props/flour.webp",
+        "res://assets/find_three/props/crackers.webp",
+        "res://assets/find_three/props/peas.webp",
+        "res://assets/find_three/props/mantou.webp"
+      ]
     },
     "food-school-lunch-check-v1": {
       "background": "res://assets/scene_actions/food-school-lunch-check-v1/background.webp",
@@ -419,105 +467,6 @@
             93,
             60
           ]
-        }
-      }
-    },
-    "food-picnic-check-v1": {
-      "background": "res://assets/scene_actions/food-picnic-check-v1/background.webp",
-      "zones": {
-        "basket": {
-          "art": "res://assets/scene_actions/shared/basket.webp",
-          "rect": [
-            51,
-            275,
-            204,
-            173
-          ],
-          "label_rect": [
-            46,
-            415,
-            204,
-            52
-          ]
-        },
-        "leave": {
-          "art": "res://assets/scene_actions/shared/clipboard.webp",
-          "rect": [
-            325,
-            272,
-            200,
-            175
-          ],
-          "label_rect": [
-            324,
-            415,
-            202,
-            52
-          ]
-        }
-      },
-      "items": {
-        "bottle": {
-          "art": "res://assets/scene_actions/shared/water.webp",
-          "rect": [
-            63,
-            492,
-            159,
-            125
-          ],
-          "arrive": [
-            103,
-            313,
-            61,
-            95
-          ]
-        },
-        "river": {
-          "art": "res://assets/scene_actions/shared/river.webp",
-          "rect": [
-            347,
-            490,
-            154,
-            129
-          ],
-          "arrive": [
-            356,
-            325,
-            72,
-            72
-          ],
-          "remove": true
-        },
-        "biscuit": {
-          "art": "res://assets/scene_actions/shared/biscuit.webp",
-          "rect": [
-            58,
-            657,
-            166,
-            134
-          ],
-          "arrive": [
-            142,
-            339,
-            88,
-            65
-          ]
-        },
-        "mushroom": {
-          "art": "res://assets/scene_actions/shared/mushroom.webp",
-          "rect": [
-            346,
-            671,
-            158,
-            120
-          ],
-          "arrive": [
-            429,
-            325,
-            76,
-            74
-          ],
-          "remove": true
         }
       }
     }

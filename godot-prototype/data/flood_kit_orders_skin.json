@@ -1,0 +1,47 @@
+{
+  "levels": {
+    "flood-kit": {
+      "background_path": "res://assets/configured_runner/art/levels/flood-kit-order/rainy-entry.webp",
+      "reflect_edges": true,
+      "rain": {
+        "video": "res://assets/configured_runner/art/levels/flood-kit-order/rain-window-loop.ogv",
+        "audio": "res://assets/configured_runner/art/levels/flood-kit-order/rain-window-loop.wav",
+        "thunder": "res://assets/configured_runner/art/levels/flood-kit-order/thunder-strike.wav",
+        "rumble": "res://assets/configured_runner/art/levels/flood-kit-order/rolling-thunder-bed.wav",
+        "panes": [[0.0, 0.26974, 0.14574, 0.46830], [0.54681, 0.28648, 0.62340, 0.60945]],
+        "door": {
+          "leaf": "res://assets/configured_runner/art/levels/flood-kit-order/door-slab.png",
+          "opening": "res://assets/configured_runner/art/levels/flood-kit-order/doorway-plate.png",
+          "bounds": [0.64681, 0.27691, 0.93936, 0.62859]
+        }
+      },
+      "placements": {
+        "water": {"center": [225, 618], "size": [72, 105], "rotation": -7},
+        "tv-remote": {"center": [96, 558], "size": [88, 68], "rotation": -12},
+        "headlamp": {"center": [292, 662], "size": [83, 77], "rotation": 13},
+        "raincoat": {"center": [452, 597], "size": [104, 103], "rotation": -11},
+        "radio": {"center": [154, 668], "size": [115, 101], "rotation": -4},
+        "energy_bar": {"center": [227, 748], "size": [83, 65], "rotation": 17},
+        "waterproof_pouch": {"center": [516, 665], "size": [87, 83], "rotation": 9},
+        "ceramic-ornament": {"center": [68, 636], "size": [88, 93], "rotation": 4},
+        "food": {"center": [135, 781], "size": [112, 91], "rotation": -11},
+        "first_aid": {"center": [173, 554], "size": [98, 74], "rotation": 12},
+        "toy_car": {"center": [156, 983], "size": [79, 68], "rotation": -14},
+        "whistle": {"center": [308, 733], "size": [72, 62], "rotation": -8},
+        "gloves": {"center": [455, 657], "size": [84, 73], "rotation": -18},
+        "torch": {"center": [375, 776], "size": [105, 73], "rotation": 20},
+        "canned_food": {"center": [90, 726], "size": [93, 86], "rotation": -6},
+        "mug": {"center": [215, 689], "size": [94, 86], "rotation": 8},
+        "spare_batteries": {"center": [267, 798], "size": [77, 57], "rotation": -12},
+        "meds": {"center": [341, 832], "size": [96, 74], "rotation": 14},
+        "power_bank": {"center": [390, 952], "size": [88, 70], "rotation": -13},
+        "emergency_biscuits": {"center": [50, 811], "size": [74, 59], "rotation": -4},
+        "glow_sticks": {"center": [222, 860], "size": [56, 65], "rotation": -10},
+        "travel_towel": {"center": [477, 759], "size": [86, 63], "rotation": 15},
+        "game_controller": {"center": [52, 506], "size": [72, 55], "rotation": 9},
+        "photo_frame": {"center": [542, 898], "size": [61, 62], "rotation": 0},
+        "reed_diffuser": {"center": [362, 657], "size": [46, 86], "rotation": 0}
+      }
+    }
+  }
+}

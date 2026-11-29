@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "currency": "flowers",
+  "islands": {
+    "campus": {
+      "title": "校园安全岛",
+      "facility": "校园应急站",
+      "plot": "res://assets/island_construction/campus/plot.webp",
+      "empty_art": "res://assets/island_construction/campus/empty.webp",
+      "stages": [
+        {"id": "assembly", "title": "安全集合点", "cost": 2, "art": "res://assets/island_construction/campus/assembly.webp"},
+        {"id": "supplies", "title": "应急物资柜", "cost": 4, "art": "res://assets/island_construction/campus/supplies.webp"},
+        {"id": "station", "title": "急救站", "cost": 6, "art": "res://assets/island_construction/campus/station.webp"}
+      ]
+    },
+    "home": {
+      "title": "居家安全岛",
+      "plot": "res://assets/island_construction/home/plot.webp",
+      "empty_art": "res://assets/island_construction/home/empty.webp",
+      "stages": [
+        {"id": "inspection", "title": "安全检查台", "cost": 4, "art": "res://assets/island_construction/home/inspection.webp"},
+        {"id": "supplies", "title": "应急物资柜", "cost": 8, "art": "res://assets/island_construction/home/supplies.webp"},
+        {"id": "station", "title": "居家安全站", "cost": 12, "art": "res://assets/island_construction/home/station.webp"}
+      ]
+    }
+  }
+}

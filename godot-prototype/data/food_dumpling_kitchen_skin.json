@@ -1,0 +1,45 @@
+{
+  "levels": {
+    "food-school-lunch-check-v1": {
+      "scene_rect": [0, 86, 576, 938],
+      "intro": "res://assets/food_dumpling_kitchen/intro.ogv",
+      "boil_audio": "res://assets/food_dumpling_kitchen/pot-boil.ogg",
+      "pot_surface_rect": [202, 321, 170, 68],
+      "guest_rects": [[39, 682, 128, 190], [224, 682, 128, 190], [409, 682, 128, 190]],
+      "guest_mouths": [[104, 775], [296, 776], [474, 780]],
+      "rects": {
+        "pot": [155, 281, 264, 180],
+        "father": [391, 117, 155, 245],
+        "package": [22, 280, 102, 148],
+        "raw_tray": [14, 504, 153, 103],
+        "plate_0": [381, 498, 90, 63],
+        "plate_1": [477, 522, 85, 58],
+        "water_bowl": [433, 370, 100, 75],
+        "vinegar": [397, 595, 49, 79],
+        "chili": [470, 608, 50, 66]
+      },
+      "art": {
+        "background": "res://assets/food_dumpling_kitchen/kitchen.webp",
+        "intro_poster": "res://assets/food_dumpling_kitchen/intro-poster.webp",
+        "pot": "res://assets/food_dumpling_kitchen/pot.webp",
+        "father": "res://assets/food_dumpling_kitchen/father.webp",
+        "guest_0": "res://assets/food_dumpling_kitchen/guest-0.webp",
+        "guest_1": "res://assets/food_dumpling_kitchen/guest-1.webp",
+        "guest_2": "res://assets/food_dumpling_kitchen/guest-2.webp",
+        "package_front": "res://assets/food_dumpling_kitchen/package-front.webp",
+        "package_back": "res://assets/food_dumpling_kitchen/package-back.webp",
+        "raw_tray": "res://assets/food_dumpling_kitchen/raw-tray.webp",
+        "plate": "res://assets/food_dumpling_kitchen/plate.webp",
+        "water_bowl": "res://assets/food_dumpling_kitchen/water-bowl.webp",
+        "slotted_spoon": "res://assets/food_dumpling_kitchen/slotted-spoon.webp",
+        "dumpling_raw": "res://assets/food_dumpling_kitchen/dumpling-raw.webp",
+        "dumpling_cooked": "res://assets/food_dumpling_kitchen/dumpling-cooked.webp",
+        "dip_dish": "res://assets/food_dumpling_kitchen/dip-dish.webp",
+        "vinegar": "res://assets/food_dumpling_kitchen/vinegar.webp",
+        "chili": "res://assets/food_dumpling_kitchen/chili.webp",
+        "chopsticks": "res://assets/round_table/chopsticks-dark.webp",
+        "timer": "res://assets/food_dumpling_kitchen/timer.webp"
+      }
+    }
+  }
+}

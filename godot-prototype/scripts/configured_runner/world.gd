@@ -4,6 +4,7 @@ extends Control
 const Rules = preload("res://scripts/configured_runner/rules.gd")
 const Effects = preload("res://scripts/configured_runner/effects.gd")
 const FONT = preload("res://assets/ui/flower-ui.woff2")
+const BACKDROP_SHADER = preload("res://assets/find_three/storage-backdrop.gdshader")
 
 var model: Rules
 var selected := ""
@@ -13,10 +14,12 @@ var stage_scale := 1.0
 var stage_origin := Vector2.ZERO
 var reduced_motion := false
 var _frame := Rect2()
+var _cover_y := -1.0
 var _poses: Dictionary = {}
 var _sorted: Array[Dictionary] = []
 var _art: Dictionary = {}
 var _effects: Effects
+var _bleed_background: TextureRect
 
 static func point(data: Dictionary) -> Vector2:
 	return Vector2(float(data["x"]), float(data["y"]))
@@ -24,8 +27,9 @@ static func point(data: Dictionary) -> Vector2:
 static func box(data: Dictionary) -> Rect2:
 	return Rect2(float(data["x"]), float(data["y"]), float(data["w"]), float(data["h"]))
 
-func build(rules_model: Rules) -> Array[String]:
+func build(rules_model: Rules, cover_y := -1.0) -> Array[String]:
 	model = rules_model
+	_cover_y = cover_y
 	var missing: Array[String] = []
 	for id: String in model.pack["art"]:
 		var data: Dictionary = model.pack["art"][id]
@@ -55,6 +59,8 @@ func build(rules_model: Rules) -> Array[String]:
 		_frame = _frame.merge(box(framing["critical"]))
 	for region: Dictionary in framing.get("criticalRegions", []):
 		_frame = _frame.merge(box(region))
+	if framing.get("fullBleed", false):
+		_make_bleed_background()
 	_update_camera()
 	resized.connect(_update_camera)
 	_effects = Effects.new(model)
@@ -62,9 +68,41 @@ func build(rules_model: Rules) -> Array[String]:
 	return missing
 
 func _update_camera() -> void:
-	stage_scale = maxf(.001, minf(size.x / _frame.size.x, size.y / _frame.size.y))
-	stage_origin = (size - _frame.size * stage_scale) * .5 - _frame.position * stage_scale
+	var ratios := size / _frame.size
+	var cover := _cover_y >= 0.0
+	var fit_scale := maxf(ratios.x, ratios.y) if cover else minf(ratios.x, ratios.y)
+	stage_scale = maxf(.001, fit_scale)
+	var offset := (size - _frame.size * stage_scale) * .5
+	if cover:
+		offset.y = (size.y - _frame.size.y * stage_scale) * _cover_y
+	stage_origin = offset - _frame.position * stage_scale
+	if _bleed_background != null and size.x > 0.0 and size.y > 0.0:
+		var bounds := _background_bounds()
+		var material := _bleed_background.material as ShaderMaterial
+		material.set_shader_parameter(&"scene_center", from_world(bounds.get_center()) / size)
+		material.set_shader_parameter(&"scene_fraction", bounds.size * stage_scale / size)
 	queue_redraw()
+
+func _make_bleed_background() -> void:
+	var texture := _asset_texture(model.skin["background"])
+	if texture == null:
+		return
+	var material := ShaderMaterial.new()
+	material.shader = BACKDROP_SHADER
+	material.set_shader_parameter(&"reflect_edges", true)
+	_bleed_background = TextureRect.new()
+	_bleed_background.name = "Backdrop"
+	_bleed_background.texture = texture
+	_bleed_background.material = material
+	_bleed_background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_bleed_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bleed_background.show_behind_parent = true
+	add_child(_bleed_background)
+	_bleed_background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+func _background_bounds() -> Rect2:
+	var asset: Dictionary = model.skin["assets"][model.skin["background"]]
+	return box(asset["sceneBounds"]) if asset.has("sceneBounds") else _frame
 
 func to_world(local_position: Vector2) -> Vector2:
 	return (local_position - stage_origin) / stage_scale
@@ -77,6 +115,9 @@ func viewport_to_world(viewport_position: Vector2) -> Vector2:
 
 func icon(id: String) -> Texture2D:
 	var asset: String = model.skin["poses"].get(id, {}).get("asset", "")
+	return _asset_texture(asset)
+
+func _asset_texture(asset: String) -> Texture2D:
 	var texture: Texture2D = _art.get(asset, {}).get("texture")
 	var frame: Dictionary = model.skin["assets"].get(asset, {}).get("frame", {})
 	if texture != null and not frame.is_empty():
@@ -335,12 +376,11 @@ func placement(source: String, at: Vector2, offset: Vector2) -> Dictionary:
 func _draw() -> void:
 	if model == null:
 		return
-	draw_rect(Rect2(Vector2.ZERO, size), Color("2a302b"))
 	var camera := Transform2D(0.0, Vector2.ONE * stage_scale, 0.0, stage_origin)
-	var background: String = model.skin["background"]
-	var b := box(model.skin["assets"][background]["sceneBounds"]) if model.skin["assets"][background].has("sceneBounds") else _frame
-	draw_set_transform_matrix(camera)
-	_paint_texture(background, b, Color.WHITE)
+	if _bleed_background == null:
+		draw_rect(Rect2(Vector2.ZERO, size), Color("2a302b"))
+		draw_set_transform_matrix(camera)
+		_paint_texture(model.skin["background"], _background_bounds(), Color.WHITE)
 	var effects := _effects.visible_layers(_poses)
 	var index := 0
 	var carried: Dictionary = {}

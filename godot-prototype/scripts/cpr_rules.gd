@@ -49,34 +49,36 @@ func action(id: String, correct: bool = true) -> String:
 		feedback = ""
 		suspend()
 		return "goal-confirm"
-	if not review.is_empty() or ("rhythm" if id == "tap" else id) != step_id(): return ""
+	var early_handover := id == "handover" and phase == "rhythm" and aed_ready and not handed_over
+	if not review.is_empty() or (not early_handover and ("rhythm" if id == "tap" else id) != step_id()): return ""
+	feedback = ""
 	match id:
 		"call":
 			called = true
-			return _learn(id, "已指派旁人拨打120。", "medical-connect")
+			return "medical-connect"
 		"aed":
 			requested_at = elapsed
-			return _learn(id, "已指派另一人尽快取AED。", "medical-connect")
+			return "medical-connect"
 		"start":
 			phase = "position"
-			return _learn(id, "选择患者胸部一侧的施救位置。")
+			return "goal-confirm"
 		"position":
 			if not correct: return _wrong("脚边离胸部太远。请移到胸部一侧，不搬动患者去找道具。")
 			phase = "hands"
-			return _learn(id, "已到胸部一侧。")
+			return "goal-confirm"
 		"hands":
 			if not correct: return _wrong("掌根应在胸部中央、胸骨下半部，双手重叠。")
 			phase = "posture"
-			return _learn(id, "手位示意正确。")
+			return "goal-confirm"
 		"posture":
 			if not correct: return _wrong("双臂伸直，肩在双手正上方，注意充分回弹。")
 			phase = "rhythm"
-			return _learn(id, "姿势示意正确。")
+			return "goal-confirm"
 		"tap": return _tap()
 		"handover":
 			if not aed_ready: return ""
 			handed_over = true
-			return _learn(id, "接替者已就位并继续模拟按压。")
+			return "goal-confirm"
 		"finish":
 			if not can_finish(): return ""
 			phase = "complete"

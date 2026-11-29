@@ -2,19 +2,15 @@
   "schemaVersion": 1,
   "levels": {
     "typhoon-home": {
-      "ready": true,
+      "ready": false,
+      "merged_into": "quake-bedroom-v2",
       "checks": ["5 original mask targets via native GUI", "verified success, time and penalty failure, hint, pause/retry and exit", "legacy storm, no character audio, original safe painting"],
       "limitations": ["Native storm rendering/audio mix, not pixel- or sample-identical to Canvas/WebAudio", "Device and listening checks not_run"]
     },
-    "charging-bedroom": {
-      "ready": true,
-      "checks": ["3 original mask targets via native GUI", "verified success, time and penalty failure, hint, pause/retry and exit", "legacy breathing and quiet_electric, original safe painting"],
-      "limitations": ["Native rendering/audio mix, not pixel- or sample-identical to Canvas/WebAudio", "Device and listening checks not_run"]
-    },
     "bedroom-night-check-v2": {
       "ready": true,
-      "checks": ["5 original mask targets via native GUI", "verified success, time and penalty failure, hint, pause/retry and exit", "quarter stages, electrical anchor and original safe painting"],
-      "limitations": ["Native rendering/audio mix, not pixel- or sample-identical to Canvas/WebAudio", "Device and listening checks not_run"]
+      "checks": ["10 calibrated targets across two room masks with same-scene crops", "authored bedroom and bathroom endings", "dual-room native pointer, timer, progress and pause regression"],
+      "limitations": ["Device and listening checks not_run"]
     },
     "kitchen-before-cooking-v2": {
       "ready": true,
@@ -28,16 +24,21 @@
     },
     "quake-bedroom-v2": {
       "ready": true,
-      "checks": ["5 original mask targets via native GUI", "verified success, time and penalty failure, hint, pause/retry and exit", "preparedness quarter stages and original safe painting"],
+      "checks": ["10 exact-color targets from two photoreal scenes", "one shared clock and collection, room switching, success and time/penalty failure", "matching safe scenes and clipped rain with floor impacts"],
       "limitations": ["Native rendering/audio mix, not pixel- or sample-identical to Canvas/WebAudio", "Device and listening checks not_run"]
     },
     "storm-street-check-v2": {
       "ready": true,
-      "checks": ["5 original mask targets via native GUI", "verified success, time and penalty failure, hint, pause/retry and exit", "rain_street quarter stages, weather/water masks and original safe painting"],
-      "limitations": ["Existing high sign partly overlaps the default HUD; lower original mask pixels remain reachable", "Native rendering/audio mix, not pixel- or sample-identical to Canvas/WebAudio", "Device and listening checks not_run"]
+      "checks": [
+        "Single continuous night-market stop on the traffic-safety island",
+        "Existing rain-street rewards feed the combined stop"
+      ],
+      "limitations": [
+        "Device and listening checks not_run"
+      ]
     },
     "thunder-park-v2": {
-      "ready": true,
+      "ready": false,
       "checks": ["5 original mask targets via native GUI", "verified success, time and penalty failure, hint, pause/retry and exit", "thunder_park quarter stages, weather/water/sky masks and original safe painting"],
       "limitations": ["Native rendering/audio mix, not pixel- or sample-identical to Canvas/WebAudio", "Device and listening checks not_run"]
     },

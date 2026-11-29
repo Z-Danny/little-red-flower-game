@@ -16,11 +16,19 @@ const SUMMARY := "油锅起火时，先关火，再用锅盖盖住，切勿直�
 const SAFETY := "现实中若火势失控，请立即撤离并拨打 119；儿童不要尝试灭火。"
 const COOLING := "火灭后保持锅盖覆盖，等待充分冷却，不要急着揭盖。"
 
-const FOCUSED = preload("res://assets/oil_fire/focused.png")
-const PANICKED = preload("res://assets/oil_fire/panicked.png")
-const RELIEVED = preload("res://assets/oil_fire/relieved.png")
+const FOCUSED = preload("res://assets/oil_fire/home-v2/focused.png")
+const PANICKED = preload("res://assets/oil_fire/home-v2/panicked.png")
+const RELIEVED = preload("res://assets/oil_fire/home-v2/relieved.png")
+const LIFE_RAIL = preload("res://assets/hunt_runner/shared/ui/timer-empty.webp")
+const LIFE_FILL = preload("res://assets/hunt_runner/shared/ui/timer-full.webp")
+const LIFE_PETAL = preload("res://assets/hunt_runner/shared/ui/petal.webp")
+const STOMP_SHADER = preload("res://assets/oil_fire/home-v2/actor-stomp.gdshader")
+const STOMP_STEP_SECONDS := 0.42
+const STOMP_MAX_LIFT := 0.068
+const ACTOR_SOLE_Y := 472.0 / 480.0
 const PICK_ORDER := [Rules.Item.PERSON, Rules.Item.KNIFE, Rules.Item.PLATE,
-	Rules.Item.CLOTH, Rules.Item.WATER, Rules.Item.LID, Rules.Item.KNOB]
+	Rules.Item.CLOTH, Rules.Item.WATER, Rules.Item.LID, Rules.Item.KNOB,
+	Rules.Item.CO2_EXTINGUISHER, Rules.Item.ABC_EXTINGUISHER]
 const DRAG_THRESHOLD := 9.0 # Authored scene pixels, shared by mouse and emulated touch.
 const PICK_ALPHA := 35.0 / 255.0
 const EXIT_PROMPT := "油锅明火已熄灭。请把人物拖到右侧门外。"
@@ -29,7 +37,7 @@ const EXIT_PROMPT := "油锅明火已熄灭。请把人物拖到右侧门外。"
 @export var timing: Timing = Timing.new()
 
 @onready var _world: Node2D = $World
-@onready var _pan: TextureRect = %Pan
+@onready var _pan_mouth: Marker2D = %PanMouth
 @onready var _flame: TextureRect = %Flame
 @onready var _actor: TextureRect = %Person
 @onready var _working_texture: Texture2D = _actor.texture
@@ -39,6 +47,8 @@ const EXIT_PROMPT := "油锅明火已熄灭。请把人物拖到右侧门外。"
 @onready var _evacuated_pose: ReferenceRect = %EvacuatedPose
 @onready var _effects: Effects = %Effects
 @onready var _liquid: Thermometer = %Liquid
+@onready var _life_bar: Control = %LifeBar
+@onready var _countdown: Label = %Countdown
 @onready var _audio: KitchenAudio = $Audio
 @onready var _tint: ColorRect = %RoomShade
 @onready var _burner: Polygon2D = %Burner
@@ -50,12 +60,15 @@ const EXIT_PROMPT := "油锅明火已熄灭。请把人物拖到右侧门外。"
 	Rules.Item.KNOB: %Knob, Rules.Item.LID: %Lid, Rules.Item.WATER: %Water,
 	Rules.Item.CLOTH: %Cloth, Rules.Item.PLATE: %Plate, Rules.Item.KNIFE: %Knife,
 	Rules.Item.PERSON: _actor,
+	Rules.Item.CO2_EXTINGUISHER: %SmallExtinguisher, Rules.Item.ABC_EXTINGUISHER: %HallExtinguisher,
 }
 
 var _run: Rules
 var _homes: Dictionary[int, Rect2] = {}
 var _flame_home: Rect2
 var _hit_images: Dictionary[Texture2D, Image] = {}
+var _stomp_material := ShaderMaterial.new()
+var _foot_lift := Vector2.ZERO
 var _held := Rules.Item.NONE
 var _press_at := Vector2.ZERO
 var _grab_offset := Vector2.ZERO
@@ -68,6 +81,9 @@ var _visual_clock := 0.0
 var _paused := false
 var _suspended := false
 var _reported := false
+var _countdown_limit := 0.0
+var _countdown_fraction := -1.0
+var _countdown_second := -1
 
 
 func _ready() -> void:
@@ -80,6 +96,11 @@ func _ready() -> void:
 	if timing == null:
 		timing = Timing.new()
 	_run = Rules.new(timing)
+	_countdown_limit = _run.timeout_remaining_seconds()
+	_life_bar.draw.connect(_draw_life_bar)
+	_countdown.set_meta(&"page_layout_dynamic_text", true)
+	_stomp_material.shader = STOMP_SHADER
+	_actor.material = _stomp_material
 	_flame_home = _flame.get_rect()
 	for item in _sprites:
 		_homes[item] = _sprites[item].get_rect()
@@ -200,14 +221,21 @@ func _opaque_at(sprite: TextureRect, point: Vector2) -> bool:
 	var local := sprite.get_transform().affine_inverse() * point
 	if not Rect2(Vector2.ZERO, sprite.size).has_point(local):
 		return false
+	var uv := local / sprite.size
+	if sprite == _actor:
+		# Use the same sample position as the alternating foot animation shader.
+		var lift := lerpf(_foot_lift.x, _foot_lift.y, smoothstep(0.484, 0.524, uv.x))
+		uv.y += lift * smoothstep(0.72, 0.96, uv.y)
+		if uv.y >= 1.0:
+			return false
 	var texture := sprite.texture
 	if not _hit_images.has(texture):
 		_hit_images[texture] = texture.get_image()
 	var image := _hit_images[texture]
 	if image == null or image.is_empty() or image.is_compressed():
-		var pixel := Vector2i(local / sprite.size * texture.get_size())
+		var pixel := Vector2i(uv * texture.get_size())
 		return texture.is_pixel_opaque(pixel.x, pixel.y)
-	var pixel := Vector2i(local / sprite.size * Vector2(image.get_size()))
+	var pixel := Vector2i(uv * Vector2(image.get_size()))
 	return image.get_pixelv(pixel).a > PICK_ALPHA
 
 
@@ -242,13 +270,15 @@ func _present(delta: float) -> void:
 	var is_exit := _held == Rules.Item.PERSON or (_held == Rules.Item.NONE and safe and not _run.evacuated)
 	if is_exit and _run.action != Rules.Action.EVACUATE:
 		target = _exit_zone
-	elif _held != Rules.Item.NONE and _held != Rules.Item.KNOB and _held != Rules.Item.PERSON and not _run.lid_sealed:
+	elif _held != Rules.Item.NONE and _held != Rules.Item.KNOB and _held != Rules.Item.PERSON \
+			and not Rules.is_extinguisher(_held) and not _run.lid_sealed:
 		target = _pan_zone
 	var smoke := 0.0 if safe else (0.12 if _run.lid_sealed else 0.3 + 0.62 * heat)
 	var water_splash := wrong_phase * 1.73 if _run.action == Rules.Action.WATER else -1.0
 	_effects.update_view(_visual_clock, smoke, water_splash, target, is_exit, not is_exit or safe,
 		_moved and target != null and target.get_rect().has_point(_held_center))
 	_liquid.update_heat(heat, safe, delta)
+	_update_countdown()
 	_audio.update_mix(heat, _run.lid_sealed, safe)
 	var copy := ""
 	if failing:
@@ -259,6 +289,34 @@ func _present(delta: float) -> void:
 		copy = EXIT_PROMPT
 	_notice.visible = not copy.is_empty()
 	_notice_label.text = copy
+
+
+func _update_countdown() -> void:
+	var remaining := _run.timeout_remaining_seconds()
+	var fraction := remaining / _countdown_limit
+	if fraction != _countdown_fraction:
+		_countdown_fraction = fraction
+		_life_bar.queue_redraw()
+	var second := ceili(remaining)
+	if second != _countdown_second:
+		_countdown_second = second
+		_countdown.text = "%02d:%02d" % [floori(second / 60.0), second % 60]
+
+
+func _draw_life_bar() -> void:
+	var bar_size := _life_bar.size
+	_life_bar.draw_texture_rect(LIFE_RAIL, Rect2(Vector2.ZERO, bar_size), false)
+	if _countdown_fraction <= 0.0:
+		return
+	# Sample the same inner gold strip and flower marker as the hunt countdown.
+	var fill_width := 0.922 * _countdown_fraction
+	var source := Rect2(LIFE_FILL.get_size() * Vector2(0.039, 0.385),
+		LIFE_FILL.get_size() * Vector2(fill_width, 0.42))
+	var fill := Rect2(bar_size * Vector2(0.039, 0.34), bar_size * Vector2(fill_width, 0.42))
+	var tint := Color("f3a68b") if _countdown_fraction <= 0.20 else Color.WHITE
+	_life_bar.draw_texture_rect_region(LIFE_FILL, fill, source, tint)
+	var boundary := bar_size * Vector2(0.039 + fill_width, 0.55)
+	_life_bar.draw_texture_rect(LIFE_PETAL, Rect2(boundary - Vector2(10.0, 17.0), Vector2(20.0, 21.0)), false)
 
 
 func _present_item(item: Rules.Item, progress: float, wrong_phase: float) -> void:
@@ -281,7 +339,7 @@ func _present_item(item: Rules.Item, progress: float, wrong_phase: float) -> voi
 			Rules.Action.RETURN:
 				box = _mix_box(from, home, travel)
 			Rules.Action.WATER, Rules.Action.CLOTH:
-				var pan_center := _pan.get_rect().get_center()
+				var pan_center := _pan_mouth.position
 				if wrong_phase < 0.58:
 					var approach := wrong_phase / 0.58
 					box = _recenter(home, _release_center.lerp(pan_center, _ease(approach)))
@@ -300,8 +358,33 @@ func _present_item(item: Rules.Item, progress: float, wrong_phase: float) -> voi
 		elif _run.phase == Rules.Phase.FAILING:
 			box.position.x += sin(wrong_phase * PI) * 10.0
 	var sprite := _sprites[item]
-	_set_pose(sprite, box, angle)
+	if item == Rules.Item.PERSON:
+		_present_actor(box)
+	else:
+		_set_pose(sprite, box, angle)
 	sprite.z_index = 2 if raised else 0
+
+
+func _present_actor(box: Rect2) -> void:
+	var angle := 0.0
+	_foot_lift = Vector2.ZERO
+	if not _run.lid_sealed and _held != Rules.Item.PERSON and _run.action_item != Rules.Item.PERSON \
+			and (_run.phase == Rules.Phase.PLAYING or _run.phase == Rules.Phase.FAILING):
+		var step := fposmod(_visual_clock / STOMP_STEP_SECONDS, 2.0)
+		var phase := fposmod(step, 1.0)
+		# Lift slowly, strike quickly and settle before alternating feet.
+		var lift := smoothstep(0.03, 0.38, phase) * (1.0 - smoothstep(0.50, 0.73, phase))
+		var impact := smoothstep(0.70, 0.76, phase) * (1.0 - smoothstep(0.76, 1.0, phase))
+		var right_foot_leads := step >= 1.0
+		_foot_lift = Vector2(0.0, lift) if right_foot_leads else Vector2(lift, 0.0)
+		_foot_lift *= STOMP_MAX_LIFT
+		var crouch := 8.0 * impact + 3.0 * lift
+		box.position.y += crouch * ACTOR_SOLE_Y
+		box.size.y -= crouch
+		angle = (1.0 if right_foot_leads else -1.0) * (0.026 * lift + 0.013 * impact)
+	_set_pose(_actor, box, angle)
+	_actor.pivot_offset = Vector2(box.size.x * 0.5, box.size.y * ACTOR_SOLE_Y)
+	_stomp_material.set_shader_parameter("foot_lift", _foot_lift)
 
 
 func _present_fire(heat: float, safe: bool, progress: float, wrong_phase: float) -> void:
@@ -346,6 +429,9 @@ func _feedback_text(feedback: Rules.Feedback) -> String:
 		Rules.Feedback.SEALED: return "锅口已盖严，请保持覆盖。"
 		Rules.Feedback.EXIT_BLOCKED: return "火势尚未受控。现实中若火势失控，请立即撤离。"
 		Rules.Feedback.KNIFE: return "菜刀不能用来灭火，请放回原位。"
+		Rules.Feedback.EXTINGUISHER_POSITION: return "位置不对，请把灭火器放回原处。"
+		Rules.Feedback.EXTINGUISHER_DRY_POWDER: return "ABC 干粉不适用，喷射可能冲溅热油。"
+		Rules.Feedback.EXTINGUISHER_CO2: return "二氧化碳灭火器不适用，热油容易复燃。"
 		Rules.Feedback.WATER: return "油锅起火不能泼水，火焰蹿高了。"
 		Rules.Feedback.CLOTH: return "这块小化纤抹布盖不严锅口，已经着火。"
 		Rules.Feedback.TIMEOUT: return "温度计已到顶，火势失控。"

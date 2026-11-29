@@ -12,6 +12,11 @@ const ProgressDialog = preload("res://scenes/journey_progress.tscn")
 const SettingsDialog = preload("res://scenes/journey_settings.tscn")
 const JourneyAudio = preload("res://scripts/journey_audio.gd")
 const Profiles = preload("res://scripts/journey_profiles.gd")
+const HomeChallenges = preload("res://scripts/home_challenges.gd")
+const HomeShortcuts = preload("res://scenes/home_shortcuts.tscn")
+const Construction = preload("res://scripts/island_construction.gd")
+const ConstructionPanel = preload("res://scenes/island_construction_panel.tscn")
+const Seeds = preload("res://scripts/journey_seeds.gd")
 const PageLayoutOverrides = preload("res://scripts/page_layout_overrides.gd")
 const PageLayoutRuntime = preload("res://scripts/page_layout_runtime.gd")
 const PageLayoutEditor = preload("res://scripts/page_layout_editor.gd")
@@ -30,6 +35,9 @@ var _result_backdrop: Control
 var _loading := false
 var _save: Save
 var _profiles := Profiles.new()
+var _home_challenges := HomeChallenges.new()
+var _construction := Construction.new()
+var _seeds := Seeds.new()
 var _catalog := Catalog.new()
 var _screen: Control
 var _island_index := 0
@@ -48,6 +56,12 @@ var _screen_layout: PageLayoutRuntime
 var _dialog_layout: PageLayoutRuntime
 var _intro_layout: PageLayoutRuntime
 var _page_layout_editor: PageLayoutEditor
+var _preview_saves: Dictionary[String, Save] = {}
+var _layout_browser: JavaScriptObject
+var _layout_open_callback: JavaScriptObject
+var _layout_edit_callback: JavaScriptObject
+var _layout_inspector_callback: JavaScriptObject
+var _layout_navigation_pending := false
 
 func _ready() -> void:
 	if OS.has_feature("web"):
@@ -55,20 +69,32 @@ func _ready() -> void:
 		if host_window != null:
 			_wechat_safe_area = host_window.redFlowerSafeArea
 			_wechat_performance = host_window.redFlowerPerformance
+			_layout_browser = host_window.GoOutLayoutEditor
 		_asset_packs.sequential_downloads = _wechat_performance != null
+		if _layout_browser != null:
+			_construction = Construction.new("")
+			_home_challenges = HomeChallenges.new("")
+			var source: Variant = _layout_browser.getDocument()
+			if source is String:
+				_layout_storage.replace_document(source)
 	resized.connect(_apply_page_safe_area)
 	if _save == null:
-		_save = _profiles.current_save()
+		_load_profile_progress()
+	else:
+		_construction.migrate_existing_clears(_profiles.active_id, _catalog, _save)
 	add_child(_asset_packs)
 	add_child(_journey_audio)
 	get_tree().node_added.connect(_route_screen_audio)
 	_asset_packs.status_changed.connect(func(text: String) -> void: %LoadingText.text = text)
-	if OS.has_feature("editor"):
+	if OS.has_feature("editor") or _layout_browser != null:
 		_page_layout_editor = PageLayoutEditor.new()
 		_page_layout_editor.name = "PageLayoutEditor"
 		add_child(_page_layout_editor)
-		_page_layout_editor.setup(self)
+		_page_layout_editor.setup(self, _layout_browser)
+		_page_layout_editor.editing_changed.connect(_notify_browser_editing)
 	_show_home()
+	if _layout_browser != null:
+		_register_browser_editor()
 
 func _swap(page: Control, preserve := false) -> Control:
 	_dismiss_dialog()
@@ -120,7 +146,7 @@ func _make_page_layout(page: Control, id: String) -> PageLayoutRuntime:
 	var runtime := PageLayoutRuntime.new()
 	runtime.name = "PageLayoutRuntime"
 	page.add_child(runtime)
-	runtime.setup(page, id, _layout_storage)
+	runtime.setup(page, id, _layout_storage, _layout_browser)
 	return runtime
 
 func _sync_layout_editor() -> void:
@@ -131,6 +157,105 @@ func _sync_layout_editor() -> void:
 		if is_instance_valid(_dialog_layout):
 			active = _dialog_layout
 		_page_layout_editor.set_target(active)
+		if not _layout_navigation_pending and is_instance_valid(active) and _layout_browser != null and _layout_browser.notifyPage != null:
+			_layout_browser.notifyPage(active.page_id)
+
+func _register_browser_editor() -> void:
+	var levels := []
+	for id: String in _catalog.playable_ids():
+		var entry := _catalog.entry_for(id)
+		var island := _catalog.map_for(entry.island_id)
+		levels.append({
+			"id": id,
+			"title": entry.title,
+			"number": "%02d" % int(entry.number),
+			"island_id": entry.island_id,
+			"island_title": island.get("name", entry.island_id),
+		})
+	_layout_open_callback = JavaScriptBridge.create_callback(_on_browser_open)
+	_layout_edit_callback = JavaScriptBridge.create_callback(_on_browser_edit)
+	_layout_inspector_callback = JavaScriptBridge.create_callback(_on_browser_inspector)
+	_layout_browser.register(JSON.stringify(levels), _layout_open_callback, _layout_edit_callback, _layout_inspector_callback)
+	_sync_layout_editor()
+
+func _notify_browser_editing(enabled: bool) -> void:
+	if _layout_browser != null and _layout_browser.notifyEditing != null:
+		_layout_browser.notifyEditing(enabled)
+
+func _on_browser_open(args: Array) -> bool:
+	if args.size() != 2 or not args[0] is String or not args[1] is String:
+		return false
+	if _layout_navigation_pending or _loading or not _page_layout_editor.can_leave():
+		_sync_layout_editor()
+		return false
+	_layout_navigation_pending = true
+	_open_browser_page.call_deferred(args[0], args[1])
+	return true
+
+func _on_browser_edit(args: Array) -> void:
+	if args.size() == 1 and args[0] is bool and is_instance_valid(_page_layout_editor):
+		_page_layout_editor.set_editing.call_deferred(args[0])
+
+func _on_browser_inspector(args: Array) -> void:
+	if args.size() != 2 or not args[0] is String or not args[1] is String:
+		return
+	var payload: Variant = JSON.parse_string(args[1])
+	if payload is Dictionary:
+		_page_layout_editor.browser_command.call_deferred(args[0], payload)
+
+func _open_browser_page(id: String, stage: String) -> void:
+	if not _page_layout_editor.can_leave():
+		_layout_navigation_pending = false
+		_sync_layout_editor()
+		return
+	_page_layout_editor.set_editing(false)
+	var source: Variant = _layout_browser.getDocument()
+	if source is String:
+		_layout_storage.replace_document(source)
+	match stage:
+		"home":
+			_show_home()
+		"archipelago":
+			_enter_islands(true)
+		"progress":
+			_dismiss_dialog()
+			_show_progress()
+		"settings":
+			_dismiss_dialog()
+			_show_settings()
+		"map", "intro", "runner", "success", "failure":
+			await _open_browser_level(id, stage)
+	await get_tree().process_frame
+	_layout_navigation_pending = false
+	_sync_layout_editor()
+
+func _open_browser_level(id: String, stage: String) -> void:
+	if _catalog.runner_for(id).is_empty():
+		return
+	var island_id: String = _catalog.entry_for(id).island_id
+	var picker := ARCHIPELAGO.instantiate()
+	var island: IslandInfo
+	var index := 0
+	for candidate: IslandInfo in picker.islands:
+		if String(candidate.island_id) == island_id:
+			island = candidate
+			break
+		index += 1
+	picker.free()
+	if island == null:
+		return
+	_dismiss_dialog()
+	_test_unlock = true
+	await _open_map(index, island)
+	if _island != island or _screen.scene_file_path != ISLAND_MAP.resource_path:
+		return
+	match stage:
+		"intro":
+			_screen.inspect(id)
+		"runner", "success", "failure":
+			await _play_level(id)
+			if stage != "runner" and _active.get("id") == id:
+				_show_result(stage == "success", 12.0, _screen)
 
 func set_preview_safe_area(top_fraction: float, bottom_fraction: float, capsule_left_fraction: float, capsule_bottom_fraction: float) -> void:
 	if OS.has_feature("editor"):
@@ -154,7 +279,7 @@ func _apply_page_safe_area() -> void:
 		clampf(area.w, 0.0, 0.25) * size.y
 	)
 	if _screen.scene_file_path == ISLAND_MAP.resource_path:
-		_screen.set_header_safe_area(maxf(0.0, insets.x - SAFE_GAP), capsule)
+		_screen.set_header_safe_area(maxf(0.0, insets.x - SAFE_GAP), capsule, insets.y)
 	for child in _screen.get_children():
 		if child is Control:
 			_apply_control_safe_area(child, insets, capsule)
@@ -207,12 +332,16 @@ func _route_screen_audio(node: Node) -> void:
 	if navigation or in_dialog:
 		_connect_button_cue(node)
 	elif is_instance_valid(_screen) and _screen.is_ancestor_of(node):
-		_route_runner_button.call_deferred(node)
+		_route_runner_button.call_deferred(node.get_instance_id())
 
-func _route_runner_button(button: BaseButton) -> void:
+func _route_runner_button(button_id: int) -> void:
 	# Some runners name their generated controls just after adding them.
-	if is_instance_valid(button) and button.name in RUNNER_BUTTONS:
+	var button := instance_from_id(button_id) as BaseButton
+	if is_instance_valid(button) and button.is_inside_tree() and button.name in RUNNER_BUTTONS:
+		button.set_meta(&"page_layout_selectable", true)
 		_connect_button_cue(button)
+		if is_instance_valid(_screen_layout):
+			_screen_layout.queue_apply()
 
 func _connect_button_cue(button: BaseButton) -> void:
 	var cue := "button"
@@ -226,23 +355,68 @@ func _connect_button_cue(button: BaseButton) -> void:
 
 func _show_home() -> void:
 	var page := _swap(HOME.instantiate() as Control)
-	page.update_progress(_save.total(_catalog.playable_ids()))
+	_update_home_challenge(page)
+	page.show_seeds(_seeds.count(_profiles.active_id))
+	page.show_unread(_home_challenges.unread_count(_profiles.active_id))
 	page.settings_requested.connect(_show_settings)
 	page.ranking_requested.connect(_show_progress.bind(true))
+	page.journal_requested.connect(_show_progress)
+	page.construction_requested.connect(_go_home_construction)
+	page.medals_requested.connect(_show_home_medals)
+	page.messages_requested.connect(_show_home_messages.bind(page))
 	page.begin.connect(_start_journey)
 	page.island_selection_requested.connect(_enter_islands.bind(false))
 	page.test_run.connect(func() -> void: _enter_islands(true))
 	_install_page_layout(page, "home")
 
 func _start_journey() -> void:
-	_test_unlock = false
-	if _island != null:
-		_open_map(_island_index, _island)
+	if _loading or %Loading.visible or is_instance_valid(_dialog):
 		return
+	var id := _home_challenges.resume_level(_profiles.active_id, _catalog, _save)
+	if id.is_empty():
+		_enter_islands(false)
+		return
+	var island_id: String = _catalog.entry_for(id).island_id
+	var route := _find_home_island(island_id)
+	if route.is_empty() or not await _prepare_media("map:" + island_id):
+		return
+	_test_unlock = false
+	_island_index = route.index
+	_island = route.info
+	_next_level = ""
+	await _play_level(id)
+
+func _update_home_challenge(page: Control) -> void:
+	var id := _home_challenges.resume_level(_profiles.active_id, _catalog, _save)
+	var continuing := _home_challenges.has_started(_profiles.active_id) or _save.total(_catalog.playable_ids()) > 0
+	page.update_challenge(_catalog.entry_for(id).get("title", ""), continuing)
+
+func _find_home_island(id: String) -> Dictionary:
 	var picker := ARCHIPELAGO.instantiate()
-	var first: Resource = picker.islands[0]
+	var route := {}
+	for index in picker.islands.size():
+		var island := picker.islands[index] as IslandInfo
+		if String(island.island_id) == id:
+			route = {"index": index, "info": island}
+			break
 	picker.free()
-	_open_map(0, first)
+	return route
+
+func _go_home_construction() -> void:
+	if _loading or %Loading.visible or is_instance_valid(_dialog):
+		return
+	var id := _home_challenges.resume_level(_profiles.active_id, _catalog, _save)
+	var island_id := String(_island.island_id) if _island != null else String(_catalog.entry_for(id).get("island_id", "campus"))
+	if not Construction.supports_island(island_id):
+		island_id = "campus"
+	var route := _find_home_island(island_id)
+	if route.is_empty():
+		return
+	_test_unlock = false
+	await _open_map(route.index, route.info)
+	if _screen.scene_file_path == ISLAND_MAP.resource_path and String(_island.island_id) == island_id:
+		_screen.focus_construction()
+		_show_construction(island_id)
 
 func _enter_islands(test_unlock: bool) -> void:
 	_test_unlock = test_unlock
@@ -277,7 +451,10 @@ func _show_map_with_reward(reward_cue: String) -> void:
 		return
 	_active = {}
 	var page := _swap(ISLAND_MAP.instantiate() as Control)
-	page.setup(_island, _island_index, _catalog, _save, _test_unlock, _focus_level, _next_level, reward_cue.begins_with("plant"), false)
+	var island_id := String(_island.island_id)
+	var has_construction := Construction.supports_island(island_id)
+	page.setup(_island, _island_index, _catalog, _save, _test_unlock, _focus_level, _next_level, reward_cue.begins_with("plant"), false, has_construction)
+	page.set_wallet_flowers(_construction.flowers_available(_profiles.active_id))
 	_next_level = ""
 	if not reward_cue.is_empty():
 		_journey_audio.stop_effect("result")
@@ -286,6 +463,9 @@ func _show_map_with_reward(reward_cue: String) -> void:
 	page.play_requested.connect(_play_level)
 	page.connect("home_requested", _show_home)
 	page.connect("progress_requested", _show_progress)
+	if has_construction:
+		_update_construction_site(island_id)
+		page.construction_requested.connect(_show_construction.bind(island_id))
 	page.intro_layout_changed.connect(_map_intro_layout.bind(page))
 	_install_page_layout(page, "map/" + String(_island.island_id))
 
@@ -304,13 +484,13 @@ func _show_progress(open_ranking := false) -> void:
 	var dialog := _open_dialog(ProgressDialog)
 	if dialog == null: return
 	dialog.closed.connect(_journey_audio.play_cue.bind("close", "interface"))
-	dialog.display(_catalog, _save, _profiles)
+	dialog.display(_catalog, _save, _profiles, _construction)
 	if open_ranking:
 		dialog.show_ranking()
 	dialog.active_player_changed.connect(func() -> void:
-		_save = _profiles.current_save()
+		_load_profile_progress()
 		_refresh_progress()
-		dialog.display(_catalog, _save, _profiles)
+		dialog.display(_catalog, _save, _profiles, _construction)
 		_dialog_layout.queue_apply()
 	)
 	_install_page_layout(dialog, "journey_progress", true)
@@ -318,8 +498,10 @@ func _show_progress(open_ranking := false) -> void:
 func _refresh_progress() -> void:
 	if _screen.has_method("refresh_progress"):
 		_screen.refresh_progress(_save)
+		if _screen.scene_file_path == ISLAND_MAP.resource_path and Construction.supports_island(String(_island.island_id)):
+			_update_construction_site(String(_island.island_id))
 	elif _screen.scene_file_path == HOME.resource_path:
-		_screen.update_progress(_save.total(_catalog.playable_ids()))
+		_update_home_challenge(_screen)
 	if is_instance_valid(_screen_layout):
 		_screen_layout.queue_apply()
 
@@ -339,11 +521,81 @@ func _show_settings() -> void:
 	dialog.reset_confirmed.connect(func() -> void:
 		var ok := _save.reset() == OK
 		if ok:
+			var construction_reset := _construction.reset_progress(_profiles.active_id)
+			var journey_reset := _home_challenges.reset_progress(_profiles.active_id)
+			var seeds_reset := _seeds.reset_progress(_profiles.active_id)
+			ok = construction_reset and journey_reset and seeds_reset
 			_refresh_progress()
 		dialog.after_reset(ok)
 		_dialog_layout.queue_apply()
 	)
 	_install_page_layout(dialog, "journey_settings", true)
+
+func _load_profile_progress() -> void:
+	var profile_id := _profiles.active_id
+	if _layout_browser == null:
+		_save = _profiles.current_save()
+	else:
+		if not _preview_saves.has(profile_id):
+			_preview_saves[profile_id] = _profiles.current_save().memory_copy() as Save
+		_save = _preview_saves[profile_id]
+	_construction.migrate_existing_clears(_profiles.active_id, _catalog, _save)
+
+func _construction_art(island_id: String, state: Dictionary) -> Texture2D:
+	return Construction.art_for(island_id, int(state.stage))
+
+func _update_construction_site(island_id: String) -> Dictionary:
+	var state := _construction.status(_profiles.active_id, _catalog, island_id)
+	_screen.show_construction_site(state, _construction_art(island_id, state), Construction.plot_for(island_id))
+	_screen.set_map_seeds(_seeds.count(_profiles.active_id))
+	_screen.set_wallet_flowers(_construction.flowers_available(_profiles.active_id))
+	return state
+
+func _show_construction(island_id: String) -> void:
+	var dialog := _open_dialog(ConstructionPanel)
+	if dialog == null:
+		return
+	var state := _construction.status(_profiles.active_id, _catalog, island_id)
+	dialog.setup_construction(state, _construction_art(island_id, state))
+	dialog.closed.connect(_journey_audio.play_cue.bind("close", "interface"))
+	dialog.construction_requested.connect(func() -> void:
+		if not _construction.status(_profiles.active_id, _catalog, island_id).can_build:
+			return
+		var built := _construction.build(_profiles.active_id, _catalog, island_id)
+		var next := _update_construction_site(island_id)
+		next["status"] = "建成%s" % next.stage_title if built else "进度没有保存，请再试一次。"
+		if built and not next.facility.is_empty():
+			next["status"] = "%s已建成" % next.facility if next.stage == 1 else "%s升至%d级" % [next.facility, next.stage]
+		dialog.setup_construction(next, _construction_art(island_id, next))
+		if built:
+			_journey_audio.play_cue("plant", "plant")
+	)
+	_install_page_layout(dialog, "construction/" + island_id, true)
+
+func _show_home_medals() -> void:
+	var dialog := _open_dialog(HomeShortcuts)
+	if dialog != null:
+		dialog.setup_medals(_construction.medals(_profiles.active_id, _catalog))
+		_finish_home_shortcut(dialog, "home/medals")
+
+func _show_home_messages(page: Control) -> void:
+	var dialog := _open_dialog(HomeShortcuts)
+	if dialog != null:
+		dialog.setup_messages(_home_challenges.messages(_profiles.active_id))
+		_home_challenges.mark_messages_read(_profiles.active_id)
+		page.show_unread(0)
+		_finish_home_shortcut(dialog, "home/messages")
+
+func _show_seed_notice() -> void:
+	var dialog := _open_dialog(HomeShortcuts)
+	if dialog != null:
+		var wait := ceili(_seeds.seconds_to_next(_profiles.active_id) / 60.0)
+		dialog.setup_notice("种子不够了", "每次进关需要 %d 颗种子。\n%d 分钟后恢复 1 颗。" % [_seeds.play_cost, maxi(1, wait)])
+		_finish_home_shortcut(dialog, "seeds/empty")
+
+func _finish_home_shortcut(dialog: Control, page_id: String) -> void:
+	dialog.closed.connect(_journey_audio.play_cue.bind("close", "interface"))
+	_install_page_layout(dialog, page_id, true)
 
 func _open_dialog(scene: PackedScene) -> Control:
 	if is_instance_valid(_dialog) or _loading or %Loading.visible: return null
@@ -408,6 +660,10 @@ func _play_level(id: String) -> void:
 	var entry := _catalog.entry_for(id)
 	if _loading or %Loading.visible or is_instance_valid(_dialog) or not _catalog.can_play(id, _save, _test_unlock) or _island == null or entry.get("island_id") != String(_island.island_id):
 		return
+	var paid := not _test_unlock
+	if paid and _seeds.count(_profiles.active_id) < _seeds.play_cost:
+		_show_seed_notice()
+		return
 	if not await _prepare_media(id): return
 	var scene := load(_catalog.runner_for(id)) as PackedScene
 	if scene == null:
@@ -419,8 +675,14 @@ func _play_level(id: String) -> void:
 		var run_entry := entry.duplicate()
 		run_entry["muted"] = _journey_audio.effects_muted if entry.engine != "scene-hunt" else false
 		player.configure(run_entry)
+	if paid and not _seeds.spend(_profiles.active_id):
+		player.free()
+		_show_seed_notice()
+		return
 	_active = entry
 	_focus_level = id
+	if not _test_unlock:
+		_home_challenges.remember_level(_profiles.active_id, id)
 	player.finished.connect(_show_result.bind(player), CONNECT_ONE_SHOT)
 	player.exited.connect(_show_map)
 	if player.has_signal("cue_requested"):
@@ -433,27 +695,35 @@ func _show_result(won: bool, elapsed_seconds: float, player: Control) -> void:
 	if _active.is_empty() or player != _screen:
 		return
 	var id: String = _active.id
-	var first_clear := won and _save.flowers_for(id) == 0
+	var preview := _layout_browser != null and _test_unlock
+	var first_clear := won and not preview and _save.flowers_for(id) == 0
 	var fixed := int(_active.fixed_reward) if _active.fixed_reward != null else 0
 	var reference := float(_active.reference_seconds) if _active.reference_seconds != null else 0.0
-	var result: Dictionary = _save.claim(id, elapsed_seconds, reference, fixed) if won else {}
+	var result := {}
+	if won:
+		result = {"score": 3, "delta": 3, "saved": false} if preview else _save.claim(id, elapsed_seconds, reference, fixed)
 	_next_level = _catalog.next_for(id, _save, _test_unlock) if first_clear else ""
-	result["total"] = _save.total(_catalog.playable_ids())
+	result["total"] = _save.total(_catalog.playable_ids()) + (int(result.get("delta", 0)) if preview else 0)
 	result["fixed"] = fixed > 0
+	if won and not _test_unlock and int(result.get("score", 0)) > 0:
+		_construction.record_clear(_profiles.active_id, id, _catalog, int(result.get("score", 0)))
+	if not preview:
+		result["total"] = _construction.flowers_available(_profiles.active_id)
 	var detail: Dictionary = player.result_detail() if player.has_method("result_detail") else {}
 	var engine: String = _active.engine
-	var already_played := engine == "configured-v1" or (not won and engine in ["scene-hunt", "disaster-v1"])
+	var already_played := player.scene_file_path == Catalog.RUNNERS["configured-v1"] or (not won and engine in ["scene-hunt", "disaster-v1"])
 	var award := int(result.get("delta", 0))
 	var reward_cue := ""
 	if first_clear and _save.flowers_for(id) > 0:
 		reward_cue = "plant-unlock" if not _test_unlock and not _next_level.is_empty() else "plant"
-	elif award > 0:
+	elif award > 0 and not preview:
 		reward_cue = "count"
 	var keep_world := (not won or not detail.get("safe_art") is Texture2D) and player.has_method("prepare_result_backdrop")
 	if keep_world:
 		player.prepare_result_backdrop()
 		detail["live_backdrop"] = true
-	var page := _swap(SETTLEMENT.instantiate() as Control, keep_world)
+	var result_scene: PackedScene = detail.get("result_scene", SETTLEMENT)
+	var page := _swap(result_scene.instantiate() as Control, keep_world)
 	page.show_outcome(won, elapsed_seconds, result, _active, detail)
 	page.replay_requested.connect(_play_level.bind(id))
 	page.map_requested.connect(_show_map_with_reward.bind(reward_cue))

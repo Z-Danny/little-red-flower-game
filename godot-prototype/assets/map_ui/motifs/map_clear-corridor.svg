@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="#d4b17a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-  <title>楼道杂物清理：带盖收纳箱</title>
-  <rect x="4" y="8" width="24" height="5" rx="1.5"/>
-  <path d="M6 13v14h20V13M13 18h6"/>
+  <title>谁来接我？商场服务台</title>
+  <path d="M11 12V8a5 5 0 0 1 10 0v4M5 13h22a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V15a2 2 0 0 1 2-2Z"/>
+  <path d="M16 21v3M16 17.5h0"/>
 </svg>

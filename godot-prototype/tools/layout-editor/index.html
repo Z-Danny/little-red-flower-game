@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小红花关卡工作台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/editor/editor.css">
+  <script src="/editor/editor.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✿</span>
+      <div><strong>关卡工作台</strong><span>小红花应急行动</span></div>
+    </div>
+    <span id="state" class="state" role="status">正在载入游戏</span>
+  </header>
+  <main class="workspace">
+    <aside class="level-sidebar" aria-labelledby="level-heading">
+      <div class="sidebar-heading">
+        <h1 id="level-heading">关卡</h1>
+        <span id="level-count" role="status"></span>
+      </div>
+      <div class="filters">
+        <label class="sr-only" for="search">搜索关卡</label>
+        <input id="search" type="search" placeholder="搜索名称或编号" autocomplete="off" disabled>
+        <label class="sr-only" for="island">岛屿</label>
+        <select id="island" disabled><option value="">所有岛屿</option></select>
+      </div>
+      <div id="levels" class="level-list" aria-label="关卡列表"></div>
+      <label class="global-label" for="global-screen">公共页面</label>
+      <select id="global-screen" disabled>
+        <option value="">跳转到…</option>
+        <option value="home">首页</option>
+        <option value="archipelago">群岛总览</option>
+        <option value="settings">设置</option>
+        <option value="progress">守护档案</option>
+      </select>
+    </aside>
+    <section class="stage" aria-label="游戏预览">
+      <header class="stage-bar">
+        <div class="view-heading">
+          <span id="current-island" class="view-kind">预览</span>
+          <span id="current-confirmed" class="level-confirmed" hidden>已确认</span>
+          <h2 id="current">正在加载</h2>
+        </div>
+        <div class="stage-controls">
+          <label class="sr-only" for="screen">关卡页面</label>
+          <select id="screen" disabled>
+            <option value="runner">关内</option>
+            <option value="intro">开场</option>
+            <option value="success">成功结算</option>
+            <option value="failure">失败结算</option>
+            <option value="map">岛内地图</option>
+          </select>
+          <button id="edit" type="button" class="button" aria-pressed="false" disabled>编辑</button>
+          <button id="play" type="button" class="button primary" disabled>试玩本关</button>
+        </div>
+      </header>
+      <div class="preview">
+        <iframe id="game" title="小红花游戏画面" allow="autoplay" src="about:blank"></iframe>
+      </div>
+    </section>
+    <aside id="inspector" class="inspector" aria-label="属性与草稿">
+      <section class="review" aria-labelledby="review-heading">
+        <div class="sidebar-heading">
+          <h2 id="review-heading">待确认改动</h2>
+          <span id="draft-count" class="count">0</span>
+        </div>
+        <p id="review-summary" class="hint">试玩时会加载 Agent 最新准备的草稿。</p>
+        <div id="review-actions" class="actions">
+          <button id="apply-layout" class="button primary" type="button" hidden>写入本关布局</button>
+          <button id="apply-source" class="button" type="button" hidden>审查源码改动</button>
+        </div>
+        <p id="review-message" role="status"></p>
+      </section>
+      <section class="elements" aria-labelledby="elements-heading">
+        <div class="sidebar-heading">
+          <h2 id="elements-heading">元素</h2>
+          <button id="save-draft" class="button compact" type="button" disabled>存为草稿</button>
+        </div>
+        <p id="edit-hint" class="hint">进入编辑后，点选或拖动画面元素。</p>
+        <div id="edit-controls" hidden>
+          <label class="sr-only" for="layer-search">找元素</label>
+          <input id="layer-search" type="search" placeholder="筛选元素" autocomplete="off">
+          <div id="layer-list" class="layer-list" aria-label="当前页面元素"></div>
+          <fieldset id="properties" disabled>
+            <legend id="element-name">选择元素</legend>
+            <p id="element-path" class="path"></p>
+            <div class="fields">
+              <label>横向偏移 <input id="offset-x" type="number" min="-8192" max="8192" step="1"></label>
+              <label>纵向偏移 <input id="offset-y" type="number" min="-8192" max="8192" step="1"></label>
+              <label>宽 <input id="width" type="number" min="1" max="8192" step="1"></label>
+              <label>高 <input id="height" type="number" min="1" max="8192" step="1"></label>
+            </div>
+            <label>色调 <input id="tint" type="text" placeholder="#RRGGBB 或 #RRGGBBAA" maxlength="9"></label>
+            <label class="check"><input id="hidden" type="checkbox">隐藏装饰元素</label>
+            <label id="text-field">文案 <textarea id="text" rows="2"></textarea></label>
+            <div id="font-fields" class="fields">
+              <label>字号 <input id="font-size" type="number" min="8" max="144" step="1" placeholder="原字号"></label>
+              <label>字体
+                <select id="font-family">
+                  <option value="">原字体</option>
+                  <option value="ui">界面字体</option>
+                  <option value="display">绘本标题</option>
+                </select>
+              </label>
+            </div>
+            <div class="actions">
+              <button id="reset-node" class="button compact" type="button">重置此元素</button>
+              <button id="restore" class="button compact" type="button">撤销未存改动</button>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+    </aside>
+  </main>
+  <dialog id="confirm">
+    <form method="dialog">
+      <h2 id="confirm-title">写入正式工程</h2>
+      <p id="confirm-message"></p>
+      <ul id="confirm-items"></ul>
+      <div class="actions">
+        <button class="button" type="submit" value="cancel" autofocus>先不写入</button>
+        <button class="button primary" type="submit" value="apply">确认写入</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -6,10 +6,13 @@ const Timing = preload("res://scripts/oil_fire_timing.gd")
 const _EPSILON := 0.000001
 
 enum Phase { PLAYING, FAILING, SETTLING, WON, LOST }
-enum Item { NONE, KNOB, LID, WATER, CLOTH, PLATE, KNIFE, PERSON }
+enum Item { NONE, KNOB, LID, WATER, CLOTH, PLATE, KNIFE, PERSON, CO2_EXTINGUISHER, ABC_EXTINGUISHER }
 enum Zone { MISS, PAN, EXIT }
 enum Action { NONE, SHUTOFF, COVER, EVACUATE, WATER, CLOTH, RETURN }
-enum Feedback { NONE, SEALED, EXIT_BLOCKED, KNIFE, WATER, CLOTH, TIMEOUT }
+enum Feedback {
+	NONE, SEALED, EXIT_BLOCKED, KNIFE, WATER, CLOTH, TIMEOUT,
+	EXTINGUISHER_POSITION, EXTINGUISHER_DRY_POWDER, EXTINGUISHER_CO2,
+}
 
 var phase := Phase.PLAYING
 var knob_off := false
@@ -51,6 +54,10 @@ func timeout_remaining_seconds() -> float:
 	return maxf(_duration - _deadline_elapsed, 0.0)
 
 
+static func is_extinguisher(item: Item) -> bool:
+	return item == Item.CO2_EXTINGUISHER or item == Item.ABC_EXTINGUISHER
+
+
 func can_pick(item: Item) -> bool:
 	if phase != Phase.PLAYING or action != Action.NONE:
 		return false
@@ -58,7 +65,7 @@ func can_pick(item: Item) -> bool:
 		Item.KNOB: return not knob_off
 		Item.LID: return not lid_sealed
 		Item.PERSON: return not evacuated
-		Item.WATER, Item.CLOTH, Item.PLATE, Item.KNIFE: return true
+		Item.WATER, Item.CLOTH, Item.PLATE, Item.KNIFE, Item.CO2_EXTINGUISHER, Item.ABC_EXTINGUISHER: return true
 		_: return false
 
 
@@ -90,6 +97,10 @@ func drop(item: Item, zone: Zone) -> Feedback:
 	_begin(Action.RETURN, item, _timing.return_seconds)
 	if item == Item.PERSON and zone == Zone.EXIT:
 		return Feedback.EXIT_BLOCKED
+	if is_extinguisher(item):
+		if zone == Zone.PAN:
+			return Feedback.EXTINGUISHER_CO2 if item == Item.CO2_EXTINGUISHER else Feedback.EXTINGUISHER_DRY_POWDER
+		return Feedback.EXTINGUISHER_POSITION
 	return Feedback.KNIFE if item == Item.KNIFE else Feedback.NONE
 
 

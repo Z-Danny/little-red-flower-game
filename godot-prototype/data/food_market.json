@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "today": "2026-06-12",
+  "summary": "买包装食品，核对日期、封口和存放条件。散装水果先挑新鲜的，再按清单称重。",
+  "sources": [
+    "https://www.samr.gov.cn/zt/ndzt/2021n/splyyxkpzpzbpt/azzpjjhf/xfts/art/2024/art_56a4e2a0e0c44f4c8605fae3177ac547.html",
+    "https://www.samr.gov.cn/xw/zj/art/2024/art_405c1e7b3502467d96134165e415a5b2.html",
+    "https://www.nhc.gov.cn/sps/c100088/201105/d436870f8e624dc582f66819b8b34850/files/1732844519076_86167.pdf"
+  ],
+  "rounds": [
+    {
+      "id": "milk",
+      "name": "常温牛奶",
+      "art": "res://assets/food_market/milk-real.webp",
+      "storage": "阴凉干燥处",
+      "refrigerated": false,
+      "items": [
+        {"produced": "2025-12-10", "expires": "2026-06-10", "sealed": true, "location": "常温货架"},
+        {"produced": "2026-05-20", "expires": "2026-11-20", "sealed": true, "location": "常温货架"},
+        {"produced": "2026-06-18", "expires": "2026-12-18", "sealed": true, "location": "常温货架"}
+      ],
+      "feedback": "日期合适，包装封口完整。",
+      "list_name": "牛奶 1 盒",
+      "background": "res://assets/food_market/ambient-real.webp"
+    },
+    {
+      "id": "crackers",
+      "name": "苏打饼干",
+      "art": "res://assets/food_market/biscuit-real.webp",
+      "storage": "阴凉干燥处",
+      "refrigerated": false,
+      "items": [
+        {"produced": "2026-05-05", "expires": "2027-05-05", "sealed": true, "location": "常温货架"},
+        {"produced": "2026-06-03", "expires": "2027-06-03", "sealed": false, "location": "常温货架", "art": "res://assets/food_market/biscuit-leak.webp"},
+        {"produced": "2025-06-09", "expires": "2026-06-09", "sealed": true, "location": "常温货架"}
+      ],
+      "feedback": "这袋还在保质期内，封口完整。",
+      "list_name": "饼干 1 袋",
+      "background": "res://assets/food_market/ambient-real.webp"
+    },
+    {
+      "id": "yoghurt",
+      "name": "冷藏酸奶",
+      "art": "res://assets/food_market/yoghurt-real.webp",
+      "storage": "2 至 6 ℃ 冷藏",
+      "refrigerated": true,
+      "items": [
+        {"produced": "2026-06-09", "expires": "2026-06-30", "sealed": true, "location": "常温货架", "chilled": false},
+        {"produced": "2026-05-21", "expires": "2026-06-11", "sealed": true, "location": "冷藏柜 4 ℃", "chilled": true},
+        {"produced": "2026-06-05", "expires": "2026-06-26", "sealed": true, "location": "冷藏柜 4 ℃", "chilled": true}
+      ],
+      "feedback": "日期、封口和冷藏温度都合适。",
+      "list_name": "酸奶 1 杯",
+      "background": "res://assets/food_market/cold-real.webp"
+    },
+    {
+      "id": "apples",
+      "name": "散装苹果",
+      "list_name": "散装苹果 500 克",
+      "art": "res://assets/food_market/apple-real.webp",
+      "background": "res://assets/food_market/produce-real.webp",
+      "target_grams": 500,
+      "items": [
+        {"grams": 300, "location": "散装区"},
+        {"grams": 400, "location": "散装区", "moldy": true, "art": "res://assets/food_market/apple-bruised.webp"},
+        {"grams": 600, "location": "散装区"}
+      ],
+      "feedback": "苹果正好 500 克，清单上的东西都买齐了。"
+    }
+  ]
+}

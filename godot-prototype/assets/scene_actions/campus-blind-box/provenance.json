@@ -1,0 +1,56 @@
+{
+  "method": "Built-in ImageGen",
+  "reference_sha256": "f11036dadf52ea95af6608bc38cba80bd8e14a96c12d2705727a7e92a6320a94",
+  "images": {
+    "shop.webp": {
+      "prompt": "Use case: illustration-story. Asset: background hero art for an original Chinese illustrated educational mini-game. Input image 1 is only a visual style reference, not an edit target; draw wholly different characters, composition and objects. Illustrate an after-school stationery shop in a WIDE 3:2 horizontal composition, friendly girl shopkeeper on the right in a vermilion apron behind a mustard-yellow counter, small school-age customer on the left seen in profile comparing a tiny unbranded pink-and-yellow carton and a clearly visible blue enamel six-point flower/star badge in a paper display stand. A turquoise wall with sparse irregular cream painted crossflowers and a few loose shelves of colored stationery. Use thick deep ultramarine wobbly pen outlines, very flat turquoise/marigold/vermillion/lavender color blocks, limited risograph ink grain, scuffed dry-brush print textures, one simple block shadow; spontaneous 1970s illustrated children's picture book, flat expressive faces and playful color from reference. Counter and the products visible in a single medium shot; concentrate important content near the image center while allowing the game to crop up to 12% height. Art is full bleed, ink should be boldly saturated. No words, letters, game widgets, meter, brands, logos, photo texture, gradient, soft 3D, collage, frame or signature.",
+      "output_sha256": "e7ebb3c3513122ef5db2cd5dfcb47df1893f8b23a4eb4deb76462207393395b3",
+      "generated_png_sha256": "b8d3f4b83d3299fd8806cd6f2706ab3cdf2be2304126fe059be59d2c68cf827e"
+    },
+    "props.webp": {
+      "prompt": "Use case: illustration-story. Asset: an isolated transparent game sprite sheet of brand-new stationery and small blind-box products for a Chinese educational mini-game. Input image 1 is a style reference only. Four evenly spaced columns by two rows on a wide 3:2 canvas with VERY spacious clear transparent gutters between the eight items, each individual item kept within the center 60% of its cell. Row 1 left-to-right: short diagonal yellow wooden pencil with eraser; red-orange small ruled notebook with no writing; a closed small cubic pink cardboard blind box, printed with yellow side panels and a big cream four-petal flower; the SAME little box open with pink flaps and an empty dark interior. Row 2 left-to-right: a cobalt-blue six-point star-shaped enamel pin with pale turquoise center; a tomato-red strawberry enamel pin; a golden yellow crescent moon enamel pin; a small lavender drawstring coin pouch. No shadows beneath individual icons, no overlapping, no extra objects, no lettering or symbols except flower emblem, no grid lines. Style very bold wobbly thick ultramarine outlines, concentrated flat turquoise, yellow and red color blocks with visible dry risograph grain on the colored ink, slightly handmade outlines, just like the illustrative print technique of the reference. Genuinely transparent background, retain opaque objects. No checkered texture.",
+      "output_sha256": "edf0bdca06657aa0137c19c6c07721e50f6704378b0bd7dadd8bd092721575d7",
+      "generated_png_sha256": "dcd34f304cced5e515ea2099055e5efd25c9e2455ddbdd55254f0c100fa530d4"
+    },
+    "machine.webp": {
+      "prompt": "Asset for original after-school stationery shop game, one single front-facing blind-box dispensing cabinet isolated on genuine transparent background, portrait 4:5 with close crop and comfortable 6% margins. References 1 and 2 show the FUNCTION only: a machine window with a dispensing mechanism, an open display tray with a header card holding a tidy row of IDENTICAL small sealed cardboard cartons. Reference 3 is the illustrative style. Create ORIGINAL machine silhouette, butter-yellow painted metal front with deep cobalt uneven drawn contours, turquoise glass window, pale aqua and scarlet trim, clean dry risograph speckle, simple silhouette like a retro Japanese picture book. In window show exactly five visually identical pink and yellow cube cartons with a small cream four-petal flower and identical seals, upright in a pink carton display tray with a tall yellow scalloped header card with abstract stars only. Small tangible rollers and an empty dark outlined dispensing slot at bottom center. Preserve a blank panel above window for UI title (no controls in the illustration), nothing below the outlet. No characters, no logos, no words, no numerals, no existing IP, no rainbow or violet machine UI, no game screenshot, no panel backdrop, transparent outside machine.",
+      "reference_sha256": [
+        "ea98d52965a235e66f522e7584d1045f8afe95a0d1e60185a1d13cae8c276d6b",
+        "ff511fc6bce8d104794621732fcf4b42d03b889dd9f4815b8440d8a4a63a8222",
+        "f11036dadf52ea95af6608bc38cba80bd8e14a96c12d2705727a7e92a6320a94"
+      ],
+      "output_sha256": "ac64bcb476c4bb64cb5cfe1d9d7fb069fa75dc44f73f27a53b9f489d9f1be5b3",
+      "generated_png_sha256": "731b3dda9115990aaf5b049bc07f7100b14fd5918bbb7057ee477014df9ce132"
+    },
+    "prizes.webp": {
+      "prompt": "Original premium collectible enamel pins for a Chinese school stationery blind box reveal. Input image is display mood only, not subject; no goose, no animal, no ribbon, no UI. A transparent sprite sheet in wide 3:2 containing exactly three original separate photoreal product close-ups in one evenly spaced horizontal row, all with very roomy horizontal gutters and 8% corner margins, no overlapping. LEFT: a blue six-point star outline gold-rim pin with fully cobalt-blue enamel body and cyan close highlight. CENTER: cherry-red strawberry pin, single stem cluster and subtle golden rim and pips. RIGHT: sunny yellow crescent-moon pin with gold-tone hardware. Each piece has similar overall size and is shown in a gentle 3/4 product photography perspective floating, handmade glossy vitreous enamel, real bevels and fine metallic edge, subtle defects and soft white overhead highlights. Sharp silhouette and high legibility. Keep actual transparent background, no backdrop, no floor or cast shadow, no other props, no title, no letters.",
+      "reference_sha256": [
+        "fd61f5e5ea40785110dfaa0cb4bb6390fed3d640acfdcf139c747801a9bb674e"
+      ],
+      "output_sha256": "cd629261020831fced1c0cb89b18c2ff7718fa99b8a5821ac0a20239fb9223a4",
+      "generated_png_sha256": "8fc8f6bf6f6e174e0293ed9aabc496d50a19d4309a626165bb92c775496677fa"
+    },
+    "shop-photoheads.webp": {
+      "prompt": "Use case: compositing, a production background asset for a 2D Chinese educational game. Reference 1 is the image to edit: keep the quirky turquoise and mustard-yellow school stationery shop, thick ultramarine hand-drawn outlines, tabletop, lavender backpack, hand-drawn white shirt and orange-red shop apron, decorative painted stationery shelves, pink-and-yellow blind-box carton and blue enamel star on its display card. References 2 and 3 demonstrate ONLY the visual technique of the heads: like real photographic paper cutout portrait stickers, with warm ivory thin but unmistakable continuous die cut outline tracing hair and jaw, no circular frame, no flat colored skin or outlines inside face. Never use these two people as identities. In reference 1, replace the two drawn heads and drawn hair entirely with original head-only REAL PHOTOGRAPHIC cutouts: a Chinese primary-school girl at left, black hair in a low ponytail with a small muted yellow ribbon, gentle concentrated expression looking diagonally toward the merchandise, head in 3/4 profile with both eyes mostly visible; a Chinese woman shopkeeper in early thirties right, black hair in a simple relaxed high bun with a small warm ribbon, friendly slight smile looking toward the girl at a 3/4 angle. Skin, fine hair, highlight and shadow inside each head are natural studio photos, the plain cream cut edge follows the entire silhouette, clipped cleanly at the neck and perched on its own existing drawing like a physical scrapbook sticker. Photographic heads are slightly oversize and deliberately contrast with the flat retro comic torso and hands, which keep original hand-drawn style. Recompose modestly to make the two faces and counter objects readable in a panoramic game crop. Crucial framing: every pixel occupied by the heads/hair/white outline and the entire pink box and blue star must be between 17% and 81% of canvas height, and between 8% and 92% canvas width; especially move the right head downward and give 17% breathing room at the top above the bun. The bodies and stationery cabinetry can reach the edges. Left head centered near x24% y46%, right head near x76% y39%, box and display near lower middle. No lettering, border, logos, watermarks, speech bubbles, interface or added stickers. Two characters only, one box, one six-point blue star badge. Finish as a polished landscape background, preserving the joyful rough ink-grain and clear big color groups of reference 1 while the two faces read immediately as oversized REAL PHOTO head stickers. Fill canvas with the store art.",
+      "edit_target": "shop.webp",
+      "style_references": [
+        {
+          "file": "assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/portraits/child-idle.png",
+          "sha256": "fec36e856c03f517cadf033412e93c688a9fbb58ddb241e7912c52c8cb64dd70"
+        },
+        {
+          "file": "assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/portraits/mother-idle.png",
+          "sha256": "36abc6a286a6312bf29f45bd0126abe82a13c4fe59b62f0fe7897f528c57c9cc"
+        }
+      ],
+      "generated_png_sha256": "32c34ad82c4d935ea8ee3052af1f9d22af3aa43c125e985094affbcf44b16a76",
+      "output_sha256": "488659a2de60145185f32bd1d2e1d3993f5afdf2849c7f22a818d9437de06d9c",
+      "export_crop": {
+        "x": 0,
+        "y": 90,
+        "width": 1536,
+        "height": 800
+      }
+    }
+  }
+}

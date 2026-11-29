@@ -1,0 +1,48 @@
+{
+  "levels": {
+    "food-table-check-v1": {
+      "guests": ["小叔", "爸爸", "爷爷", "奶奶", "妈妈", "表姐"],
+      "initial_satiety": 20,
+      "nutrition_groups": [
+        {"id": "carb", "label": "碳水", "source": "谷薯类", "hint": "芋头杂粮饭"},
+        {"id": "protein", "label": "蛋白质", "source": "鱼和蛋", "hint": "福州鱼丸汤或闽南海蛎煎"},
+        {"id": "fat", "label": "脂肪", "source": "花生等坚果", "hint": "花生拌海带"},
+        {"id": "produce", "label": "蔬果", "source": "膳食纤维、维生素和矿物质", "hint": "蒜蓉地瓜叶或福建蜜柚"}
+      ],
+      "dishes": [
+        {"id": "taro_rice", "name": "芋头杂粮饭", "nutrients": ["carb"], "satiety": 25},
+        {"id": "sweet_potato_leaves", "name": "蒜蓉地瓜叶", "nutrients": ["produce"], "satiety": 20},
+        {"id": "fish_balls", "name": "福州鱼丸汤", "nutrients": ["protein"], "satiety": 25},
+        {"id": "peanut_kelp", "name": "花生拌海带", "nutrients": ["fat"], "satiety": 15},
+        {"id": "oyster_omelet", "name": "闽南海蛎煎", "nutrients": ["protein"], "satiety": 25},
+        {"id": "pomelo", "name": "福建蜜柚", "nutrients": ["produce"], "satiety": 20}
+      ],
+      "films": {
+        "intro": {
+          "duration": 5.875,
+          "captions": [
+            {"at": 0.65, "text": "今天给奶奶过生日。"},
+            {"at": 2.2, "text": "来，帮大家分一下餐具吧！"}
+          ]
+        },
+        "serving": {
+          "duration": 2.875,
+          "captions": [
+            {"at": 0.65, "text": "大家开饭啦！"}
+          ]
+        },
+        "correction": {
+          "duration": 4.5,
+          "captions": [
+            {"at": 1.8, "text": "妈妈：先等别人夹完，再转桌。"}
+          ]
+        }
+      },
+      "summary": "用公筷夹菜，自己的筷子用来吃饭。等转盘停稳再夹菜。主食、鱼蛋、少量坚果和蔬果搭配着吃。",
+      "sources": [
+        {"publisher": "中国营养学会·学龄儿童平衡膳食宝塔", "url": "https://dg.cnsoc.org/article/04/xcIUgHazTFS3Rl8ZsPxOQA.html"},
+        {"publisher": "北京市卫生健康委员会（北京地坛医院）", "url": "https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202304/t20230423_3063821.html"}
+      ]
+    }
+  }
+}

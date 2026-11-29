@@ -3,7 +3,6 @@ extends SceneTree
 const Player = preload("res://scenes/find_three.tscn")
 const Cases := {
 	"campus-canteen-check-v1": ["water", "soap", "tissue"],
-	"home-food-storage-v1": ["yoghurt", "milk", "cheese", "dumplings", "peas", "fish", "rice", "noodles", "oats"],
 	"food-table-check-v1": ["serving_chopsticks", "ladle", "plate", "chopsticks", "spoon", "bowl"],
 }
 
@@ -70,9 +69,9 @@ func _run() -> void:
 		_press(scene, "FinishPractice")
 		scene.queue_free()
 		await process_frame
-	_check(_finished == 3 and _exited == 0, "one result per finished practice")
+	_check(_finished == Cases.size() and _exited == 0, "one result per finished practice")
 	if _failures == 0:
-		print("PASS: 3 find-three levels, full tray, undo, pause, replay, wash order, unique completion signal")
+		print("PASS: find-three levels, full tray, undo, pause, replay, wash order, unique completion signal")
 	quit(_failures)
 
 func _press(scene: Node, button_name: String) -> void:

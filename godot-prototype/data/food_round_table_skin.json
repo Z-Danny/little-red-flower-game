@@ -1,0 +1,63 @@
+{
+  "levels": {
+    "food-table-check-v1": {
+      "background": "res://assets/round_table/scene-spaced.webp",
+      "meal_background": "res://assets/round_table/scene-spaced-meal.webp",
+      "layered_meal_background": "res://assets/round_table/scene-spaced-meal-layered.webp",
+      "scene_rect": [0, 86, 576, 754],
+      "meal_scene_rect": [0, 86, 576, 938],
+      "bowl_rect": [94, 699, 348, 253],
+      "seat_positions": [[58, 533], [154, 513], [246, 503], [339, 503], [430, 513], [520, 533]],
+      "guest_rects": [[13, 306, 99, 123], [106, 299, 100, 125], [199, 307, 96, 112], [283, 299, 103, 120], [377, 304, 101, 122], [470, 313, 102, 118]],
+      "guest_mouths": [[58, 395], [160, 389], [257, 387], [347, 389], [429, 393], [507, 401]],
+      "guest_hands": [[73, 461], [175, 458], [272, 453], [340, 456], [435, 458], [514, 462]],
+      "turntable": [288, 608, 172, 50],
+      "art": {
+        "guest_0": "res://assets/round_table/guest-head-1.webp",
+        "guest_1": "res://assets/round_table/guest-head-2.webp",
+        "guest_2": "res://assets/round_table/guest-head-3.webp",
+        "guest_3": "res://assets/round_table/guest-head-4.webp",
+        "guest_4": "res://assets/round_table/guest-head-5.webp",
+        "guest_5": "res://assets/round_table/guest-head-6.webp",
+        "guest_chew_0": "res://assets/round_table/guest-chew-1.webp",
+        "guest_chew_1": "res://assets/round_table/guest-chew-2.webp",
+        "guest_chew_2": "res://assets/round_table/guest-chew-3.webp",
+        "guest_chew_3": "res://assets/round_table/guest-chew-4.webp",
+        "guest_chew_4": "res://assets/round_table/guest-chew-5.webp",
+        "guest_chew_5": "res://assets/round_table/guest-chew-6.webp",
+        "child": "res://assets/round_table/child-photohead.webp",
+        "place_setting": "res://assets/round_table/place-setting.webp",
+        "bowl": "res://assets/round_table/player-bowl.webp",
+        "bowl_front": "res://assets/round_table/player-bowl-front.webp",
+        "chopsticks": "res://assets/round_table/chopsticks-dark.webp",
+        "serving_chopsticks": "res://assets/round_table/chopsticks-serving.webp",
+        "taro_rice": "res://assets/round_table/taro-rice.webp",
+        "bite_taro_rice": "res://assets/round_table/bite-taro-rice.webp",
+        "sweet_potato_leaves": "res://assets/round_table/sweet-potato-leaves.webp",
+        "bite_sweet_potato_leaves": "res://assets/round_table/bite-sweet-potato-leaves.webp",
+        "fish_balls": "res://assets/round_table/fish-balls.webp",
+        "bite_fish_balls": "res://assets/round_table/bite-fish-balls.webp",
+        "peanut_kelp": "res://assets/round_table/peanut-kelp.webp",
+        "bite_peanut_kelp": "res://assets/round_table/bite-peanut-kelp.webp",
+        "oyster_omelet": "res://assets/round_table/oyster-omelet.webp",
+        "bite_oyster_omelet": "res://assets/round_table/bite-oyster-omelet.webp",
+        "pomelo": "res://assets/round_table/pomelo.webp",
+        "bite_pomelo": "res://assets/round_table/bite-pomelo.webp",
+        "chopstick_rest": "res://assets/round_table/chopstick-rest.webp",
+        "icon_self": "res://assets/round_table/ui/self.webp",
+        "icon_eat": "res://assets/round_table/ui/eat.webp",
+        "icon_share": "res://assets/round_table/ui/share.webp",
+        "icon_turn": "res://assets/round_table/ui/turn.webp",
+        "icon_carb": "res://assets/round_table/ui/carb.webp",
+        "icon_protein": "res://assets/round_table/ui/protein.webp",
+        "icon_fat": "res://assets/round_table/ui/fat.webp",
+        "icon_produce": "res://assets/round_table/ui/produce.webp"
+      },
+      "films": {
+        "intro": "res://assets/round_table/intro.ogv",
+        "serving": "res://assets/round_table/serving.ogv",
+        "correction": "res://assets/round_table/correction.ogv"
+      }
+    }
+  }
+}

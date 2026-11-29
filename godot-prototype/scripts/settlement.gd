@@ -74,15 +74,23 @@ func show_outcome(won: bool, elapsed_seconds: float, result: Dictionary, entry: 
 			guidance = OIL_SUCCESS
 		_set_label(%OutcomeTitle, title if title != level else "")
 		_set_label(%Advice, guidance)
-		%Summary.text = "本次 %d 朵小红花" % score if result.get("fixed", false) else "用时 %.1f 秒  /  本次 %d 朵" % [elapsed_seconds, score]
-		%Progress.text = "新增 %d 朵  /  累计 %d 朵\n%s" % [delta, total, "进度已保存" if result.get("saved", false) else "进度仅保留在本次运行"]
+		var hide_elapsed: bool = result.get("fixed", false) or detail.get("hide_elapsed", false)
+		%Summary.text = "本次 %d 朵小红花" % score if hide_elapsed else "用时 %.1f 秒  /  本次 %d 朵" % [elapsed_seconds, score]
+		%Progress.text = "新增 %d 朵  /  可用 %d 朵\n%s" % [delta, total, "进度已保存" if result.get("saved", false) else "进度仅保留在本次运行"]
 	else:
 		_set_label(%OutcomeTitle, "")
 		_set_label(%Advice, "")
 		var fallback := OIL_FAILURE if id == "oil-fire" else base_guidance
 		_set_failure(entry, detail, title, fallback, neutral)
 		%FailureReward.text = "本次没有获得小红花" if neutral else "本局小红花：0 朵"
-		%FailureTotal.text = "累计 %d 朵小红花" % total
+		%FailureTotal.text = "可用 %d 朵小红花" % total
+	var supplied_sources: Variant = detail.get("sources")
+	var use_supplied_sources := won and supplied_sources is Array
+	if use_supplied_sources:
+		lesson = lesson.duplicate()
+		lesson["sources"] = supplied_sources
+	var source_caption: Label = %Sources.get_node("SourceCaption")
+	source_caption.text = "来源" if use_supplied_sources else "科普参考："
 	_build_lesson(lesson)
 	_apply_skin(not won and not neutral, neutral)
 	_map.text = "种下小红花" if won and delta > 0 else "返回地图"
@@ -220,7 +228,7 @@ func _build_lesson(lesson: Dictionary) -> void:
 		if not uri.begins_with("https://"):
 			continue
 		var link := LinkButton.new()
-		link.text = source.publisher
+		link.text = str(source.publisher).replace(" · ", " ")
 		link.uri = uri
 		link.tooltip_text = uri
 		link.custom_minimum_size.y = 36.0

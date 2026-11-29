@@ -1,20 +1,38 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/home.gd" id="1"]
 [ext_resource type="Theme" path="res://theme/storybook.tres" id="4"]
-[ext_resource type="Texture2D" path="res://assets/ui/cover.webp" id="2"]
-[ext_resource type="Texture2D" path="res://assets/ui/cover-title.webp" id="3"]
+[ext_resource type="Texture2D" path="res://assets/home_menu/autumn-campus.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/home_menu/autumn-title.webp" id="3"]
 [ext_resource type="Shader" path="res://theme/home_title_shine.gdshader" id="5"]
 [ext_resource type="Texture2D" path="res://assets/home_menu/settings-gear.webp" id="6"]
 [ext_resource type="Texture2D" path="res://assets/home_menu/seed-counter.webp" id="7"]
 [ext_resource type="Texture2D" path="res://assets/home_menu/seed.webp" id="8"]
 [ext_resource type="Texture2D" path="res://assets/home_menu/glint.webp" id="9"]
-[ext_resource type="Texture2D" path="res://assets/home_menu/ranking.webp" id="10"]
-[ext_resource type="Texture2D" path="res://assets/home_menu/island-map-icon.webp" id="11"]
+[ext_resource type="Texture2D" path="res://assets/home_menu/shortcuts/ranking.webp" id="10"]
+[ext_resource type="Texture2D" path="res://assets/home_menu/shortcuts/islands.webp" id="11"]
+[ext_resource type="Texture2D" path="res://assets/home_menu/autumn-title-shadow.webp" id="12"]
+[ext_resource type="Texture2D" path="res://assets/home_menu/shortcuts/journal.webp" id="13"]
+[ext_resource type="Texture2D" path="res://assets/home_menu/shortcuts/construction.webp" id="14"]
+[ext_resource type="Texture2D" path="res://assets/home_menu/shortcuts/medals.webp" id="15"]
+[ext_resource type="Texture2D" path="res://assets/home_menu/shortcuts/message.webp" id="16"]
 
 [sub_resource type="ShaderMaterial" id="TitleLight"]
 resource_local_to_scene = true
 shader = ExtResource("5")
+shader_parameter/shadow_mask = ExtResource("12")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
+bg_color = Color(0.9, 0.16, 0.12, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.96, 0.85, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="Home" type="Control"]
 layout_mode = 3
@@ -41,49 +59,133 @@ stretch_mode = 6
 [node name="TitleArt" type="TextureRect" parent="." groups=["wechat_content_top"]]
 unique_name_in_owner = true
 material = SubResource("TitleLight")
-layout_mode = 0
-offset_left = 54.0
-offset_top = 106.0
-offset_right = 522.0
-offset_bottom = 375.0
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 97.0
+offset_right = 250.0
+offset_bottom = 365.0
 mouse_filter = 2
 texture = ExtResource("3")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Play" type="Button" parent="."]
+[node name="PlaySlot" type="Control" parent="." groups=["wechat_bottom"]]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -174.0
+offset_top = -176.0
+offset_right = 174.0
+offset_bottom = -66.0
+mouse_filter = 2
+
+[node name="Play" type="Button" parent="PlaySlot"]
 unique_name_in_owner = true
 layout_mode = 1
-anchor_top = 1.0
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 159.0
-offset_top = -187.0
-offset_right = 417.0
-offset_bottom = -103.0
-pivot_offset = Vector2(129, 42)
-theme_override_font_sizes/font_size = 33
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(174, 55)
+theme_override_font_sizes/font_size = 36
 text = "开始游戏"
 
-[node name="PlayShine" type="TextureRect" parent="Play"]
+[node name="PlayShine" type="TextureRect" parent="PlaySlot/Play"]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
-offset_left = 50.0
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -66.0
 offset_top = 7.0
-offset_right = 182.0
+offset_right = 66.0
 offset_bottom = 24.0
 texture = ExtResource("9")
 expand_mode = 1
 mouse_filter = 2
 
+[node name="ChallengeName" type="Label" parent="PlaySlot/Play"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -54.0
+offset_right = -32.0
+offset_bottom = -17.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.26, 0.13, 0.038, 1)
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="ChooseIsland" type="TextureButton" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_top = 0.418
+anchor_bottom = 0.418
+offset_left = 17.0
+offset_top = -57.0
+offset_right = 125.0
+offset_bottom = 57.0
+texture_normal = ExtResource("11")
+ignore_texture_size = true
+stretch_mode = 5
+mouse_default_cursor_shape = 2
+tooltip_text = "岛屿选择"
+accessibility_name = "岛屿选择"
+
+[node name="Journal" type="TextureButton" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_top = 0.545
+anchor_bottom = 0.545
+offset_left = 17.0
+offset_top = -57.0
+offset_right = 125.0
+offset_bottom = 57.0
+texture_normal = ExtResource("13")
+ignore_texture_size = true
+stretch_mode = 5
+mouse_default_cursor_shape = 2
+tooltip_text = "守护档案"
+accessibility_name = "守护档案"
+
+[node name="Construction" type="TextureButton" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_top = 0.672
+anchor_bottom = 0.672
+offset_left = 17.0
+offset_top = -57.0
+offset_right = 125.0
+offset_bottom = 57.0
+texture_normal = ExtResource("14")
+ignore_texture_size = true
+stretch_mode = 5
+mouse_default_cursor_shape = 2
+tooltip_text = "岛屿建设"
+accessibility_name = "岛屿建设"
+
 [node name="Ranking" type="TextureButton" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 55.0
-offset_top = -188.0
-offset_right = 147.0
-offset_bottom = -102.0
+anchor_left = 1.0
+anchor_top = 0.418
+anchor_right = 1.0
+anchor_bottom = 0.418
+offset_left = -125.0
+offset_top = -57.0
+offset_right = -17.0
+offset_bottom = 57.0
 texture_normal = ExtResource("10")
 ignore_texture_size = true
 stretch_mode = 5
@@ -91,21 +193,52 @@ mouse_default_cursor_shape = 2
 tooltip_text = "排行榜"
 accessibility_name = "排行榜"
 
-[node name="ChooseIsland" type="TextureButton" parent="."]
+[node name="Medals" type="TextureButton" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 429.0
-offset_top = -188.0
-offset_right = 521.0
-offset_bottom = -102.0
-texture_normal = ExtResource("11")
+anchor_left = 1.0
+anchor_top = 0.545
+anchor_right = 1.0
+anchor_bottom = 0.545
+offset_left = -125.0
+offset_top = -57.0
+offset_right = -17.0
+offset_bottom = 57.0
+texture_normal = ExtResource("15")
 ignore_texture_size = true
 stretch_mode = 5
 mouse_default_cursor_shape = 2
-tooltip_text = "岛屿选择"
-accessibility_name = "岛屿选择"
+tooltip_text = "成就勋章"
+accessibility_name = "成就勋章"
+
+[node name="Messages" type="TextureButton" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.672
+anchor_right = 1.0
+anchor_bottom = 0.672
+offset_left = -125.0
+offset_top = -57.0
+offset_right = -17.0
+offset_bottom = 57.0
+texture_normal = ExtResource("16")
+ignore_texture_size = true
+stretch_mode = 5
+mouse_default_cursor_shape = 2
+tooltip_text = "消息"
+accessibility_name = "消息"
+
+[node name="MessageBadge" type="Panel" parent="Messages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 80.0
+offset_top = 10.0
+offset_right = 100.0
+offset_bottom = 30.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
 
 [node name="Settings" type="TextureButton" parent="." groups=["wechat_top"]]
 unique_name_in_owner = true
@@ -160,11 +293,13 @@ vertical_alignment = 1
 [node name="PlayMigrated" type="Button" parent="." groups=["wechat_bottom"]]
 unique_name_in_owner = true
 layout_mode = 1
+anchor_left = 0.5
 anchor_top = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 158.0
+offset_left = -130.0
 offset_top = -48.0
-offset_right = 418.0
+offset_right = 130.0
 offset_bottom = -7.0
 theme_override_font_sizes/font_size = 17
 text = "测试模式  解锁全部"

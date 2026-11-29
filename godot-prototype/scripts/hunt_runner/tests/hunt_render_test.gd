@@ -111,8 +111,8 @@ func _check_ending_pixels(id: String, runner: Runner, rendered: Image) -> void:
 		for x in range(30, 550, 51):
 			var location := Vector2(x + 0.5, y + 0.5)
 			var viewport_pixel := _screenshot_pixel(rendered, runner, location)
-			var world_pixel := Vector2i(runner._world.camera.affine_inverse() * location)
-			var expected := art.get_pixelv(world_pixel)
+			var world_point: Vector2 = runner._world.camera.affine_inverse() * location
+			var expected := art.get_pixelv(Vector2i(world_point * runner.pack.art_scale))
 			var actual := rendered.get_pixelv(viewport_pixel)
 			if _color_delta(expected, actual) < 0.14:
 				matched += 1

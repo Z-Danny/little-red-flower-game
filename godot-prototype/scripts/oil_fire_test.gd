@@ -5,15 +5,16 @@ const Rules = preload("res://scripts/oil_fire_rules.gd")
 const Timing = preload("res://scripts/oil_fire_timing.gd")
 const Kitchen = preload("res://scripts/oil_fire.gd")
 const SCENE := preload("res://scenes/oil_fire.tscn")
-const KNOB := Vector2(201, 390)
-const LID := Vector2(152, 689)
-const WATER := Vector2(315, 664)
-const CLOTH := Vector2(350, 343)
-const PERSON := Vector2(460, 416)
-const PAN := Vector2(214, 326)
-const EXIT := Vector2(484, 368)
+const KNOB := Vector2(278, 505)
+const LID := Vector2(253, 788)
+const WATER := Vector2(380, 751)
+const CLOTH := Vector2(339, 503)
+const PERSON := Vector2(481, 576)
+const PAN := Vector2(232, 449)
+const EXIT := Vector2(483, 422)
 const BACK := Vector2(55, 50)
-const PAUSE := Vector2(129, 50)
+const HINT := Vector2(445, 50)
+const PAUSE := Vector2(518, 50)
 
 var _failures := 0
 
@@ -25,10 +26,13 @@ func _initialize() -> void:
 func _run_tests() -> void:
 	AudioServer.set_bus_mute(0, true)
 	_test_rules()
+	_test_extinguisher_rules()
 	_test_scene_win(false)
 	_test_scene_win(true)
 	_test_scene_error(WATER)
 	_test_scene_error(CLOTH)
+	_test_scene_extinguishers()
+	_test_scene_countdown()
 	_test_scene_navigation()
 	print("Oil-fire rule and scene tests: ", "PASS" if _failures == 0 else "FAIL (%d)" % _failures)
 	quit(0 if _failures == 0 else 1)
@@ -109,6 +113,26 @@ func _test_rules() -> void:
 	_expect(configured.knob_off and is_equal_approx(configured.timeout_remaining_seconds(), 2.8), "fresh run snapshots adjustable timings")
 
 
+func _test_extinguisher_rules() -> void:
+	var run := Rules.new()
+	var pan_feedback := {
+		Rules.Item.CO2_EXTINGUISHER: Rules.Feedback.EXTINGUISHER_CO2,
+		Rules.Item.ABC_EXTINGUISHER: Rules.Feedback.EXTINGUISHER_DRY_POWDER,
+	}
+	for item: Rules.Item in pan_feedback:
+		for zone: Rules.Zone in [Rules.Zone.PAN, Rules.Zone.EXIT, Rules.Zone.MISS]:
+			var before_risk := run.heat()
+			var before_time := run.timeout_remaining_seconds()
+			var feedback: Rules.Feedback = pan_feedback[item] if zone == Rules.Zone.PAN else Rules.Feedback.EXTINGUISHER_POSITION
+			_expect(run.can_pick(item), "both extinguishers can be picked")
+			_expect(run.drop(item, zone) == feedback, "extinguisher feedback distinguishes types at the pan")
+			_expect(run.action == Rules.Action.RETURN and run.action_item == item, "only the selected extinguisher moves home")
+			_expect(run.phase == Rules.Phase.PLAYING and run.heat() == before_risk, "extinguisher drop does not increase risk")
+			_expect(run.timeout_remaining_seconds() == before_time, "extinguisher drop does not deduct time")
+			run.advance(0.45)
+			_expect(run.can_pick(item) and not run.controlled(), "return frees input without resolving the fire")
+
+
 func _cover(run: Rules) -> void:
 	run.drop(Rules.Item.LID, Rules.Zone.PAN)
 	run.advance(0.84)
@@ -130,6 +154,8 @@ func _test_scene_win(lid_first: bool) -> void:
 	var kitchen: Kitchen = viewport.get_child(0)
 	var results := []
 	kitchen.finished.connect(func(won: bool, elapsed: float) -> void: results.append([won, elapsed]))
+	var countdown: Label = kitchen.get_node("Hud/Countdown")
+	_expect(countdown.text == "00:50", "a fresh run shows the full hazard deadline")
 	_drag(viewport, PERSON, EXIT)
 	_drive(kitchen, 0.46)
 	_expect(results.is_empty(), "early drag to exit does not report a win")
@@ -149,12 +175,16 @@ func _test_scene_win(lid_first: bool) -> void:
 		_drag(viewport, LID, PAN)
 		_drive(kitchen, 0.86)
 	_expect(not kitchen.get_node("World/Flame").visible, "sealed lid hides flame")
-	_expect(kitchen.get_node("World/Lid").get_rect() == Rect2(146, 456, 176, 78), "one lid at authored seal position")
+	_expect(kitchen.get_node("World/Lid").get_rect() == Rect2(213, 612, 152, 101), "one lid at authored seal position")
 	_expect(is_equal_approx(kitchen.get_node("World/Knob").rotation, -PI * 0.5), "tap rotates the physical knob in place")
+	var controlled_time := countdown.text
+	_expect(controlled_time != "00:50", "the countdown runs during the response")
 	_drive(kitchen, 51.0)
+	_expect(countdown.text == controlled_time, "the countdown holds the time remaining once controlled")
 	_expect(results.is_empty(), "same GUI run survives its original deadline once controlled")
 	_drag(viewport, PERSON, EXIT)
 	_drive(kitchen, 1.64)
+	_expect(countdown.text == controlled_time, "evacuation does not consume the remaining hazard time")
 	_expect(results.is_empty(), "scene waits for exit and hold before emitting")
 	_drive(kitchen, 0.02)
 	_expect(results.size() == 1 and results[0][0] and results[0][1] > 50.0, "real pointer inputs emit one successful result")
@@ -180,12 +210,65 @@ func _test_scene_error(source: Vector2) -> void:
 	viewport.free()
 
 
+func _test_scene_extinguishers() -> void:
+	var viewport := _new_viewport()
+	var kitchen: Kitchen = viewport.get_child(0)
+	var results: Array[bool] = []
+	kitchen.finished.connect(func(won: bool, _elapsed: float) -> void: results.append(won))
+	var notice: Label = kitchen.get_node("Hud/Notice/NoticeText")
+	var small: TextureRect = kitchen.get_node("World/SmallExtinguisher")
+	var hall: TextureRect = kitchen.get_node("World/HallExtinguisher")
+	var expected_notices := {
+		small: "二氧化碳灭火器不适用，热油容易复燃。",
+		hall: "ABC 干粉不适用，喷射可能冲溅热油。",
+	}
+	for sprite: TextureRect in expected_notices:
+		var home := sprite.get_rect()
+		var from := sprite.get_global_transform() * (sprite.size * 0.5)
+		_drag(viewport, from, PAN)
+		_expect(sprite.get_rect() != home, "real pointer drag lifts the selected extinguisher")
+		_expect(notice.text == expected_notices[sprite], "the scene explains why this extinguisher is unsuitable")
+		_drive(kitchen, 0.46)
+		_expect(sprite.get_rect() == home, "the dragged extinguisher returns to its own visible home")
+	_drag(viewport, small.get_global_transform() * (small.size * 0.5), EXIT)
+	_expect(notice.text == "位置不对，请把灭火器放回原处。", "an off-pan drop reminds the player to put it back")
+	_drive(kitchen, 0.46)
+	_expect(results.is_empty(), "neither extinguisher triggers a result")
+	_tap(viewport, KNOB)
+	_drive(kitchen, 0.66)
+	_drag(viewport, LID, PAN)
+	_drive(kitchen, 0.86)
+	_drag(viewport, PERSON, EXIT)
+	_drive(kitchen, 1.66)
+	_expect(results == [true], "the normal resolution remains playable after both rejected drops")
+	viewport.free()
+
+
+func _test_scene_countdown() -> void:
+	var viewport := _new_viewport()
+	var kitchen: Kitchen = viewport.get_child(0)
+	var countdown: Label = kitchen.get_node("Hud/Countdown")
+	_drive(kitchen, 2.1)
+	_expect(countdown.text == "00:48", "seconds display rounds up while the deadline is active")
+	_tap(viewport, PAUSE)
+	_drive(kitchen, 9.0)
+	_expect(countdown.text == "00:48", "pause holds the countdown")
+	_tap(viewport, PAUSE)
+	_drive(kitchen, 47.1)
+	_expect(countdown.text == "00:01", "the clock shows one second before expiry")
+	_drive(kitchen, 0.9)
+	_expect(countdown.text == "00:00", "the clock reaches zero at the existing deadline")
+	viewport.free()
+
+
 func _test_scene_navigation() -> void:
 	var viewport := _new_viewport()
 	var kitchen: Kitchen = viewport.get_child(0)
 	var calls := [0, 0]
 	kitchen.finished.connect(func(_won: bool, _elapsed: float) -> void: calls[0] += 1)
 	kitchen.exited.connect(func() -> void: calls[1] += 1)
+	_tap(viewport, HINT)
+	_expect(kitchen.get_node("Hud/Notice").visible, "hint works immediately to the left of pause")
 	_tap(viewport, PAUSE)
 	_expect(kitchen.get_node("Hud/PauseOverlay").visible, "pause button opens pause overlay")
 	_drive(kitchen, 51.0)

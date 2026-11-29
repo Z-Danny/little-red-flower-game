@@ -1,148 +1,222 @@
 {
   "levels": {
-    "campus-rain-check-v1": {
-      "opening": "校门外有积水。先标出封闭入口，再带同学绕进老师确认开放的干燥连廊。",
-      "summary": "校园暴雨过后，从安全处遵循校方指引，绕开积水和未开放路段。",
-      "result": "练习完成",
-      "zones": [
-        {
-          "id": "blocked",
-          "label": "封闭的积水入口"
-        },
-        {
-          "id": "dry",
-          "label": "教学楼内连廊"
-        }
-      ],
+    "campus-stairs-check-v1": {
+      "wrong_choice_limit": 3,
+      "opening": "两队挤在楼梯转角，平台上有同学摔倒了。",
+      "summary": "看到前方有人摔倒，先停稳，提醒后面的同学别往前挤，再报告老师。等老师确认通道畅通后，靠右、留出间距，分批下楼。",
+      "result": "楼梯恢复通行",
+      "show_inspection_tabs": true,
+      "zones": [],
       "items": [
-        {
-          "id": "cone",
-          "label": "封闭标识",
-          "zone": "blocked",
-          "success": "老师标出了积水入口。",
-          "wrong": "标识应放在积水入口前。"
-        },
         {
           "id": "student",
-          "label": "带同学返回",
-          "zone": "dry",
-          "success": "大家按指引留在干燥且开放的通道里。",
-          "wrong": "走老师确认开放的干燥连廊。",
-          "needs": [
-            "cone"
-          ]
-        }
-      ],
-      "source": {
-        "publisher": "北京市应急管理局",
-        "url": "https://yjglj.beijing.gov.cn/art/2022/11/19/art_3950_244120.html"
-      }
-    },
-    "campus-stairs-check-v1": {
-      "opening": "放学铃响，有同学准备从楼梯上追跑。先请老师提醒，再引导有序下楼。",
-      "summary": "在楼梯上慢走、保持间距。遇到拥挤时先停稳，避免追跑和推挤。",
-      "result": "练习完成",
-      "zones": [
+          "label": "黄书包同学",
+          "tab": "停稳",
+          "mode": "tap",
+          "inspection": {
+            "steps": [
+              {
+                "question": "平台有人摔倒，后排还在往前挤。黄书包同学先做什么？",
+                "options": [
+                  "绕到她身边看看",
+                  "在原地停稳",
+                  "往上退几步腾地方"
+                ],
+                "answer": 1,
+                "correct": "先在原地停稳，给前方留出空间。",
+                "wrong": "绕行和倒退都会打乱台阶上的人流。先想办法让自己停稳。"
+              }
+            ]
+          },
+          "success": "黄书包同学停稳了。后面的同学还看不清平台。",
+          "wrong": "绕行和倒退都会打乱台阶上的人流。先想办法让自己停稳。",
+          "needs": [],
+          "blocked": ""
+        },
         {
-          "id": "rail",
-          "label": "扶手侧有序通行"
-        }
-      ],
-      "items": [
+          "id": "walker",
+          "label": "楼梯后队",
+          "tab": "提醒后队",
+          "mode": "tap",
+          "inspection": {
+            "steps": [
+              {
+                "question": "后排问「前面怎么不走了？」你怎么提醒？",
+                "options": [
+                  "前面有人摔倒！后面先停，别往前挤！",
+                  "快一点，绕过前面的人！",
+                  "先等一下！"
+                ],
+                "answer": 0,
+                "correct": "说清发生了什么，也告诉后面的人现在该怎么做。",
+                "wrong": "让后队马上听明白险情和动作。"
+              }
+            ]
+          },
+          "success": "后排停住了，走廊那一队也原地等候。",
+          "wrong": "让后队马上听明白险情和动作。",
+          "needs": [
+            "student"
+          ],
+          "blocked": "先让前排同学停稳，再提醒后队。"
+        },
         {
           "id": "teacher",
-          "label": "请老师提醒",
+          "label": "值班老师",
+          "tab": "报告老师",
           "mode": "tap",
-          "success": "老师叫停了追跑，队伍在平台上站稳。",
-          "wrong": "先请老师叫停追跑。"
+          "inspection": {
+            "steps": [
+              {
+                "question": "值班老师就在对面。怎么报告，老师能马上找到位置？",
+                "options": [
+                  "老师，楼梯有事！",
+                  "我过去把她扶起来！",
+                  "老师，楼梯转角平台有人摔倒，后队已停！"
+                ],
+                "answer": 2,
+                "correct": "说出地点、发生的事和人流情况，老师能马上接手。",
+                "wrong": "先留在安全位置，把出事地点和现场情况说清楚。"
+              }
+            ]
+          },
+          "success": "老师接手查看，两队继续原地等候。",
+          "wrong": "先留在安全位置，把出事地点和现场情况说清楚。",
+          "needs": [
+            "walker"
+          ],
+          "blocked": "先提醒后队停下，避免后面的人继续涌到转角。"
         },
         {
-          "id": "student",
-          "label": "引导同学",
-          "zone": "rail",
-          "success": "大家在扶手侧间隔下楼。",
-          "wrong": "在扶手侧按队伍顺序慢走。",
+          "id": "bag",
+          "label": "下楼通道",
+          "tab": "恢复通行",
+          "mode": "tap",
+          "inspection": {
+            "steps": [
+              {
+                "question": "走廊那一队问能不能走。现在谁来确认可以通行？",
+                "options": [
+                  "同学已经坐起来了，可以先走",
+                  "台阶看着有空，两队可以一起走",
+                  "等老师确认平台和梯口都畅通"
+                ],
+                "answer": 2,
+                "correct": "老师处理完现场，确认平台和梯口都畅通，示意可以走了。",
+                "wrong": "看见空位还不够。听老师确认整个通道都能安全通过。"
+              },
+              {
+                "question": "老师示意可以走了。两队怎么下楼？",
+                "options": [
+                  "分批靠右慢走，留出间距",
+                  "两队并排走，谁都不耽误",
+                  "紧跟前面的人快速通过"
+                ],
+                "answer": 0,
+                "correct": "让一队先走出一段距离，下一队再跟上。",
+                "wrong": "两队一起走或跟得太近，下一次停步时仍会挤在一起。"
+              }
+            ]
+          },
+          "success": "第一队留出间距下楼，另一队等老师示意。",
+          "wrong": "两队一起走或跟得太近，下一次停步时仍会挤在一起。",
           "needs": [
             "teacher"
-          ]
+          ],
+          "blocked": "先报告老师，等老师处理现场后再判断能否通行。"
         }
       ],
       "source": {
-        "publisher": "北京市应急管理局",
-        "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202603/t20260304_4549600.html"
-      }
-    },
-    "first-aid-abrasion": {
-      "opening": "同学在操场擦伤膝盖，老师已到场。和老师一起处理轻微擦伤。",
-      "summary": "轻微浅表擦伤可以用干净的水清洗，再用洁净敷料覆盖。明显出血时先压迫止血并求助。",
-      "result": "练习完成",
-      "zones": [
+        "publisher": "教育部办公厅",
+        "url": "https://www.moe.gov.cn/srcsite/A06/s3325/201402/t20140225_164793.html"
+      },
+      "sources": [
         {
-          "id": "wash",
-          "label": "清洗小擦伤"
+          "publisher": "北京市房山区教育委员会",
+          "url": "https://www.bjfsh.gov.cn/zhxw/bmdt/202610/t20261026_40118445_fs.shtml"
         },
         {
-          "id": "cover",
-          "label": "覆盖小擦伤"
+          "publisher": "教育部办公厅",
+          "url": "https://www.moe.gov.cn/srcsite/A06/s3325/201402/t20140225_164793.html"
         }
-      ],
+      ]
+    },
+    "first-aid-nosebleed": {
+      "guided": true,
+      "opening": "同学没撞到头，鼻子少量出血，膝盖也有一处轻微擦伤。老师在旁，先处理鼻血。",
+      "result": "两处伤都处理好了",
+      "summary": "少量鼻血时坐稳，身体和头稍向前。用拇指和食指捏紧两侧鼻翼软处，用嘴呼吸，持续 10–15 分钟，中途别松手。到时松手确认止血，之后别擤鼻涕或抠鼻子。仍在流血、出血量大、头部受伤或呼吸困难时，及时求助就医。轻微擦伤用清水冲洗，再用无菌敷料覆盖。",
+      "zones": [],
       "items": [
         {
+          "id": "posture",
+          "label": "让同学稍微前倾",
+          "mode": "tap",
+          "hint": "点同学身旁的小点，让他坐稳前倾。",
+          "acting": "坐稳，身体和头稍向前。",
+          "success": "同学坐稳并稍微前倾了。"
+        },
+        {
+          "id": "pressure",
+          "label": "用拇指和食指持续捏紧鼻翼软处",
+          "mode": "tap",
+          "hint": "点脸旁的小点，开始模拟按压。",
+          "acting": "捏紧两侧鼻翼软处，用嘴呼吸。",
+          "success": "模拟按压结束，松手检查。",
+          "needs": [
+            "posture"
+          ],
+          "simulate_minutes": 15
+        },
+        {
+          "id": "check_bleeding",
+          "label": "松手观察是否还在流鼻血",
+          "mode": "tap",
+          "hint": "点脸旁的小点，确认有没有继续出血。",
+          "acting": "如果还在流血，请老师协助就医。",
+          "success": "鼻血已经止住。",
+          "needs": [
+            "pressure"
+          ]
+        },
+        {
           "id": "rinse",
-          "label": "干净的冲洗水",
-          "zone": "wash",
-          "success": "表浅擦伤上的污物冲掉了。",
-          "wrong": "先用洁净水清洗小擦伤。"
+          "label": "用干净的水冲洗膝盖",
+          "mode": "tap",
+          "hint": "确认止血了。点台面的清水冲洗膝盖。",
+          "acting": "用干净的水冲掉擦伤处的污物。",
+          "success": "膝盖上的擦伤冲洗好了。",
+          "needs": [
+            "check_bleeding"
+          ]
         },
         {
           "id": "dressing",
-          "label": "洁净敷料",
-          "zone": "cover",
-          "success": "老师用洁净敷料保护了擦伤。",
-          "wrong": "清洗后再盖上洁净敷料。",
+          "label": "用无菌敷料覆盖膝盖擦伤",
+          "mode": "tap",
+          "hint": "点台面的无菌敷料，盖住膝盖擦伤。",
+          "acting": "用无菌敷料轻轻盖住擦伤处。",
+          "success": "鼻血止住了，膝盖的擦伤也盖好了。",
           "needs": [
             "rinse"
           ]
         }
       ],
       "source": {
-        "publisher": "红十字会急救科普",
-        "url": "https://www.fzcl.gov.cn/xjwz/zwgk/zfxxgkzdgz/zhsgjy/yjczyjy/202005/t20200509_3273552.htm"
-      }
-    },
-    "first-aid-nosebleed": {
-      "opening": "同学没有撞伤，但流了鼻血。先让他坐稳前倾，再用持续压迫止血。",
-      "summary": "流鼻血时坐下、稍向前倾，持续捏紧鼻翼软处。出血多或持续不止时及时求医。",
-      "result": "练习完成",
-      "zones": [
+        "publisher": "北京小汤山医院 鼻出血止血",
+        "url": "https://wjw.beijing.gov.cn/jyt2023/jytjksh/202601/t20260104_4395926.html"
+      },
+      "sources": [
         {
-          "id": "seat",
-          "label": "坐下稍向前倾"
-        }
-      ],
-      "items": [
-        {
-          "id": "posture",
-          "label": "调整坐姿",
-          "zone": "seat",
-          "success": "同学已坐稳，并稍微向前倾。",
-          "wrong": "先让同学坐稳、稍向前倾。"
+          "publisher": "北京小汤山医院 鼻出血止血",
+          "url": "https://wjw.beijing.gov.cn/jyt2023/jytjksh/202601/t20260104_4395926.html"
         },
         {
-          "id": "pressure",
-          "label": "持续捏紧鼻翼",
-          "mode": "tap",
-          "success": "同学持续压迫鼻翼软处，等待止血。",
-          "wrong": "先坐稳前倾，再按压鼻翼软处。",
-          "needs": [
-            "posture"
-          ]
+          "publisher": "北京小汤山医院 伤口护理",
+          "url": "https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202602/t20260210_4505416.html"
         }
       ],
-      "source": {
-        "publisher": "红十字会急救科普",
-        "url": "https://www.fzcl.gov.cn/xjwz/zwgk/zfxxgkzdgz/zhsgjy/yjczyjy/202005/t20200509_3273552.htm"
-      }
+      "show_sources_in_settlement": true
     },
     "first-aid-burn": {
       "opening": "热水溅到前臂，出现小块发红。家长在场，附近有水龙头。协助完成降温和保护。",

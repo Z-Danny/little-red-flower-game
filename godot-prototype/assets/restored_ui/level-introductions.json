@@ -4,48 +4,48 @@
     "startLabel": "开始居家检查"
   },
   "flood-kit": {
-    "description": "背包只能放五件物品。挑选应急用品装入，点背包查看或取出，装满后确认出发。",
+    "description": "演练限时 50 秒。按提示准备三个应急袋，每袋 3 件。点暂存格可放回，三袋齐了再确认。",
     "startLabel": "开始整理应急包"
   },
   "quake-bedroom-v2": {
-    "description": "平日家中的摆放，可能藏着地震时的风险。观察卧室，找出需要调整的地方。",
-    "startLabel": "开始防震检查"
+    "description": "风把雨吹进屋了。用 100 秒找齐客厅和卧室的十处隐患。点场景右上角换房，卡住时点提示。",
+    "startLabel": "开始找隐患"
   },
   "storm-street-check-v2": {
-    "description": "风雨中的街口暗藏危险。留在室内观察画面，找出需要警惕的隐患。",
-    "startLabel": "开始观察街口"
+    "description": "人在安全处，沿着同一条夜市街左右滑动。75 秒内找齐 9 处隐患，点错一次扣 5 秒。每找到一处，街上就会放下警戒栏。",
+    "startLabel": "开始夜市找险"
   },
   "thunder-park-v2": {
     "description": "人们已进入建筑内，公园仍笼罩在雷雨中。在教学图中辨认不能避雷的位置。",
     "startLabel": "开始辨认雷雨风险"
   },
   "forest-fire-sources-v2": {
-    "description": "这是一幅禁火林缘的教学观察图，人物已远离火源。找出画面中的不当用火。",
-    "startLabel": "开始辨认火源"
+    "description": "100 秒内找齐空地和步道的十处火险。点画面右上角的图标切换，卡住时点提示。现实中发现火情，应先远离，再报警。",
+    "startLabel": "开始找火险"
   },
   "rain-street-preparation-v1": {
     "description": "暴雨将至，熟悉的街道出现了新的危险。仔细观察画面，圈出隐藏的隐患。",
     "startLabel": "开始街道找险"
   },
   "flood-house-response-v1": {
-    "description": "洪水围住了房屋，家人还在室内。根据场景提示，练习准备与向楼上转移。",
+    "description": "洪水围住了房屋。点选人物或物品，再选对应的去向。必要时先到高处，别为取物耽误转移。",
     "startLabel": "开始居家避险"
   },
   "quake-cover-practice": {
-    "description": "房间突然剧烈晃动，你就在结实的木桌旁。跟随情境变化，练习室内避险。",
+    "description": "房间还在晃，窗边的手机也在响。和家人对话，判断什么时候掩护、撤离和联络。",
     "startLabel": "开始室内避险"
   },
   "quake-exit-practice": {
-    "description": "晃动已经停止，撤离指引已到达，本场景的完整楼梯可用。准备离开房间。",
-    "startLabel": "开始震后撤离"
+    "description": "晃动已经停止。核对楼梯检查回报、撤离动线和集合消息，为每条线索配上合适行动。",
+    "startLabel": "核对撤离线索"
   },
   "flood-highground-practice": {
     "description": "屋外已被洪水围困，干燥完整的楼梯通向较高楼层。练习转移、求救与待援。",
     "startLabel": "开始转移待援"
   },
   "clear-corridor": {
-    "description": "平日的楼道被自家杂物占住了。选择物品和合适去处，别把问题搬到别的角落；收好后，再检查通道。",
-    "startLabel": "开始整理楼道"
+    "description": "逛商场时和家人走散了，两位来客都说是来接你的。找服务台，核对姓名和会合地点。",
+    "startLabel": "开始寻找家人"
   },
   "lift-wait": {
     "description": "电梯突然停住，门也没有打开。观察轿厢内的设施，练习联络与等待。",
@@ -75,24 +75,20 @@
     "description": "做饭时，油锅突然燃起火焰。观察厨房里的物品，练习应对这场突发状况。",
     "startLabel": "开始应对锅火"
   },
-  "charging-bedroom": {
-    "description": "卧室里的设备正在充电，其中藏着不易察觉的隐患。仔细观察，只识别、不触碰。",
-    "startLabel": "开始充电巡查"
-  },
   "bedroom-night-check-v2": {
-    "description": "冬夜将深，卧室里的充电与取暖设备还需要检查。睡前再仔细看一看。",
-    "startLabel": "开始睡前检查"
+    "description": "睡前走一圈，在卧室和洗手间找出十处容易漏看的隐患。发现异常，先告诉大人。",
+    "startLabel": "开始找隐患"
   },
   "kitchen-before-cooking-v2": {
-    "description": "准备做饭了，厨房真的准备好了吗？开火前，找出画面中容易忽略的隐患。",
-    "startLabel": "开始开火前检查"
+    "description": "在厨房、客厅和楼道找出十一处隐患。点右上角换房，卡住就点底部提示。",
+    "startLabel": "开始检查"
   },
   "fire-shelter-practice": {
-    "description": "走廊被浓烟封堵，母亲和孩子在室内无明火的房间。练习隔烟、求救与待援。",
+    "description": "走廊被浓烟封堵，母亲和孩子在室内无明火的房间。练习关门隔烟、尽快拨打 119 并等待救援。",
     "startLabel": "开始隔烟待援"
   },
   "fire-stairs-practice": {
-    "description": "上方楼层起火，本场景通往地面的楼梯已确认可用。练习带孩子撤到室外。",
+    "description": "上方楼层起火，已拨打 119。开门前确认门把不烫，走廊和下行楼梯无烟火且可通行。练习带孩子沿楼梯撤到室外。",
     "startLabel": "开始楼梯撤离"
   },
   "first-aid-aed": {

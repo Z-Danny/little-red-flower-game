@@ -1,0 +1,39 @@
+{
+  "pressure_seconds": 4.5,
+  "simulated_minutes": 15,
+  "nose_steps": [
+    {
+      "art": "seated",
+      "title": "先处理鼻血",
+      "hint": "校医检查过了。先让小宇坐稳，身体和头稍向前倾。",
+      "action": "让小宇坐稳前倾"
+    },
+    {
+      "art": "lean",
+      "title": "按压鼻翼",
+      "hint": "拇指和食指捏紧两侧鼻翼软处，期间用嘴呼吸。",
+      "action": "开始模拟按压"
+    },
+    {
+      "art": "pinch",
+      "title": "确认是否止血",
+      "hint": "模拟按压结束。现在可以松手，看看鼻血是否止住。",
+      "action": "松手检查"
+    }
+  ],
+  "summary": "鼻出血时坐稳前倾，捏紧鼻翼软处十到十五分钟，用嘴呼吸。撞击后出血、出血量大或按压后仍不止，及时就医。轻微擦伤用清水冲洗，轻轻吸干后盖上无菌敷料。",
+  "sources": [
+    {
+      "label": "北京小汤山医院 鼻出血止血",
+      "url": "https://wjw.beijing.gov.cn/jyt2023/jytjksh/202601/t20260104_4395926.html"
+    },
+    {
+      "label": "北京小汤山医院 伤口护理",
+      "url": "https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202602/t20260210_4505416.html"
+    },
+    {
+      "label": "英国 NHS 擦伤清理与覆盖",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/"
+    }
+  ]
+}

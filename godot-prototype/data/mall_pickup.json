@@ -1,0 +1,97 @@
+{
+  "title": "谁来接我？",
+  "play_type": "商场走散，核实接人",
+  "opening": "你在商场和家人走散了。\n两位来客都说是家人托他们来接你。",
+  "task": "你和家人走散了。先找商场服务台。",
+  "result": "和家人平安会合",
+  "summary": "和家人走散时，找服务台或工作人员求助。用熟悉的号码联系家人，等工作人员核实后再离开。",
+  "desk_message": "工作人员：你记得家人的号码吗？",
+  "spot_feedback": {
+    "exit": "先留在商场里。找服务台，请工作人员帮忙。",
+    "shop": "这边是店铺。看看附近有没有服务台。"
+  },
+  "contact_options": [
+    {
+      "id": "known_family",
+      "label": "拨家人的号码"
+    },
+    {
+      "id": "provided_number",
+      "label": "拨来客给的号码"
+    },
+    {
+      "id": "leave",
+      "label": "跟来客离开"
+    }
+  ],
+  "contact_feedback": {
+    "provided_number": "请拨你熟悉的家人号码。",
+    "leave": "先留在服务台，等家人确认。"
+  },
+  "handoff_prompt": "两组记录都核对上了。点选来接你的人，请工作人员陪你会合。",
+  "handoff_before_desk": "知道你的小名也要核实。先找服务台，请工作人员帮忙。",
+  "handoff_before_contact": "先请工作人员拨你熟悉的家人号码，确认家人托谁来接。",
+  "handoff_before_verification": "先把电话里的姓名和约定地点，与服务台记录核对清楚。",
+  "handoff_wrong": "蓝衣来客的姓名和等候地点都对不上。请继续留在服务台。",
+  "handoff_done": "工作人员核实了接人身份，你们平安会合了。",
+  "scenario": {
+    "verified_id": "left",
+    "caller_message": "家人的电话接通了。现在把家人说的内容和服务台记录配起来。",
+    "claimants": [
+      {"id": "left", "name": "黄外套来客", "line": "小红花，你家里人让我来接你。"},
+      {"id": "right", "name": "蓝外套来客", "line": "小红花，你家人说在西边等你。"}
+    ]
+  },
+  "evidence": [
+    {"id": "family_person", "source": "家人电话", "text": "我托林敏阿姨来接你。"},
+    {"id": "family_meeting", "source": "家人电话", "text": "约在二楼西区服务台见。"},
+    {"id": "staff_person", "source": "服务台记录", "text": "黄衣来客，核实姓名是林敏。"},
+    {"id": "staff_meeting", "source": "服务台记录", "text": "黄衣：二楼西区服务台。"},
+    {
+      "id": "blue_person",
+      "source": "服务台记录",
+      "text": "蓝衣来客，核实姓名是林明。",
+      "wrong": "林明和林敏是两个人。请核对全名。"
+    },
+    {
+      "id": "blue_meeting",
+      "source": "服务台记录",
+      "text": "蓝衣：一楼西门等候。",
+      "wrong": "一楼西门是蓝衣来客登记的地方。家人约的是哪一层、哪个位置？"
+    }
+  ],
+  "checks": [
+    {
+      "id": "person",
+      "prompt": "先核对姓名。选两条姓名一致的记录。",
+      "solution": ["family_person", "staff_person"],
+      "feedback": "姓名对上了。接着核对会合地点。",
+      "wrong": "先找家人说的完整姓名，再找服务台核实过的同一个姓名。"
+    },
+    {
+      "id": "meeting",
+      "prompt": "再核对地点。选两条地点一致的记录。",
+      "solution": ["family_meeting", "staff_meeting"],
+      "feedback": "姓名和会合地点都对上了。",
+      "wrong": "这次要核对会合地点。对照家人说的位置和服务台的登记。"
+    }
+  ],
+  "sources": [
+    {
+      "publisher": "央视网 CCTV-12",
+      "url": "https://tv.cctv.com/2016/09/23/VIDE51cyVRYbN3YiRtn3TBml160923.shtml"
+    },
+    {
+      "publisher": "苏州市公安局",
+      "url": "https://gonganju.suzhou.gov.cn/gaj/zxft/202512/891c0edc9279487d9760b01f6a9b1809.shtml"
+    },
+    {
+      "publisher": "最高人民检察院",
+      "url": "https://www.spp.gov.cn/spp/zhuanlan/202308/t20230830_626623.shtml"
+    },
+    {
+      "publisher": "央视网《热线12》走失求助提示",
+      "url": "https://tv.cctv.com/2025/03/04/VIDE2afPL07Ir5CwGBs15jL0250304.shtml"
+    }
+  ]
+}

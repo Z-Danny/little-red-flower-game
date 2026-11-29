@@ -1,0 +1,26 @@
+{
+  "levels": {
+    "food-school-lunch-check-v1": {
+      "batches": [6, 10],
+      "orders": [
+        {"name": "奶奶", "count": 6, "dip": "vinegar"},
+        {"name": "爷爷", "count": 4, "dip": "chili"},
+        {"name": "妈妈", "count": 6, "dip": "vinegar"}
+      ],
+      "timing": {"first_boil": 4.5, "reboil": 3.5, "cook_seconds": 12.0},
+      "intro": {
+        "duration": 5.0,
+        "captions": [
+          {"at": 0.35, "text": "今天晚饭煮饺子。"},
+          {"at": 1.55, "text": "小宇，来帮我准备一下！"},
+          {"at": 3.65, "text": "好了叫我一声！"}
+        ]
+      },
+      "summary": "照包装把饺子煮透。生食托盘和熟食盘分开用，出锅时换干净盘。",
+      "sources": [
+        {"publisher": "市场监管总局·速冻面米制品消费提示", "url": "https://www.samr.gov.cn/spcjs/yjjl/art/2020/art_5ff3d40ae22c4a7eb4215fd7b41ebb56.html"},
+        {"publisher": "湖南工学院·煮饺子的化学知识", "url": "https://www.hnit.edu.cn/hxyhjgcxy/info/1148/2426.htm"}
+      ]
+    }
+  }
+}

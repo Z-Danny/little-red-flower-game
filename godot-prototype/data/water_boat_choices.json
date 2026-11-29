@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "levels": {
+    "water-boat-safety-practice": {
+      "background": "res://assets/safety_choices/riverside.webp",
+      "summary": "乘游船要穿好合身的救生衣，航行时坐稳，遇到紧急情况听船员指挥。",
+      "sources": [
+        "https://www.mem.gov.cn/xw/xwfbh/2025n08y05xwfbh/wzsl_4260/202508/t20250805_553395.shtml",
+        "https://gwj.gz.gov.cn/ghzt/ggqy/content/post_8723166.html"
+      ],
+      "rounds": [
+        {
+          "heading": "码头试穿",
+          "context": "你和家长在景区码头排队。试穿的救生衣扣好后仍很松，一抬手就往上窜。",
+          "question": "上船前怎么处理？",
+          "options": [
+            {
+              "label": "把松垮的救生衣带上船",
+              "correct": false,
+              "feedback": "救生衣太松，落水后可能滑脱。请工作人员帮你换一件。"
+            },
+            {
+              "label": "请工作人员换一件合身的，扣好再上船",
+              "correct": true,
+              "feedback": "穿好后请大人检查卡扣和系带，确认救生衣贴合身体。"
+            },
+            {
+              "label": "用自带的游泳圈代替",
+              "correct": false,
+              "feedback": "游泳圈容易滑脱。上游船要按要求穿好船用救生衣。"
+            }
+          ]
+        },
+        {
+          "heading": "船开了",
+          "context": "游船驶过一片水鸟。邻座同伴想叫你一起探出栏杆拍照。",
+          "question": "怎么做更安全？",
+          "options": [
+            {
+              "label": "留在座位上，提醒同伴坐稳",
+              "correct": true,
+              "feedback": "船身会随水波晃动。坐稳也能看见水鸟。"
+            },
+            {
+              "label": "扶住栏杆，把上身探出去",
+              "correct": false,
+              "feedback": "身体伸出栏杆，船身一晃就可能失去平衡。"
+            },
+            {
+              "label": "站到座椅上拍",
+              "correct": false,
+              "feedback": "站在座椅上容易摔倒。回座位坐稳。"
+            }
+          ]
+        },
+        {
+          "heading": "临时停船",
+          "context": "游船因故障停在湖心，船员正在联络支援，并请大家先坐在原位。",
+          "question": "等待时该怎么做？",
+          "options": [
+            {
+              "label": "挤到船头打听情况",
+              "correct": false,
+              "feedback": "乘客聚在船头容易拥挤摔倒，也会妨碍船员处理故障。"
+            },
+            {
+              "label": "趁离岸不远，跳船游回去",
+              "correct": false,
+              "feedback": "跳进水里会增加落水风险。穿好救生衣，等船员安排。"
+            },
+            {
+              "label": "坐稳，保持救生衣扣好，听船员安排",
+              "correct": true,
+              "feedback": "船员会根据现场情况安排救援和撤离。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

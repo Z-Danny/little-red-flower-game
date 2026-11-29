@@ -1,195 +1,212 @@
 {
   "levels": {
-    "campus-rain-check-v1": {
-      "background": "res://assets/scene_actions_extra/venues/rain-school.webp",
-      "zones": {
-        "blocked": {
-          "rect": [
-            39,
-            478,
-            202,
-            134
-          ]
-        },
-        "dry": {
-          "rect": [
-            332,
-            520,
-            202,
-            140
-          ]
-        }
-      },
-      "items": {
-        "cone": {
-          "rect": [
-            81,
-            706,
-            89,
-            105
-          ],
-          "art": "res://assets/scene_actions_extra/props/cone.webp"
-        },
-        "student": {
-          "rect": [
-            395,
-            691,
-            104,
-            130
-          ],
-          "art": "res://assets/scene_actions_extra/props/student.webp"
-        }
-      },
-      "intro": {
-        "art": "res://assets/scene_actions_extra/props/teacher.webp",
-        "from": [
-          480,
-          340,
-          100,
-          180
-        ],
-        "to": [
-          418,
-          340,
-          100,
-          180
-        ],
-        "seconds": 1.5,
-        "text": "老师从连廊赶了过来。"
-      }
-    },
     "campus-stairs-check-v1": {
-      "background": "res://assets/scene_actions_extra/venues/stairs.webp",
-      "zones": {
-        "rail": {
-          "rect": [
-            347,
-            528,
-            190,
-            131
-          ]
-        }
-      },
+      "background": "res://assets/scene_actions/campus-stairs-check-v1/turn-incident.webp",
+      "photo_inspection": true,
+      "zones": {},
       "items": {
-        "teacher": {
-          "rect": [
-            364,
-            283,
-            116,
-            173
-          ],
-          "art": "res://assets/scene_actions_extra/props/teacher.webp"
-        },
         "student": {
+          "editor_label": "停稳 · 黄书包同学",
           "rect": [
-            110,
-            684,
-            104,
-            134
+            115,
+            354,
+            78,
+            216
           ],
-          "art": "res://assets/scene_actions_extra/props/student.webp"
+          "marker": [
+            159,
+            338,
+            36,
+            36
+          ],
+          "result_background": "res://assets/scene_actions/campus-stairs-check-v1/turn-held.webp",
+          "label": false
+        },
+        "walker": {
+          "editor_label": "提醒后队 · 楼梯后队",
+          "rect": [
+            31,
+            298,
+            80,
+            194
+          ],
+          "marker": [
+            57,
+            292,
+            36,
+            36
+          ],
+          "result_background": "res://assets/scene_actions/campus-stairs-check-v1/turn-warned.webp",
+          "label": false
+        },
+        "teacher": {
+          "editor_label": "报告 · 值班老师",
+          "rect": [
+            503,
+            365,
+            67,
+            282
+          ],
+          "marker": [
+            502,
+            347,
+            36,
+            36
+          ],
+          "result_background": "res://assets/scene_actions/campus-stairs-check-v1/turn-reported.webp",
+          "label": false
+        },
+        "bag": {
+          "editor_label": "恢复通行 · 下楼通道",
+          "rect": [
+            176,
+            639,
+            283,
+            178
+          ],
+          "marker": [
+            310,
+            710,
+            36,
+            36
+          ],
+          "result_background": "res://assets/scene_actions/campus-stairs-check-v1/turn-clear.webp",
+          "label": false,
+          "step_backgrounds": {
+            "1": "res://assets/scene_actions/campus-stairs-check-v1/turn-ready.webp"
+          }
         }
       },
       "intro": {
-        "art": "res://assets/scene_actions_extra/props/student.webp",
-        "from": [
-          48,
-          311,
-          89,
-          130
+        "video": "opening.ogv",
+        "framed": true,
+        "captions": [
+          {
+            "at": 0,
+            "text": "下课铃响了，同学们收好课本，起身离开教室。"
+          },
+          {
+            "at": 5,
+            "text": "走廊里的人越来越多，大家都往楼梯口走。"
+          },
+          {
+            "at": 7,
+            "text": "楼梯上和走廊里的人都挤到了转角。"
+          },
+          {
+            "at": 8.7,
+            "text": "红衣同学在平台上摔倒了。"
+          },
+          {
+            "at": 11.4,
+            "text": "后排看不清平台，还在往前靠。"
+          },
+          {
+            "at": 13.9,
+            "text": "值班老师就在平台另一侧。"
+          }
         ],
-        "to": [
-          150,
-          341,
-          89,
-          130
-        ],
-        "seconds": 1.25,
-        "text": "铃响了，一名同学追着队伍跑来。"
+        "painted_frame": true,
+        "poster": "classroom-poster.webp",
+        "synopsis": "下课铃响了，同学们从教室走向楼梯。"
+      },
+      "auto_inspection": true,
+      "inspection_card_art": "res://assets/scene_actions/campus-stairs-check-v1/question-frame.webp",
+      "inspection_action_art": {
+        "panel": "res://assets/scene_actions/campus-stairs-check-v1/completion-panel.webp",
+        "choice": "res://assets/scene_actions/campus-stairs-check-v1/choice-button.webp",
+        "finish": "res://assets/scene_actions/campus-stairs-check-v1/completion-button.webp"
       }
-    },
-    "first-aid-abrasion": {
-      "background": "res://assets/scene_actions_extra/venues/clinic.webp",
-      "zones": {
-        "wash": {
-          "rect": [
-            47,
-            524,
-            197,
-            126
-          ]
-        },
-        "cover": {
-          "rect": [
-            327,
-            526,
-            201,
-            131
-          ]
-        }
-      },
-      "items": {
-        "rinse": {
-          "rect": [
-            92,
-            690,
-            89,
-            110
-          ],
-          "art": "res://assets/scene_actions_extra/props/water.webp"
-        },
-        "dressing": {
-          "rect": [
-            370,
-            686,
-            102,
-            107
-          ],
-          "art": "res://assets/scene_actions_extra/props/dressing.webp"
-        }
-      },
-      "decor": [
-        {
-          "art": "res://assets/scene_actions_extra/props/seated.webp",
-          "rect": [
-            170,
-            252,
-            145,
-            203
-          ]
-        }
-      ]
     },
     "first-aid-nosebleed": {
-      "background": "res://assets/scene_actions_extra/venues/clinic.webp",
-      "zones": {
-        "seat": {
-          "rect": [
-            40,
-            526,
-            207,
-            133
-          ]
-        }
-      },
+      "background": "res://assets/scene_actions_extra/clinic/seated.webp",
+      "zones": {},
       "items": {
         "posture": {
           "rect": [
-            76,
-            698,
-            127,
-            138
+            214,
+            432,
+            134,
+            136
           ],
-          "art": "res://assets/scene_actions_extra/props/seated.webp"
+          "marker": [
+            161,
+            465,
+            10,
+            10
+          ],
+          "result_background": "res://assets/scene_actions_extra/clinic/lean.webp",
+          "seconds": 0.38,
+          "editor_label": "前倾动作区"
         },
         "pressure": {
           "rect": [
-            368,
-            439,
-            104,
-            131
+            195,
+            398,
+            75,
+            62
           ],
-          "art": "res://assets/scene_actions_extra/props/bust.webp"
+          "marker": [
+            180,
+            415,
+            10,
+            10
+          ],
+          "action_background": "res://assets/scene_actions_extra/clinic/pinch.webp",
+          "result_background": "res://assets/scene_actions_extra/clinic/stopped.webp",
+          "seconds": 3.5,
+          "editor_label": "捏鼻翼动作区"
+        },
+        "rinse": {
+          "rect": [
+            431,
+            497,
+            71,
+            88
+          ],
+          "marker": [
+            443,
+            543,
+            10,
+            10
+          ],
+          "action_background": "res://assets/scene_actions_extra/clinic/rinse.webp",
+          "result_background": "res://assets/scene_actions_extra/clinic/clean.webp",
+          "seconds": 1.2,
+          "editor_label": "清水动作区"
+        },
+        "dressing": {
+          "rect": [
+            478,
+            566,
+            71,
+            63
+          ],
+          "marker": [
+            539,
+            585,
+            10,
+            10
+          ],
+          "result_background": "res://assets/scene_actions_extra/clinic/covered.webp",
+          "seconds": 0.48,
+          "editor_label": "无菌敷料动作区"
+        },
+        "check_bleeding": {
+          "rect": [
+            229,
+            361,
+            70,
+            67
+          ],
+          "marker": [
+            206,
+            384,
+            10,
+            10
+          ],
+          "seconds": 0.8,
+          "editor_label": "确认止血动作区"
         }
       }
     },

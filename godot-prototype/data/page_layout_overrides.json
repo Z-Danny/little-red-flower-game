@@ -14,6 +14,20 @@
           "y": 2
         }
       }
+    },
+    "runner/home-food-storage-v1": {
+      "Design/Feedback": {
+        "offset": {
+          "x": 93,
+          "y": 616
+        }
+      },
+      "Design/Tabletop/Item_phone": {
+        "offset": {
+          "x": 14,
+          "y": 16
+        }
+      }
     }
   }
 }

@@ -1,0 +1,392 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/classroom_comic.gd" id="1_runner"]
+[ext_resource type="Theme" path="res://theme/storybook.tres" id="2_theme"]
+[ext_resource type="Shader" path="res://assets/classroom_comic/reveal.gdshader" id="4_reveal"]
+[ext_resource type="Texture2D" path="res://assets/classroom_comic/classroom.jpg" id="5_background"]
+
+[ext_resource type="Texture2D" path="res://assets/classroom_comic/previous-page.svg" id="6_previous"]
+
+[sub_resource type="ShaderMaterial" id="Reveal"]
+resource_local_to_scene = true
+shader = ExtResource("4_reveal")
+shader_parameter/revealed = 1.0
+
+[sub_resource type="Gradient" id="HeaderFade"]
+offsets = PackedFloat32Array(0, 0.68, 1)
+colors = PackedColorArray(0.13, 0.21, 0.18, 0.86, 0.16, 0.24, 0.19, 0.58, 0.19, 0.25, 0.19, 0)
+
+[sub_resource type="GradientTexture2D" id="HeaderShade"]
+gradient = SubResource("HeaderFade")
+width = 8
+height = 192
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="BookCover"]
+content_margin_left = 15.0
+content_margin_top = 11.0
+content_margin_right = 13.0
+content_margin_bottom = 15.0
+bg_color = Color(0.984, 0.95, 0.853, 1)
+border_width_left = 8
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.412, 0.303, 0.214, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 9
+shadow_color = Color(0.19, 0.24, 0.17, 0.4)
+shadow_size = 8
+shadow_offset = Vector2(1, 4)
+
+[sub_resource type="StyleBoxFlat" id="PageEdge"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.92, 0.92, 0.92, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25, 0.24, 0.21, 1)
+
+[sub_resource type="StyleBoxFlat" id="Speech"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 0.992, 0.98, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.141, 0.137, 0.129, 1)
+corner_radius_top_left = 19
+corner_radius_top_right = 19
+corner_radius_bottom_left = 19
+corner_radius_bottom_right = 19
+
+[sub_resource type="StyleBoxFlat" id="InspectEdge"]
+bg_color = Color(1, 1, 1, 0.10)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.13, 0.13, 0.13, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="BackNormal"]
+content_margin_left = 14.0
+content_margin_right = 14.0
+bg_color = Color(1, 0.951, 0.828, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.41, 0.54, 0.40, 1)
+corner_radius_top_left = 23
+corner_radius_top_right = 23
+corner_radius_bottom_left = 23
+corner_radius_bottom_right = 23
+shadow_color = Color(0.30, 0.28, 0.18, 0.3)
+shadow_size = 3
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="BackHover"]
+content_margin_left = 14.0
+content_margin_right = 14.0
+bg_color = Color(1, 0.979, 0.873, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.31, 0.50, 0.36, 1)
+corner_radius_top_left = 23
+corner_radius_top_right = 23
+corner_radius_bottom_left = 23
+corner_radius_bottom_right = 23
+
+[sub_resource type="StyleBoxFlat" id="BackPressed"]
+content_margin_left = 14.0
+content_margin_right = 14.0
+bg_color = Color(0.88, 0.875, 0.74, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.4, 0.54, 0.41, 1)
+corner_radius_top_left = 23
+corner_radius_top_right = 23
+corner_radius_bottom_left = 23
+corner_radius_bottom_right = 23
+
+[sub_resource type="StyleBoxFlat" id="BackDisabled"]
+content_margin_left = 14.0
+content_margin_right = 14.0
+bg_color = Color(0.88, 0.843, 0.745, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.56, 0.56, 0.45, 1)
+corner_radius_top_left = 23
+corner_radius_top_right = 23
+corner_radius_bottom_left = 23
+corner_radius_bottom_right = 23
+
+[node name="ClassroomComic" type="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+clip_contents = true
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_runner")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("5_background")
+expand_mode = 1
+stretch_mode = 6
+metadata/page_layout_selectable = true
+
+[node name="HeaderTint" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+offset_bottom = 143.0
+mouse_filter = 2
+texture = SubResource("HeaderShade")
+expand_mode = 1
+
+[node name="HUD" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 16
+
+[node name="Rows" type="VBoxContainer" parent="HUD"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="Control" parent="HUD/Rows"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Back" type="Button" parent="HUD/Rows/Header"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 3.0
+offset_right = 57.0
+offset_bottom = 59.0
+accessibility_name = "返回地图"
+
+[node name="Title" type="Label" parent="HUD/Rows/Header"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 118.0
+offset_right = -118.0
+theme_override_colors/font_color = Color(1, 0.952, 0.835, 1)
+theme_override_colors/font_shadow_color = Color(0.16, 0.235, 0.18, 0.9)
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 37
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "等小宇说完"
+
+[node name="Hint" type="Button" parent="HUD/Rows/Header"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -122.0
+offset_top = 3.0
+offset_right = -65.0
+offset_bottom = 59.0
+accessibility_name = "剧情提示"
+
+[node name="Pause" type="Button" parent="HUD/Rows/Header"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -57.0
+offset_top = 3.0
+offset_bottom = 59.0
+accessibility_name = "暂停"
+
+[node name="BookArea" type="AspectRatioContainer" parent="HUD/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+ratio = 0.69
+stretch_mode = 2
+
+[node name="Book" type="PanelContainer" parent="HUD/Rows/BookArea"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("BookCover")
+
+[node name="PageBorder" type="PanelContainer" parent="HUD/Rows/BookArea/Book"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PageEdge")
+
+[node name="PageSurface" type="Control" parent="HUD/Rows/BookArea/Book/PageBorder"]
+layout_mode = 2
+mouse_filter = 2
+clip_contents = true
+
+[node name="ComicPage" type="TextureRect" parent="HUD/Rows/BookArea/Book/PageBorder/PageSurface"]
+unique_name_in_owner = true
+material = SubResource("Reveal")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+metadata/page_layout_selectable = true
+
+[node name="InspectArt" type="Button" parent="HUD/Rows/BookArea/Book/PageBorder/PageSurface"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("InspectEdge")
+theme_override_styles/hover = SubResource("InspectEdge")
+theme_override_styles/pressed = SubResource("InspectEdge")
+theme_override_styles/focus = SubResource("InspectEdge")
+accessibility_name = "查看画面里练习稿上的记号"
+
+[node name="Balloon" type="Control" parent="HUD/Rows/BookArea/Book/PageBorder/PageSurface"]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+
+[node name="BalloonCopy" type="PanelContainer" parent="HUD/Rows/BookArea/Book/PageBorder/PageSurface/Balloon"]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Speech")
+
+[node name="Words" type="VBoxContainer" parent="HUD/Rows/BookArea/Book/PageBorder/PageSurface/Balloon/BalloonCopy"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Speaker" type="Label" parent="HUD/Rows/BookArea/Book/PageBorder/PageSurface/Balloon/BalloonCopy/Words"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.24, 0.24, 1)
+theme_override_font_sizes/font_size = 15
+metadata/page_layout_dynamic_text = true
+
+[node name="Line" type="Label" parent="HUD/Rows/BookArea/Book/PageBorder/PageSurface/Balloon/BalloonCopy/Words"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09, 0.09, 0.09, 1)
+theme_override_font_sizes/font_size = 21
+autowrap_mode = 3
+metadata/page_layout_dynamic_text = true
+
+[node name="Tail" type="Control" parent="HUD/Rows/BookArea/Book/PageBorder/PageSurface/Balloon"]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Prompt" type="Label" parent="HUD/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 37)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.19, 0.24, 0.18, 1)
+theme_override_colors/font_shadow_color = Color(1, 0.96, 0.86, 0.90)
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/page_layout_dynamic_text = true
+
+[node name="Actions" type="HBoxContainer" parent="HUD/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Previous" type="Button" parent="HUD/Rows/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.20, 0.345, 0.26, 1)
+theme_override_colors/font_hover_color = Color(0.15, 0.29, 0.22, 1)
+theme_override_colors/font_pressed_color = Color(0.18, 0.30, 0.22, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 0.50)
+theme_override_font_sizes/font_size = 25
+theme_override_constants/h_separation = 9
+theme_override_constants/icon_max_width = 35
+theme_override_styles/normal = SubResource("BackNormal")
+theme_override_styles/hover = SubResource("BackHover")
+theme_override_styles/pressed = SubResource("BackPressed")
+theme_override_styles/disabled = SubResource("BackDisabled")
+text = "上一步"
+icon = ExtResource("6_previous")
+icon_alignment = 0
+disabled = true
+
+[node name="Advance" type="Button" parent="HUD/Rows/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+metadata/page_layout_dynamic_text = true
+
+[node name="Alternate" type="Button" parent="HUD/Rows/Actions"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+metadata/page_layout_dynamic_text = true
+
+[node name="ComicMusic" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+volume_db = 5.0
+bus = &"JourneyMusic"
+
+[node name="PageSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+volume_db = -1.0
+bus = &"JourneyEffects"
+
+[node name="ReactionSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+volume_db = -3.5
+bus = &"JourneyEffects"

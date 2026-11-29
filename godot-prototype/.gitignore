@@ -2,6 +2,9 @@
 /export_credentials.cfg
 /build/
 /exports/
+/.layout-editor-web/
+/.layout-editor-review/
+/data/page_layout_overrides.json.lock/
 *.pck
 *.wasm
 *.exe

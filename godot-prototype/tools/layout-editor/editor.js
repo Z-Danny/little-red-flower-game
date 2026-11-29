@@ -1,0 +1,515 @@
+const $ = id => document.getElementById(id);
+const previewOnly = document.body.hasAttribute("data-preview-only");
+const game = $("game");
+const search = $("search");
+const list = $("levels");
+const island = $("island");
+const screen = $("screen");
+const current = $("current");
+const edit = $("edit");
+const play = $("play");
+const layers = $("layer-list");
+const layerSearch = $("layer-search");
+const dialog = $("confirm");
+
+const publicPages = {
+  home: "首页", archipelago: "群岛总览", map: "岛内地图",
+  settings: "设置", progress: "守护档案", settlement: "结算",
+};
+const phaseLabels = {
+  runner: "关内", intro: "开场", success: "成功结算", failure: "失败结算", map: "岛内地图",
+};
+
+let levels = [];
+let mountedLevels = [];
+let confirmedLevels = new Set();
+let catalogRequest;
+let levelId = "";
+let pageId = "";
+let phase = "runner";
+let editing = false;
+let inspector = { layers: [], selected: null, dirty: false };
+let commands;
+let navigation;
+let initialSelection;
+let afterStage;
+let mountedBuild;
+let review = { draftPages: [], sourceChanges: [] };
+let token;
+let waitingForReview = false;
+let confirmation;
+let busy = false;
+let layerSignature = "";
+let loadingNotice;
+
+function report(message, error = false) {
+  $("state").textContent = message;
+  $("state").classList.toggle("error", error);
+}
+
+function reviewMessage(message, error = false) {
+  $("review-message").textContent = message;
+  $("review-message").classList.toggle("error", error);
+}
+
+async function api(url, payload) {
+  let options = { cache: "no-store" };
+  if (payload) {
+    token ||= (await api("/api/review/session")).token;
+    options = { ...options, method: "POST",
+      headers: { "Content-Type": "application/json", "X-Layout-Token": token }, body: JSON.stringify(payload) };
+  }
+  const response = await fetch(url, options);
+  const result = await response.json();
+  if (!response.ok || !result.ok) throw new Error(result.message || "本地工作台请求失败。");
+  return result;
+}
+
+async function readReview() {
+  if (waitingForReview) return waitingForReview;
+  waitingForReview = api("/api/review").then(result => {
+    acceptReview(result.status);
+    return review;
+  }).finally(() => { waitingForReview = false; });
+  return waitingForReview;
+}
+
+function acceptReview(status) {
+  if (!status) return;
+  review = status;
+  renderReview();
+  const build = review.buildRevision || null;
+  if (!catalogRequest || catalogRequest.build !== build) {
+    catalogRequest = { build, loaded: false };
+    loadCatalog(catalogRequest);
+  }
+}
+
+function previewUrl(build) {
+  return build ? `/preview/${encodeURIComponent(build)}/` : "/preview/";
+}
+
+async function loadCatalog(request) {
+  try {
+    const response = await fetch(`${previewUrl(request.build)}index.levels.json`, { cache: "no-store" });
+    if (response.status === 204 || response.status === 404) return; // Old exports register through the game.
+    if (!response.ok) throw new Error("无法读取关卡列表。");
+    const catalog = await response.json();
+    if (!Array.isArray(catalog)) throw new Error("无法读取关卡列表。");
+    if (catalogRequest !== request) return;
+    request.loaded = true;
+    setLevels(catalog);
+  } catch {
+    if (catalogRequest === request) catalogRequest = null; // Retry on the next review poll.
+  }
+}
+
+function group(level) {
+  return level.island_title || level.island_id || "其他关卡";
+}
+
+function setLevels(catalog) {
+  levels = catalog;
+  const groups = new Map(levels.map(level => [level.island_id, group(level)]));
+  const filter = island.value;
+  island.replaceChildren(new Option("所有岛屿", ""), ...Array.from(groups, ([id, label]) => new Option(label, id)));
+  if (groups.has(filter)) island.value = filter;
+  search.disabled = false;
+  island.disabled = false;
+  renderLevels();
+}
+
+function renderLevels() {
+  const query = search.value.trim().toLocaleLowerCase();
+  const matches = levels.filter(level => (!island.value || level.island_id === island.value) &&
+    `${level.title} ${level.id} ${level.number} ${group(level)}`.toLocaleLowerCase().includes(query));
+  $("level-count").textContent = matches.length === levels.length
+    ? `${levels.length} 关` : `${matches.length} / ${levels.length} 关`;
+  list.replaceChildren();
+  let lastIsland;
+  for (const level of matches) {
+    if (level.island_id !== lastIsland) {
+      const heading = document.createElement("h2");
+      heading.textContent = group(level);
+      list.append(heading);
+      lastIsland = level.island_id;
+    }
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.levelId = level.id;
+    if (level.id === levelId) button.setAttribute("aria-current", "true");
+    const number = document.createElement("span");
+    number.className = "level-number";
+    number.textContent = level.number;
+    const label = document.createElement("span");
+    label.className = "level-title";
+    label.textContent = level.title;
+    const tag = document.createElement("span");
+    tag.className = "level-tag";
+    tag.textContent = `${level.art_style || "画风待标注"} · ${level.gameplay_genre || "玩法待标注"}`;
+    if (level.art_style === "混合风") tag.title = "写实场景搭配绘本角色";
+    const tags = document.createElement("span");
+    tags.className = "level-tags";
+    tags.append(tag);
+    if (confirmedLevels.has(level.id)) {
+      const confirmed = document.createElement("span");
+      confirmed.className = "level-confirmed";
+      confirmed.textContent = "已确认";
+      tags.append(confirmed);
+    }
+    button.append(number, label, tags);
+    button.addEventListener("click", () => choose(level.id, "runner", editing));
+    list.append(button);
+  }
+  if (!matches.length && levels.length) list.append(empty("未找到关卡"));
+}
+
+function empty(text) {
+  const message = document.createElement("p");
+  message.className = "empty";
+  message.textContent = text;
+  return message;
+}
+
+function stagedPages() {
+  return (review.draftPages || []).map(entry => typeof entry === "string" ? entry : entry.pageId).filter(Boolean);
+}
+
+function pagesInScope() {
+  return stagedPages().filter(id => id === pageId || (levelId && id.split("/")[1] === levelId));
+}
+
+function renderReview() {
+  $("current-confirmed").hidden = !confirmedLevels.has(levelId);
+  const layoutCount = stagedPages().length;
+  const sourceCount = review.sourceChanges?.length ?? 0;
+  const inScope = pagesInScope();
+  const latestBuild = review.buildRevision || null;
+  const conflict = (review.layoutConflicts || []).some(value => inScope.includes(typeof value === "string" ? value : value.pageId));
+  $("draft-count").textContent = String(layoutCount + sourceCount);
+  const parts = [];
+  if (layoutCount) parts.push(inScope.length ? `本关或当前页面有 ${inScope.length} 页布局待确认。` : `其他页面有 ${layoutCount} 页布局待确认。`);
+  if (sourceCount) parts.push(latestBuild === mountedBuild ? `${sourceCount} 个源码文件待确认。` : "Agent 已准备了新预览。点「试玩本关」载入。");
+  if (conflict) parts.push("正式布局已变更，请让 Agent 合并冲突后再写入。");
+  $("review-summary").textContent = parts.join(" ") || "试玩时会加载 Agent 最新准备的草稿。";
+  $("apply-layout").hidden = !inScope.length;
+  $("apply-layout").disabled = conflict || busy;
+  $("apply-layout").textContent = levelId ? "写入本关布局" : "写入当前页布局";
+  $("apply-source").hidden = !sourceCount;
+  $("apply-source").disabled = latestBuild !== mountedBuild || !commands || busy;
+}
+
+function command(name, data = {}) {
+  commands?.inspect?.(name, JSON.stringify(data));
+}
+
+function stageThen(action) {
+  if (!inspector.dirty) {
+    action();
+    return;
+  }
+  afterStage = action;
+  command("stage");
+}
+
+function choose(id, target, editMode) {
+  stageThen(async () => {
+    const intent = { id, target, editMode };
+    try {
+      await readReview();
+      if ((review.buildRevision || null) !== mountedBuild) {
+        loadPreview(review.buildRevision || null, intent);
+      } else if (!commands) {
+        initialSelection = intent;
+      } else {
+        sendNavigation(intent);
+      }
+    } catch (error) {
+      reviewMessage(error.message, true);
+    }
+  });
+}
+
+function sendNavigation(intent) {
+  if (!commands) return;
+  navigation = intent;
+  commands.open(intent.id, intent.target);
+  if (!intent.editMode) game.contentWindow.focus();
+}
+
+function loadPreview(build, intent) {
+  commands = null;
+  mountedBuild = build;
+  initialSelection = intent;
+  navigation = null;
+  updateMode(false);
+  report("正在载入游戏预览");
+  game.src = previewUrl(build);
+  clearTimeout(loadingNotice);
+  loadingNotice = setTimeout(() => report("预览正在读取素材，请稍等"), 12000);
+  renderReview();
+  updateButtons();
+}
+
+function updateMode(value) {
+  editing = value;
+  edit.setAttribute("aria-pressed", String(value));
+  $("edit-controls").hidden = !editing;
+  $("edit-hint").textContent = editing ? "点选或拖动画面，也可从列表选择元素。" : "正在试玩。点「编辑」调整画面。";
+  updateButtons();
+}
+
+function updateButtons() {
+  edit.disabled = previewOnly || !commands;
+  play.disabled = !commands || !levelId;
+  screen.disabled = !commands || !levelId;
+  $("save-draft").disabled = !editing || !inspector.dirty || !commands;
+}
+
+function renderLayers(force = false) {
+  const query = layerSearch.value.trim().toLocaleLowerCase();
+  const layerData = inspector.layers || [];
+  const signature = JSON.stringify(layerData);
+  if (force || signature !== layerSignature) {
+    const scroll = layers.scrollTop;
+    layers.replaceChildren();
+    for (const layer of layerData) {
+      if (!`${layer.label} ${layer.path} ${layer.type}`.toLocaleLowerCase().includes(query)) continue;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.layerPath = layer.path;
+      button.title = layer.path;
+      const label = document.createElement("span");
+      label.textContent = layer.label;
+      const kind = document.createElement("small");
+      kind.textContent = layer.type;
+      button.append(label, kind);
+      button.addEventListener("click", () => command("select", { path: layer.path }));
+      layers.append(button);
+    }
+    if (!layers.children.length) layers.append(empty(query ? "未找到元素" : "当前画面没有可选元素"));
+    layers.scrollTop = scroll;
+    layerSignature = signature;
+  }
+  for (const button of layers.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button.dataset.layerPath === inspector.selected?.path));
+  }
+}
+
+function syncField(id, value, force) {
+  const input = $(id);
+  if (force || input !== document.activeElement) input.value = value ?? "";
+}
+
+function renderProperties(newSelection) {
+  const selected = inspector.selected;
+  const label = inspector.layers?.find(layer => layer.path === selected?.path)?.label;
+  $("properties").disabled = !selected;
+  $("element-name").textContent = label || "选择元素";
+  $("element-path").textContent = selected?.path || "";
+  $("width").disabled = !selected?.canEditSize;
+  $("height").disabled = !selected?.canEditSize;
+  $("hidden").disabled = !selected?.canHide;
+  $("hidden").checked = !!selected?.hidden;
+  $("text-field").hidden = selected?.text == null;
+  $("font-fields").hidden = !selected?.canEditFont;
+  $("font-size").placeholder = selected?.originalFontSize ? `原字号 ${selected.originalFontSize}` : "原字号";
+  $("restore").disabled = !inspector.dirty;
+  $("reset-node").disabled = !selected?.hasOverride;
+  syncField("offset-x", selected?.offset?.x, newSelection);
+  syncField("offset-y", selected?.offset?.y, newSelection);
+  syncField("width", selected?.size?.width, newSelection);
+  syncField("height", selected?.size?.height, newSelection);
+  syncField("tint", selected?.tint, newSelection);
+  syncField("text", selected?.text, newSelection);
+  syncField("font-size", selected?.font_size || "", newSelection);
+  syncField("font-family", selected?.font_family, newSelection);
+}
+
+function changeProperty(field, value) {
+  if (inspector.selected) command("change", { path: inspector.selected.path, [field]: value });
+}
+
+for (const id of ["offset-x", "offset-y"]) {
+  $(id).addEventListener("change", event => {
+    if (!inspector.selected) return;
+    if (!event.target.checkValidity() || !event.target.value) return renderProperties(true);
+    const axis = id.endsWith("x") ? "x" : "y";
+    changeProperty("offset", { ...inspector.selected.offset, [axis]: event.target.valueAsNumber });
+  });
+}
+for (const id of ["width", "height"]) {
+  $(id).addEventListener("change", event => {
+    if (!inspector.selected) return;
+    if (!event.target.value) return changeProperty("size", null);
+    if (!event.target.checkValidity()) return renderProperties(true);
+    changeProperty("size", { ...inspector.selected.size, [id]: event.target.valueAsNumber });
+  });
+}
+$("tint").addEventListener("change", event => {
+  const value = event.target.value.trim();
+  if (!value || /^#[\da-f]{6}([\da-f]{2})?$/i.test(value)) changeProperty("tint", value);
+  else { renderProperties(true); reviewMessage("色调格式应为 #RRGGBB 或 #RRGGBBAA。", true); }
+});
+$("hidden").addEventListener("change", event => changeProperty("hidden", event.target.checked));
+$("text").addEventListener("input", event => changeProperty("text", event.target.value));
+$("font-family").addEventListener("change", event => changeProperty("font_family", event.target.value));
+$("font-size").addEventListener("change", event => {
+  if (event.target.checkValidity()) changeProperty("font_size", event.target.valueAsNumber || 0);
+  else renderProperties(true);
+});
+
+function confirmWrite(kind) {
+  if (busy) return;
+  const ids = pagesInScope();
+  const isLayout = kind === "layout";
+  const items = isLayout ? ids : review.sourceChanges.map(change => `${change.kind === "added" ? "新增 " : ""}${change.path}`);
+  if (!items.length) return;
+  $("confirm-title").textContent = isLayout ? "写入当前关卡布局" : "写入这批游戏源码";
+  $("confirm-message").textContent = isLayout
+    ? "确认试玩效果后，把下面的布局写入正式工程。"
+    : "确认试玩效果后，把下面的文件写入正式工程。共享文件的改动也可能影响其他关卡。";
+  $("confirm-items").replaceChildren(...items.map(name => {
+    const item = document.createElement("li");
+    item.textContent = name;
+    return item;
+  }));
+  confirmation = isLayout
+    ? { url: "/api/review/apply-layout", body: { pageIds: ids, revision: review.revision } }
+    : { url: "/api/review/apply-source", body: { buildRevision: review.buildRevision } };
+  dialog.returnValue = "cancel";
+  dialog.showModal();
+}
+
+dialog.addEventListener("close", async () => {
+  if (dialog.returnValue !== "apply" || !confirmation) return;
+  busy = true;
+  renderReview();
+  try {
+    const result = await api(confirmation.url, confirmation.body);
+    acceptReview(result.status);
+    reviewMessage("已写入正式工程。");
+  } catch (error) {
+    reviewMessage(error.message, true);
+    await readReview().catch(() => {});
+  } finally {
+    busy = false;
+    renderReview();
+  }
+});
+
+search.addEventListener("input", renderLevels);
+island.addEventListener("change", renderLevels);
+layerSearch.addEventListener("input", () => renderLayers(true));
+screen.addEventListener("change", () => choose(levelId, screen.value, editing));
+$("global-screen").addEventListener("change", event => {
+  if (event.target.value) choose("", event.target.value, editing);
+  event.target.value = "";
+});
+edit.addEventListener("click", () => editing ? stageThen(() => commands.edit(false)) : commands.edit(true));
+play.addEventListener("click", () => choose(levelId, "runner", false));
+$("save-draft").addEventListener("click", () => command("stage"));
+$("restore").addEventListener("click", () => command("restore"));
+$("reset-node").addEventListener("click", () => command("reset", { path: inspector.selected?.path }));
+$("apply-layout").addEventListener("click", () => stageThen(() => confirmWrite("layout")));
+$("apply-source").addEventListener("click", () => stageThen(() => confirmWrite("source")));
+
+window.GoOutEditorShell = {
+  report,
+  acceptReview,
+  register(catalog, open, editMode, inspect) {
+    clearTimeout(loadingNotice);
+    mountedLevels = catalog;
+    commands = { open, edit: previewOnly ? () => {} : editMode, inspect };
+    if (!catalogRequest?.loaded) setLevels(mountedLevels);
+    $("global-screen").disabled = false;
+    report("预览已就绪");
+    updateButtons();
+    renderReview();
+    const retained = mountedLevels.find(level => level.id === sessionStorage.getItem("red-flower-editor-level"));
+    const requested = initialSelection;
+    const available = requested && (requested.id
+      ? mountedLevels.some(level => level.id === requested.id)
+      : publicPages[requested.target]);
+    const resume = available ? requested : { id: (retained || mountedLevels[0])?.id, target: "runner", editMode: false };
+    initialSelection = null;
+    if (resume.id || publicPages[resume.target]) queueMicrotask(() => sendNavigation(resume));
+  },
+  notifyEditing(value) {
+    updateMode(value);
+  },
+  notifyInspector(next) {
+    const newSelection = inspector.selected?.path !== next.selected?.path;
+    inspector = next;
+    renderLayers();
+    renderProperties(newSelection);
+    updateButtons();
+    if (next.message) reviewMessage(next.message, next.dirty);
+    if (afterStage && (!next.dirty || next.message)) {
+      const action = afterStage;
+      afterStage = null;
+      if (!next.dirty) action();
+    }
+  },
+  notifyPage(nextPage) {
+    pageId = nextPage;
+    current.dataset.pageId = nextPage;
+    const [kind, id, outcome] = String(nextPage).split("/");
+    const declared = mountedLevels.find(level => level.id === id);
+    const mapped = mountedLevels.find(level => level.id === (navigation?.id || levelId));
+    const level = declared || (kind === "map" && mapped?.island_id === id ? mapped : null);
+    levelId = level?.id || "";
+    phase = kind === "settlement" ? outcome : phaseLabels[kind] ? kind : "runner";
+    current.textContent = level && kind !== "map" ? level.title : publicPages[kind] || "游戏画面";
+    $("current-island").textContent = level ? `${group(level)} / ${phaseLabels[phase] || "关内"}` : "公共页面";
+    screen.value = phaseLabels[phase] ? phase : "runner";
+    if (levelId) sessionStorage.setItem("red-flower-editor-level", levelId);
+    list.querySelector("[aria-current]")?.removeAttribute("aria-current");
+    if (levelId) list.querySelector(`[data-level-id="${CSS.escape(levelId)}"]`)?.setAttribute("aria-current", "true");
+    const requested = navigation;
+    navigation = null;
+    const reached = requested && (requested.id
+      ? requested.id === levelId && requested.target === phase
+      : requested.target === kind);
+    if (reached && requested.editMode && commands) requestAnimationFrame(() => commands?.edit(true));
+    updateButtons();
+    renderReview();
+  },
+};
+
+addEventListener("beforeunload", event => {
+  if (!inspector.dirty) return;
+  event.preventDefault();
+  event.returnValue = "";
+});
+
+awaitInitialization();
+
+async function loadLevelConfirmations() {
+  const response = await fetch("/preview/index.level-confirmations.json", { cache: "no-store" });
+  if (response.status === 404) return;
+  if (!response.ok) throw new Error("无法读取关卡确认状态。");
+  const ids = await response.json();
+  if (!Array.isArray(ids) || ids.some(id => typeof id !== "string")) {
+    throw new Error("无法读取关卡确认状态。");
+  }
+  confirmedLevels = new Set(ids);
+  if (levels.length) renderLevels();
+  renderReview();
+}
+
+async function awaitInitialization() {
+  loadLevelConfirmations().catch(error => reviewMessage(error.message, true));
+  try {
+    await readReview();
+    const requestedLevel = new URLSearchParams(location.search).get("level");
+    loadPreview(review.buildRevision || null, requestedLevel
+      ? { id: requestedLevel, target: "runner", editMode: false }
+      : null);
+    setInterval(() => {
+      if (!document.hidden) readReview().catch(error => reviewMessage(error.message, true));
+    }, 2500);
+  } catch (error) {
+    report(error.message, true);
+  }
+}

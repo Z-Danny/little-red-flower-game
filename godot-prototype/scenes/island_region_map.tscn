@@ -1,0 +1,260 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/island_region_map.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/map_ui/map_corner_focus.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/home_menu/seed.webp" id="3"]
+
+[sub_resource type="StyleBoxFlat" id="Parchment"]
+bg_color = Color(0.99, 0.94, 0.83, 0.97)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_left = 18
+corner_radius_bottom_right = 18
+
+[sub_resource type="StyleBoxFlat" id="ProgressTrack"]
+bg_color = Color(0.78, 0.72, 0.61, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="ProgressFill"]
+bg_color = Color(0.36, 0.61, 0.28, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="ActionTag"]
+bg_color = Color(0.16, 0.31, 0.19, 0.96)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_left = 15
+corner_radius_bottom_right = 15
+
+[node name="Region" type="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="RegionArt" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="GovernanceHud" type="Panel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 80.0
+offset_right = -20.0
+offset_bottom = 121.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Parchment")
+
+[node name="Status" type="HBoxContainer" parent="GovernanceHud"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_right = -16.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Governance" type="Label" parent="GovernanceHud/Status"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.18, 0.1, 1)
+theme_override_font_sizes/font_size = 20
+text = "片区治理  0/3"
+
+[node name="GovernanceBar" type="ProgressBar" parent="GovernanceHud/Status"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 13)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("ProgressTrack")
+theme_override_styles/fill = SubResource("ProgressFill")
+show_percentage = false
+
+[node name="Seeds" type="HBoxContainer" parent="GovernanceHud/Status"]
+layout_mode = 2
+mouse_filter = 1
+theme_override_constants/separation = 4
+
+[node name="SeedIcon" type="TextureRect" parent="GovernanceHud/Status/Seeds"]
+custom_minimum_size = Vector2(24, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SeedCount" type="Label" parent="GovernanceHud/Status/Seeds"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.18, 0.1, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="SiteArt" type="TextureButton" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.65
+anchor_right = 0.5
+anchor_bottom = 0.65
+offset_left = -180.0
+offset_top = -128.0
+offset_right = 180.0
+offset_bottom = 124.0
+mouse_default_cursor_shape = 2
+texture_focused = ExtResource("2")
+ignore_texture_size = true
+stretch_mode = 5
+accessibility_name = "校园应急站"
+
+[node name="SiteAction" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.65
+anchor_right = 0.5
+anchor_bottom = 0.65
+offset_left = -81.0
+offset_top = -139.0
+offset_right = 81.0
+offset_bottom = -101.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.9, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("ActionTag")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SiteLabel" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.65
+anchor_right = 0.5
+anchor_bottom = 0.65
+offset_left = -141.0
+offset_top = 112.0
+offset_right = 141.0
+offset_bottom = 163.0
+theme_override_font_sizes/font_size = 23
+text = "校园应急站 · 待建设"
+
+[node name="Expansion" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.81
+anchor_top = 0.83
+anchor_right = 0.81
+anchor_bottom = 0.83
+offset_left = -58.0
+offset_top = -17.0
+offset_right = 58.0
+offset_bottom = 17.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.9, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("ActionTag")
+text = "即将开放"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -84.0
+offset_right = -20.0
+offset_bottom = -20.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Resume" type="Button" parent="Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "闯关拿小红花"
+
+[node name="Browse" type="Button" parent="Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(172, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "关卡"
+
+[node name="Levels" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.09, 0.14, 0.09, 0.65)
+
+[node name="Card" type="Panel" parent="Levels"]
+layout_mode = 1
+anchor_left = 0.07
+anchor_top = 0.15
+anchor_right = 0.93
+anchor_bottom = 0.88
+theme_override_styles/panel = SubResource("Parchment")
+
+[node name="Content" type="VBoxContainer" parent="Levels/Card"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 18.0
+offset_right = -20.0
+offset_bottom = -18.0
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Levels/Card/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.18, 0.1, 1)
+theme_override_font_sizes/font_size = 28
+text = "校园关卡"
+horizontal_alignment = 1
+
+[node name="LevelScroll" type="ScrollContainer" parent="Levels/Card/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+scroll_deadzone = 12
+
+[node name="Rows" type="VBoxContainer" parent="Levels/Card/Content/LevelScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+
+[node name="CloseLevels" type="Button" parent="Levels/Card/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(166, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "返回片区"
