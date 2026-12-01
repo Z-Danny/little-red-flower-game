@@ -5,6 +5,12 @@
 - 编辑入口为 `project.godot`。提交场景、脚本、素材、资源导入配置和工具；不提交 `.godot/`、导出包、实际 AppID、本机预览地址或任何凭据。
 - 保留仓库根目录 `AGENTS.md` 的关卡规则和浏览器验收要求。Godot 回归先运行 `tests/`；改 Web 导出再核对实际 HTML/WASM，微信运行环境单独验证。
 
+## 微信正式版分支（2026-12-01 起）
+
+- 要发布到微信小游戏的修改都提交到 `wechat-release`。`competition-web-source` 停在 `5f17212`「51 关草率制作」，作为试错阶段的存档，不再往上提交。
+- Agent 自动提交，不等 Denny 下指令：工作台写入正式工程后立即提交一次；直接改正式工程的修改，验证通过后提交。提交说明写清关卡名、页 ID 和改了什么，然后推送 `origin wechat-release`。
+- 一次提交只放一件事，不混入其他对话的待审改动。需要试错时另开临时分支，定稿后压缩合并（squash）进 `wechat-release`。
+
 ## 魔搭参赛版的逐关审阅
 
 - Denny 要在关卡工作台审阅的修改先做成草稿。布局走 `tools/layout-editor/review.mjs layout-read/layout`，场景、判定、玩法和素材在 `.layout-editor-review/project/` 修改，再运行 `review.mjs build`。
