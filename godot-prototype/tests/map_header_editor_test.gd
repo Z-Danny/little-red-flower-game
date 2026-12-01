@@ -44,7 +44,7 @@ func _run() -> void:
 	var home: TextureButton = map.get_node("%MapTools/HomeButton")
 	var progress: TextureButton = map.get_node("%MapTools/ProgressButton")
 	var map_scroll: ScrollContainer = map.get_node("%Map")
-	var stop: Control = map._buttons["campus-canteen-check-v1"]
+	var stop: Control = map._buttons["campus-stairs-check-v1"]
 	var stop_position := stop.position
 	var original: Vector2i = map._header_layout
 	var original_back_y := back.global_position.y

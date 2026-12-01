@@ -1,0 +1,377 @@
+{
+  "summary": "认准 CCC，头盔戴正扣紧。坐稳后座，双脚放在后脚踏上。",
+  "sources": [
+    {
+      "publisher": "江苏省人大 · 驾乘与载人",
+      "url": "https://www.jsrd.gov.cn/qwfb/sjfg/202308/t20230807_1221269.shtml"
+    },
+    {
+      "publisher": "江苏省电动自行车管理条例 · 车篷",
+      "url": "https://www.jsxishan.gov.cn/doc/2020/05/20/2965761.shtml"
+    },
+    {
+      "publisher": "国家标准 · GB 811—2022",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=30D37E4A3D526032511ED06AD33BF2A6"
+    },
+    {
+      "publisher": "市场监管总局 · CCC 认证",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/rzjgs/art/2024/art_173693fdaf6e431fa242886c7a953631.html"
+    },
+    {
+      "publisher": "北京交警 · 佩戴方法",
+      "url": "https://www.bjdch.gov.cn/zwgk/hygq/202604/t20260430_4630976.html"
+    },
+    {
+      "publisher": "实施条例 · 驾驶年龄",
+      "url": "https://www.samr.gov.cn/zljds/zcfg/art/2023/art_5c212e15369443b3b2bea4e17a1c565b.html"
+    },
+    {
+      "publisher": "江苏消防 · 护脚与踏板",
+      "url": "https://js.119.gov.cn/202206/jsxfww-menu-gzdt_c_15be74c84ba14555a5ba.html"
+    },
+    {
+      "publisher": "禄丰公安 · 盔沿与系带",
+      "url": "https://ynlf.gov.cn/info/1041/191154.htm"
+    }
+  ],
+  "steps": [
+    {
+      "chapter": "量头围",
+      "title": "贴着眉上绕一圈",
+      "instruction": "沿虚线绕一圈，软尺要平。",
+      "error": "软尺歪了，读数还在跳。沿着眉上虚线再绕一圈。",
+      "success": "52 厘米！去货架找合适的尺码。",
+      "gesture": "ring",
+      "item": "tape",
+      "x": 288,
+      "y": 385,
+      "tx": 288,
+      "ty": 411
+    },
+    {
+      "chapter": "车行货架",
+      "title": "翻看头盔的内衬",
+      "instruction": "点帽子翻面，把放大镜拖到标签上，再把合适的头盔放进篮子。",
+      "error": "先用放大镜核对内衬标签。",
+      "success": "这顶适合 52 厘米的头围。",
+      "gesture": "shop",
+      "item": "helmet",
+      "x": 0,
+      "y": 0,
+      "tx": 0,
+      "ty": 0
+    },
+    {
+      "chapter": "试戴",
+      "title": "把头盔戴到头上",
+      "instruction": "把薄荷绿头盔拖到小禾头顶。",
+      "error": "还没戴上，再对准头顶。",
+      "success": "小禾扶住了盔沿。",
+      "gesture": "drag",
+      "item": "helmet",
+      "x": 110,
+      "y": 670,
+      "tx": 288,
+      "ty": 367
+    },
+    {
+      "chapter": "试戴",
+      "title": "压平前面的盔沿",
+      "instruction": "向下拉盔沿，停在眉骨上方约两指处。",
+      "error": "额头还露着，把前沿拉到标记处。",
+      "success": "前额护住了。",
+      "gesture": "drag",
+      "item": "helmet",
+      "x": 288,
+      "y": 346,
+      "tx": 288,
+      "ty": 401
+    },
+    {
+      "chapter": "试戴",
+      "title": "拧后脑的调节轮",
+      "instruction": "沿圆环顺时针转半圈。",
+      "error": "旋钮没收紧，沿箭头顺时针拧。",
+      "success": "内衬贴住头了。",
+      "gesture": "turn",
+      "item": "dial",
+      "x": 288,
+      "y": 535,
+      "tx": 288,
+      "ty": 600
+    },
+    {
+      "chapter": "试戴",
+      "title": "调左耳的系带",
+      "instruction": "把左侧滑扣拉到耳垂下。",
+      "error": "滑扣还没到左耳下。",
+      "success": "左耳从两股带子中间露出来了。",
+      "gesture": "drag",
+      "item": "strap",
+      "x": 203,
+      "y": 430,
+      "tx": 229,
+      "ty": 491
+    },
+    {
+      "chapter": "试戴",
+      "title": "调右耳的系带",
+      "instruction": "把右侧滑扣拉到耳垂下。",
+      "error": "滑扣还没到右耳下。",
+      "success": "两边都成了 Y 形。",
+      "gesture": "drag",
+      "item": "strap",
+      "x": 374,
+      "y": 430,
+      "tx": 348,
+      "ty": 491
+    },
+    {
+      "chapter": "试戴",
+      "title": "合上下颌扣",
+      "instruction": "捏住插头，推入另一半卡扣。",
+      "error": "对齐下巴下面的插口。",
+      "success": "咔哒，下颌扣合上了。",
+      "gesture": "drag",
+      "item": "buckle",
+      "x": 211,
+      "y": 527,
+      "tx": 322,
+      "ty": 527
+    },
+    {
+      "chapter": "试戴",
+      "title": "收紧带尾",
+      "instruction": "拉动带尾，调到约一指的松紧。",
+      "error": "带子太松，轻轻再拉一下。",
+      "success": "伸进一根手指，松紧刚好。",
+      "gesture": "drag",
+      "item": "strap",
+      "x": 291,
+      "y": 539,
+      "tx": 376,
+      "ty": 565
+    },
+    {
+      "chapter": "摇头测试",
+      "title": "轻轻摇摇头",
+      "instruction": "按住头盔，向右再向左横划。",
+      "error": "头盔还在晃，再调一下下颌带。",
+      "success": "头盔贴稳了。",
+      "gesture": "shake",
+      "item": "helmet",
+      "x": 288,
+      "y": 400,
+      "tx": 288,
+      "ty": 400
+    },
+    {
+      "chapter": "查车",
+      "title": "摇一摇后座",
+      "instruction": "按住座椅，左右晃一晃，看底座是否牢靠。",
+      "error": "再左右摇一趟，看看底座。",
+      "success": "底座没有松动。",
+      "gesture": "shake",
+      "item": "seat",
+      "x": 400,
+      "y": 500,
+      "tx": 400,
+      "ty": 500
+    },
+    {
+      "chapter": "查车",
+      "title": "检查后轮护脚板",
+      "instruction": "沿护板划过去，看它是否挡住辐条。",
+      "error": "沿后轮外侧把护板查一遍。",
+      "success": "护板挡在脚和辐条之间。",
+      "gesture": "drag",
+      "item": "guard",
+      "x": 395,
+      "y": 601,
+      "tx": 478,
+      "ty": 605
+    },
+    {
+      "chapter": "查车",
+      "title": "收好鞋带",
+      "instruction": "把垂在车轮边的鞋带拖回鞋面，系好。",
+      "error": "鞋带还垂在辐条旁。",
+      "success": "鞋带系好了。",
+      "gesture": "drag",
+      "item": "lace",
+      "x": 417,
+      "y": 696,
+      "tx": 357,
+      "ty": 626
+    },
+    {
+      "chapter": "妈妈的头盔",
+      "title": "把头盔递给妈妈",
+      "instruction": "车把上还挂着妈妈的头盔，帮她戴上再走。",
+      "error": "妈妈还没戴头盔，先别出发。",
+      "success": "妈妈扣好头盔了。",
+      "gesture": "drag",
+      "item": "adult",
+      "x": 149,
+      "y": 500,
+      "tx": 166,
+      "ty": 360
+    },
+    {
+      "chapter": "表哥来了",
+      "title": "跟妈妈走",
+      "instruction": "“我来载你！”15 岁的表哥招手。把小禾带回妈妈车旁。",
+      "error": "表哥才 15 岁。满 16 周岁才能上路驾驶，在江苏载人还须成年。",
+      "success": "小禾回到了妈妈身边。",
+      "gesture": "drag",
+      "item": "child",
+      "x": 284,
+      "y": 660,
+      "tx": 150,
+      "ty": 499
+    },
+    {
+      "chapter": "准备上车",
+      "title": "等妈妈扶稳车",
+      "instruction": "等妈妈说“扶稳了”，把小禾抱到儿童座椅。",
+      "error": "车还在晃，等妈妈扶稳再上。",
+      "success": "小禾面朝前坐好了。",
+      "gesture": "waitdrag",
+      "item": "child",
+      "x": 123,
+      "y": 663,
+      "tx": 406,
+      "ty": 484
+    },
+    {
+      "chapter": "准备上车",
+      "title": "扣座椅安全带",
+      "instruction": "把座椅带扣的两端合拢。",
+      "error": "安全带还没扣紧。",
+      "success": "座椅带扣锁住了。",
+      "gesture": "drag",
+      "item": "buckle",
+      "x": 336,
+      "y": 523,
+      "tx": 428,
+      "ty": 523
+    },
+    {
+      "chapter": "准备上车",
+      "title": "双脚踩踏板",
+      "instruction": "把小禾的鞋放到后座脚踏上。",
+      "error": "脚要放上后脚踏。",
+      "success": "两脚都放稳了。",
+      "gesture": "drag",
+      "item": "shoe",
+      "x": 479,
+      "y": 691,
+      "tx": 396,
+      "ty": 620
+    },
+    {
+      "chapter": "雨点来了",
+      "title": "把伞收好",
+      "instruction": "妈妈靠边停稳了。把车把上的伞收进车筐。",
+      "error": "把伞从车把拿开，放进车筐。",
+      "success": "伞收好了，车把转起来灵活。",
+      "gesture": "drag",
+      "item": "umbrella",
+      "x": 182,
+      "y": 468,
+      "tx": 97,
+      "ty": 552
+    },
+    {
+      "chapter": "雨点来了",
+      "title": "给妈妈披雨衣",
+      "instruction": "把合身的雨衣披在妈妈肩上。",
+      "error": "先给妈妈穿好。",
+      "success": "妈妈收好了雨衣下摆。",
+      "gesture": "drag",
+      "item": "coat",
+      "x": 117,
+      "y": 700,
+      "tx": 211,
+      "ty": 463
+    },
+    {
+      "chapter": "雨点来了",
+      "title": "给小禾披雨衣",
+      "instruction": "把短雨衣披到小禾肩上。",
+      "error": "对准小禾的肩膀。",
+      "success": "小禾也穿好了，继续走。",
+      "gesture": "drag",
+      "item": "coat",
+      "x": 115,
+      "y": 690,
+      "tx": 398,
+      "ty": 501
+    },
+    {
+      "chapter": "雨中乘车",
+      "title": "脚留在后脚踏",
+      "instruction": "小禾想伸脚碰水。按住她的鞋，直到车驶过水洼。",
+      "error": "脚差点碰地！按住鞋，让它留在后脚踏。",
+      "success": "车驶过了水洼。",
+      "gesture": "hold",
+      "item": "shoe",
+      "x": 390,
+      "y": 625,
+      "tx": 390,
+      "ty": 625
+    },
+    {
+      "chapter": "到少年宫了",
+      "title": "从路边这侧下车",
+      "instruction": "等妈妈停车扶稳，解开座椅扣，再把小禾抱到路边。",
+      "error": "车没停稳，先在座椅上等一等。",
+      "success": "座椅扣解开了。",
+      "gesture": "waithook",
+      "item": "buckle",
+      "x": 403,
+      "y": 525,
+      "tx": 480,
+      "ty": 525
+    },
+    {
+      "chapter": "到少年宫了",
+      "title": "下到人行道",
+      "instruction": "把小禾抱到铺砖的人行道一侧。",
+      "error": "这边靠车道，到另一侧人行道下车。",
+      "success": "小禾站到人行道上了。",
+      "gesture": "drag",
+      "item": "child",
+      "x": 398,
+      "y": 477,
+      "tx": 495,
+      "ty": 679
+    },
+    {
+      "chapter": "到少年宫了",
+      "title": "解开下颌扣",
+      "instruction": "向外拉开小禾下巴处的扣子。",
+      "error": "先解扣，再摘头盔。",
+      "success": "下颌带松开了。",
+      "gesture": "drag",
+      "item": "buckle",
+      "x": 288,
+      "y": 525,
+      "tx": 375,
+      "ty": 525
+    },
+    {
+      "chapter": "到少年宫了",
+      "title": "挂好头盔",
+      "instruction": "摘下头盔，把它挂在挂钩上。",
+      "error": "把头盔挂到挂钩上。",
+      "success": "妈妈，小禾到啦！",
+      "gesture": "drag",
+      "item": "helmet",
+      "x": 288,
+      "y": 399,
+      "tx": 117,
+      "ty": 644
+    }
+  ]
+}

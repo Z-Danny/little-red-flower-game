@@ -1,0 +1,24 @@
+{
+  "levels": {
+    "campus-rain-check-v1": {
+      "background": "res://assets/scene_actions_extra/venues/rain-school.webp",
+      "student": "res://assets/scene_actions_extra/props/student.webp",
+      "evidence": {
+        "courtyard": {
+          "hit": [10, 541, 230, 134],
+          "marker": [60, 551, 156, 105]
+        },
+        "threshold": {
+          "hit": [93, 693, 309, 154],
+          "marker": [144, 696, 228, 100]
+        }
+      },
+      "corridor_check": [422, 353, 138, 272],
+      "map_nodes": {
+        "courtyard": [47, 446, 192, 82],
+        "corridor": [337, 446, 192, 82],
+        "foyer": [185, 642, 206, 82]
+      }
+    }
+  }
+}

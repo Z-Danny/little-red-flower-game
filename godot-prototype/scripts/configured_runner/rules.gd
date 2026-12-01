@@ -4,6 +4,25 @@ extends RefCounted
 
 const DATA := "res://assets/configured_runner/levels/"
 const MISS_PENALTY_MS := 5000.0
+const FIRE_STAIRS_ID := "fire-stairs-practice"
+const FIRE_SHELTER_ID := "fire-shelter-practice"
+const FIRE_TRAINING_IDS := [FIRE_STAIRS_ID, FIRE_SHELTER_ID]
+const FIRE_STAIRS_CONTEXT := "楼上起火，已报 119，开门前已确认门把不烫。\n走廊和下行楼梯畅通，未见烟火。"
+const FIRE_SHELTER_CONTEXT := "浓烟已堵住走廊，室内暂无明火，窗外暂无烟火。"
+const FIRE_STAIRS_HINTS := {
+	"exit-flat": "拖动母子到安全走廊，随手关门。",
+	"use-stairs": "拖动母子到楼梯，沿楼梯向下。",
+	"reach-outside-assembly": "拖动母子到楼外安全处，远离楼体。",
+	"report-fire": "点击母亲，向 119 补报撤离情况。",
+}
+const FIRE_SHELTER_HINTS := {
+	"close-room-door": "点击房门，关严隔烟。",
+	"contact-fire-service": "点击手机，立即拨打 119 求救。",
+	"block-door-gaps": "把手边的湿毛巾拖到门底缝。",
+	"reinforce-seal": "",
+	"shelter-family": "把母子移到室内烟少的位置。",
+	"signal-rescue": "把手电拖给母亲，向窗外示意。",
+}
 
 var rules: Dictionary
 var skin: Dictionary
@@ -21,8 +40,66 @@ static func load_pack(level_id: String) -> Dictionary:
 		return {}
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if parsed is Dictionary and parsed.get("schemaVersion") == 1 and parsed.get("id") == level_id:
+		if level_id in FIRE_TRAINING_IDS:
+			_apply_fire_training(parsed["rules"])
 		return parsed
 	return {}
+
+static func _apply_fire_training(level: Dictionary) -> void:
+	var shelter: bool = level["id"] == FIRE_SHELTER_ID
+	var context := FIRE_SHELTER_CONTEXT if shelter else FIRE_STAIRS_CONTEXT
+	level["description"] = context
+	level["briefing"] = context
+	var risk: Dictionary = level["risk"]
+	risk["timeout"] = "fail"
+	var objective := "隔烟求救" if shelter else "撤离和情况补报"
+	risk["peakFeedback"] = "练习超时，未能在 %d 秒内完成%s。" % [int(risk["seconds"]), objective]
+	var hints := FIRE_SHELTER_HINTS if shelter else FIRE_STAIRS_HINTS
+	var steps: Array = level["interactions"]
+	for step: Dictionary in steps:
+		if hints.has(step["id"]):
+			step["hint"] = hints[step["id"]]
+	if shelter:
+		_apply_fire_shelter_steps(steps)
+		level["completion"]["requires"].erase("seal-reinforced")
+		level["completion"]["summary"] = "浓烟封路时关门隔烟、尽快拨打 119 报清位置。保持联系，按指引等待救援。"
+	else:
+		for step: Dictionary in steps:
+			match step["id"]:
+				"reach-outside-assembly":
+					step["feedback"] = "已离开楼门和外墙，到达室外安全处。"
+				"report-fire":
+					step["feedback"] = "向 119 补报详细地址、已知火情与撤离位置，说明母子已到室外安全处。"
+		for goal: Dictionary in level["goals"]:
+			if goal["id"] == "fire-reported":
+				goal["label"] = "向 119 补报撤离情况"
+		for object: Dictionary in level["objects"]:
+			if object["id"] == "family":
+				object["label"] = "母子"
+				break
+		level["completion"]["title"] = "已沿楼梯撤离并补报情况"
+		level["completion"]["summary"] = "母子已沿可用楼梯撤到室外安全处，并向 119 补报撤离情况。"
+
+static func _apply_fire_shelter_steps(steps: Array) -> void:
+	var close_door: Dictionary
+	var call: Dictionary
+	for step: Dictionary in steps:
+		match step["id"]:
+			"close-room-door":
+				close_door = step
+			"contact-fire-service":
+				call = step
+				step["feedback"] = "119 已接通。红花小区 3 栋 5 层 502 室，母子 2 人。\n走廊被浓烟堵住。保持电话畅通。"
+			"shelter-family":
+				step["feedback"] = "移到室内少烟、远离发热门口的位置。窗外无烟火时，可在室内向外示意。"
+			"signal-rescue":
+				step["requires"].erase("seal-reinforced")
+				step["feedback"] = "窗外此刻无烟火。在室内用手电向外示意，保持联络，听从 119 指引。"
+			"early-signal":
+				step["feedback"] = "先关门、尽快拨打 119 并隔烟。到室内安全处后再用手电向窗外示意。"
+	# Keep calling available immediately, and prompt it before the optional props.
+	steps.erase(call)
+	steps.insert(steps.find(close_door) + 1, call)
 
 func _init(package: Dictionary) -> void:
 	pack = package
@@ -184,15 +261,17 @@ func _notice(text: String, ms: float) -> void:
 func notice_text() -> String:
 	return run["notice"].get("text", "")
 
-func hint_text() -> String:
+func hint_text(show_question := false) -> String:
 	if not input_free():
 		return ""
 	var card := active_conversation()
 	if not card.is_empty():
 		return card["reference"] + " " + card["prompt"]
 	for rule: Dictionary in rules["interactions"]:
-		if rule["outcome"] == "correct" and not has_all(run["resolved"], rule["grants"]):
+		if rule["outcome"] == "correct" and rule.get("hint", null) != "" and not has_all(run["resolved"], rule["grants"]):
 			if rule_for(rule["source"], rule["mode"], rule.get("target", "")).get("id") == rule["id"]:
+				if show_question and rule.has("question"):
+					return rule["question"]
 				return rule.get("hint", "观察%s，试着%s。" % [object_label(rule["source"]), "点击它" if rule["mode"] == "tap" else "把它移到合适的位置"])
 	return ""
 
@@ -245,7 +324,7 @@ func interact(source: String, mode: String, target: String = "", choice: String 
 		return
 	var spec: Dictionary = rules.get("inventory", {})
 	if spec.get("items", []).has(source) and run["inventory"].size() >= spec["capacity"]:
-		_notice("背包已满，最多放 %d 件。点背包取出物品后再装。" % int(spec["capacity"]), 2800)
+		_notice("背包已满（%d 件），先取出一件。" % int(spec["capacity"]), 2800)
 		return
 	var rule := rule_for(source, mode, target, choice)
 	if rule.is_empty() and (not choice.is_empty() or not active_conversation().is_empty()):
@@ -265,7 +344,7 @@ func interact(source: String, mode: String, target: String = "", choice: String 
 		return
 	run["action"] = action
 	if rule.is_empty():
-		_notice(objects[source].get("missFeedback", "未放入可用目标区域，物品已回原位。请重新选中，再移到目标框内。") if mode == "drop" else "这里暂时不能操作。", 2800)
+		_notice(objects[source].get("missFeedback", "物品已回原位，请移到放置区。") if mode == "drop" else "这里暂时不能操作。", 2800)
 		return
 	var danger: bool = rule["outcome"] == "danger"
 	if danger:
@@ -280,8 +359,6 @@ func interact(source: String, mode: String, target: String = "", choice: String 
 	run["notice"] = {}
 	if rule["outcome"] != "correct" and rule.has("feedback"):
 		_notice(rule["feedback"], 2300)
-	elif rule["outcome"] == "correct" and rules["kind"] == "prevention" and rules["risk"].get("timeout") == "fail":
-		_notice("已选中%s，正在收纳…" % object_label(source), action["duration"])
 
 func inventory_event(depart: bool, source: String = "") -> void:
 	var spec: Dictionary = rules.get("inventory", {})
@@ -300,7 +377,7 @@ func inventory_event(depart: bool, source: String = "") -> void:
 				for goal: String in rule["grants"]:
 					run["resolved"].erase(goal)
 					run["resolvedAt"].erase(goal)
-		_notice("已取出，放回原处，可以重新选择。", 2400)
+		run["notice"] = {}
 		return
 	if inventory.size() != int(spec["capacity"]):
 		_notice("请先装满 %d 件物品，再检查出发。" % int(spec["capacity"]), 2600)
@@ -358,7 +435,7 @@ func tick(delta_ms: float, paused: bool = false) -> void:
 		return
 	var action: Dictionary = run["action"]
 	if _timed_out(run["elapsed"]):
-		if not _final_action(action):
+		if rules["id"] in FIRE_TRAINING_IDS or not _final_action(action):
 			_fail_timeout()
 			return
 		run["elapsed"] = _deadline()
@@ -418,12 +495,6 @@ func _commit_action(action: Dictionary, elapsed_mode: bool) -> bool:
 		run["risk"] = 0.0 if elapsed_mode else clampf(run["risk"] + float(rule.get("riskDelta", -8)), 0, 100)
 		if rule.has("feedback"):
 			_notice(rule["feedback"], 4000)
-		elif rules["kind"] == "prevention" and rules["risk"].get("timeout") == "fail":
-			_notice("已收好：" + object_label(rule["source"]), 2000)
-		elif rule["mode"] == "drop":
-			_notice("已放置：" + object_label(rule["source"]), 2000)
-	if item:
-		var count: int = run["inventory"].size()
-		_notice("已装入%s（%d/%d）。%s" % [object_label(action["source"]), count, int(spec["capacity"]),
-			"点背包检查，再决定出发。" if count == int(spec["capacity"]) else "点背包可查看或取出。"], 3000)
+	if item and run["inventory"].size() == int(spec["capacity"]):
+		_notice("检查背包，再决定是否出发。", 3000)
 	return false

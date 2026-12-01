@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "levels": {
+    "food-school-lunch-check-v1": {
+      "mode": "dialogue",
+      "background": "res://assets/safety_choices/pork-dumplings.webp",
+      "summary": "猪肉馅要煮透再吃。没煮透可能引起肚子痛、腹泻。吃到含有活幼虫的猪肉，还可能感染猪带绦虫。",
+      "sources": [
+        "https://www.chinacdc.cn/jkyj/tfggws/jswj1_14714/202603/t20260303_315260.html",
+        "https://www.chinacdc.cn/jkyj/jscb/qtzyjscb/syxjscb/202410/t20241025_302057.html"
+      ],
+      "stages": [
+        {
+          "title": "刚浮起来",
+          "speaker": "left",
+          "speaker_name": "小宇",
+          "instruction": "爸爸，饺子浮起来了，可以捞了吗？",
+          "note": "猪肉馅饺子刚浮起，肉馅还没确认煮熟。",
+          "reply_speaker": "right",
+          "reply_name": "爸爸",
+          "controls": [
+            {
+              "id": "ServeEarly",
+              "kind": "reject",
+              "label": "已经浮起来了，现在就捞",
+              "feedback": "饺子浮起来，肉馅还可能没熟。吃了没煮透的猪肉馅，可能会肚子痛、拉肚子。"
+            },
+            {
+              "id": "CookLonger",
+              "kind": "advance",
+              "label": "请爸爸继续煮",
+              "feedback": "我再煮一会儿，等肉馅里面也熟透。"
+            }
+          ]
+        },
+        {
+          "title": "检查肉馅",
+          "speaker": "left",
+          "speaker_name": "小宇",
+          "instruction": "又煮了一会儿，怎么知道肉馅熟透了？",
+          "note": "爸爸有一支食物温度计。",
+          "reply_speaker": "right",
+          "reply_name": "爸爸",
+          "controls": [
+            {
+              "id": "CheckFilling",
+              "kind": "advance",
+              "label": "请爸爸测肉馅中心的温度",
+              "feedback": "肉馅里如果有猪带绦虫的幼虫，煮透能杀死它。我来测测中心温度。"
+            },
+            {
+              "id": "TasteEarly",
+              "kind": "reject",
+              "label": "先尝一个看看熟没熟",
+              "feedback": "先别尝。猪肉馅没煮透，里面的细菌或寄生虫可能还活着。"
+            }
+          ]
+        },
+        {
+          "title": "可以起锅了",
+          "speaker": "right",
+          "speaker_name": "爸爸",
+          "instruction": "肉馅已经煮透了。帮我挑个盘子装饺子吧。",
+          "note": "爸爸测到肉馅中心达到 70°C，并继续加热保持至少 1 分钟。",
+          "reply_speaker": "right",
+          "reply_name": "爸爸",
+          "controls": [
+            {
+              "id": "UseRawTray",
+              "kind": "reject",
+              "label": "放回刚才装生饺子的托盘",
+              "feedback": "托盘碰过生饺子，要洗干净才能装熟食。"
+            },
+            {
+              "id": "UseCleanPlate",
+              "kind": "advance",
+              "label": "放进旁边的干净盘子",
+              "feedback": "饺子装好了。等凉一点就能吃了。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

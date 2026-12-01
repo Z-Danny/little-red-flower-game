@@ -7,8 +7,6 @@ const MASCOT = preload("res://assets/hunt_runner/shared/ui/failure-mascot.webp")
 
 signal resumed
 signal restarted
-signal sound_toggled
-signal music_toggled
 signal back_requested
 
 var _card: TextureRect
@@ -16,41 +14,56 @@ var _mascot: TextureRect
 var _title: Label
 var _body: Label
 var _resume: Button
-var _sound: Button
-var _music: Button
 var _restart: Button
 var _back: Button
 var _mode := ""
-var _backdrop_press := false
 
 func build() -> void:
 	name = "Modal"
 	color = Color("10231bbb")
 	mouse_filter = MOUSE_FILTER_STOP
 	_card = _image(PANEL_ART)
+	_card.name = "Card"
+	_card.set_meta(&"page_layout_selectable", true)
 	_card.mouse_filter = MOUSE_FILTER_STOP
 	_mascot = _image(MASCOT)
+	_mascot.name = "Mascot"
+	_mascot.set_meta(&"page_layout_selectable", true)
 	_title = _label(29, Color("fff2c7"))
+	_title.name = "Title"
+	_title.set_meta(&"page_layout_selectable", true)
+	_title.set_meta(&"page_layout_dynamic_text", true)
 	_body = _label(23, Color("304e40"))
+	_body.name = "Copy"
+	_body.set_meta(&"page_layout_selectable", true)
+	_body.set_meta(&"page_layout_dynamic_text", true)
 	_resume = _button("Resume", "继续挑战", resumed, true)
-	_sound = _button("Sound", "声音：开", sound_toggled)
-	_music = _button("Music", "音乐：开", music_toggled)
-	_restart = _button("Restart", "重新开始", restarted)
+	_restart = _button("Restart", "重新开始", restarted, true)
 	_back = _button("Back", "返回地图", back_requested)
 	resized.connect(_layout)
 	hide()
 
-func show_pause(note: String, muted: bool, music: bool) -> void:
-	_backdrop_press = false
-	_mode = "pause"
-	_title.text = "游戏暂停"
+func show_pause() -> void:
+	var dialog := preload("res://scripts/pause_dialog.gd").install(self, resumed.emit, restarted.emit)
+	dialog.show()
+	dialog.visibility_changed.connect(dialog.get_parent().queue_free, CONNECT_ONE_SHOT)
+
+func show_notice(title: String, note: String, retry: bool = false) -> void:
+	_mode = "retry" if retry else "notice"
+	_title.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_title.text = title
 	_body.text = note
-	_body.add_theme_font_size_override("font_size", 19)
-	update_sound(muted, music)
-	_set_actions(true, true)
+	_body.add_theme_font_size_override("font_size", 22)
+	_resume.text = "继续阅读"
+	_set_actions(not retry, retry)
+	_restart.visible = retry
 	show()
 	_layout()
-	_resume.grab_focus()
+	_layout.call_deferred()
+	if retry:
+		_restart.grab_focus()
+	else:
+		_resume.grab_focus()
 
 func show_failure(title: String, found: int, count: int) -> void:
 	_mode = "failure"
@@ -69,28 +82,11 @@ func show_error(body: String) -> void:
 	_layout()
 	_back.grab_focus()
 
-func update_sound(muted: bool, music: bool) -> void:
-	_sound.text = "声音：关" if muted else "声音：开"
-	_music.text = "音乐：开" if music else "音乐：关"
-	_music.disabled = muted
-
 func _set_actions(paused: bool, can_exit: bool) -> void:
 	_resume.visible = paused
-	_sound.visible = paused
-	_music.visible = paused
 	_restart.visible = paused
 	_back.visible = can_exit
 	_mascot.visible = _mode == "failure"
-
-func _gui_input(event: InputEvent) -> void:
-	if _mode != "pause" or not event is InputEventMouseButton or event.button_index != MOUSE_BUTTON_LEFT:
-		return
-	if event.pressed:
-		_backdrop_press = true
-	elif _backdrop_press:
-		_backdrop_press = false
-		resumed.emit()
-	accept_event()
 
 func _layout() -> void:
 	if _card == null:
@@ -101,13 +97,13 @@ func _layout() -> void:
 	_place(_card, frame, Rect2(0.0, 0.0, 1.0, 1.0))
 	_place(_title, frame, Rect2(0.20, 0.030, 0.60, 0.18))
 	match _mode:
-		"pause":
-			_place(_body, frame, Rect2(0.11, 0.24, 0.78, 0.36))
-			_place(_resume, frame, Rect2(0.18, 0.61, 0.64, 0.14))
-			_place(_sound, frame, Rect2(0.12, 0.76, 0.36, 0.095))
-			_place(_music, frame, Rect2(0.52, 0.76, 0.36, 0.095))
-			_place(_restart, frame, Rect2(0.12, 0.86, 0.36, 0.095))
-			_place(_back, frame, Rect2(0.52, 0.86, 0.36, 0.095))
+		"notice":
+			_place(_body, frame, Rect2(0.12, 0.29, 0.76, 0.35))
+			_place(_resume, frame, Rect2(0.18, 0.68, 0.64, 0.168))
+		"retry":
+			_place(_body, frame, Rect2(0.12, 0.27, 0.76, 0.24))
+			_place(_restart, frame, Rect2(0.18, 0.54, 0.64, 0.168))
+			_place(_back, frame, Rect2(0.29, 0.73, 0.42, 0.13))
 		"failure":
 			_place(_body, frame, Rect2(0.12, 0.43, 0.76, 0.37))
 			_place(_mascot, frame, Rect2(0.35, 0.19, 0.30, 0.26))
@@ -135,18 +131,22 @@ func _label(font_size: int, ink: Color) -> Label:
 	add_child(label)
 	return label
 
-func _button(id: String, text: String, destination: Signal, primary := false) -> Button:
+func _button(id: String, text: String, destination: Signal, painted := false) -> Button:
 	var button := Button.new()
 	button.name = id
+	button.set_meta(&"page_layout_selectable", true)
 	button.text = text
 	button.add_theme_font_size_override("font_size", 21)
-	if primary:
+	if painted:
 		var style := StyleBoxTexture.new()
 		style.texture = BUTTON_ART
 		button.add_theme_stylebox_override("normal", style)
 		var hover := style.duplicate() as StyleBoxTexture
 		hover.modulate_color = Color("fff0be")
 		button.add_theme_stylebox_override("hover", hover)
+		var pressed := style.duplicate() as StyleBoxTexture
+		pressed.modulate_color = Color("e5c78d")
+		button.add_theme_stylebox_override("pressed", pressed)
 	button.pressed.connect(func() -> void: destination.emit())
 	add_child(button)
 	return button

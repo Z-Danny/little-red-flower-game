@@ -75,9 +75,10 @@
     "sourceSha256": "3d62dcd234bf0a329efb40da6263f76a9f34d3538839c374669d2dd4bf2c614e"
   },
   "journey-music.mp3": {
-    "godotSha256": "d2152a382a66e727fbd2789fd62479343a3ff8277ce998ae6e1801ddb98da6c5",
-    "source": "public/audio/journey-v1/busy-rescue-loop.mp3",
-    "sourceSha256": "d2152a382a66e727fbd2789fd62479343a3ff8277ce998ae6e1801ddb98da6c5"
+    "godotSha256": "ac324eec2ec51fbe2754e754d3e5dac7af66f84c3f99ad386cbcbd67467e9a03",
+    "license": "https://opentracks.com/help/articles/license-usage/ 游戏BGM可商用，署名非强制，禁止将音频本身作为素材再配布",
+    "selected": "2026-11-30 Denny 选定，替换 busy-rescue-v1",
+    "source": "OpenTracks「Happy Go Whistle!」by のる，Track 2 循环版 https://opentracks.com/bgm/detail/22045/track/2"
   },
   "level-introductions.json": {
     "godotSha256": "91ed504af73a505b20e8ebd9c01d278f51173365d15211593a45a6b2b2103756",

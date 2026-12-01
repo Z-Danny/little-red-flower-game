@@ -2,20 +2,19 @@
 
 [ext_resource type="Script" path="res://scripts/archipelago.gd" id="1"]
 [ext_resource type="Theme" path="res://theme/storybook.tres" id="14"]
-[ext_resource type="Texture2D" path="res://assets/ui/sky.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/archipelago-sky-realistic.webp" id="2"]
 [ext_resource type="Script" path="res://scripts/island_info.gd" id="3"]
-[ext_resource type="Texture2D" path="res://assets/home_menu/island-selection-title.webp" id="4"]
+[ext_resource type="FontFile" path="res://assets/map_ui/zcool-island-heading.woff2" id="4"]
 [ext_resource type="Texture2D" path="res://assets/ui/island-campus.webp" id="5"]
 [ext_resource type="Texture2D" path="res://assets/ui/island-home.webp" id="6"]
 [ext_resource type="Texture2D" path="res://assets/ui/island-traffic.webp" id="7"]
-[ext_resource type="Texture2D" path="res://assets/ui/island-water.webp" id="8"]
 [ext_resource type="Texture2D" path="res://assets/ui/island-network.webp" id="9"]
 [ext_resource type="Texture2D" path="res://assets/ui/island-emergency.webp" id="10"]
 [ext_resource type="Texture2D" path="res://assets/ui/island-social.webp" id="11"]
 [ext_resource type="Texture2D" path="res://assets/ui/island-food.webp" id="12"]
 [ext_resource type="Texture2D" path="res://assets/ui/island-outdoor.webp" id="13"]
 [ext_resource type="PackedScene" path="res://scenes/island_card.tscn" id="15"]
-[ext_resource type="Texture2D" path="res://assets/map_ui/map_corner_home.webp" id="16"]
+[ext_resource type="Texture2D" path="res://assets/map_ui/archipelago-curved-back.webp" id="16"]
 [ext_resource type="Texture2D" path="res://assets/map_ui/map_corner_focus.svg" id="17"]
 
 [sub_resource type="Resource" id="Campus"]
@@ -36,16 +35,10 @@ island_id = &"traffic"
 title = "交通安全"
 art = ExtResource("7")
 
-[sub_resource type="Resource" id="Water"]
-script = ExtResource("3")
-island_id = &"water"
-title = "防溺水安全"
-art = ExtResource("8")
-
 [sub_resource type="Resource" id="Network"]
 script = ExtResource("3")
 island_id = &"network"
-title = "网络安全"
+title = "网络反诈"
 art = ExtResource("9")
 
 [sub_resource type="Resource" id="Emergency"]
@@ -72,6 +65,14 @@ island_id = &"outdoor"
 title = "文旅户外安全"
 art = ExtResource("13")
 
+[sub_resource type="Gradient" id="CloudGradient"]
+offsets = PackedFloat32Array(0, 0.23, 0.64, 0.88, 1)
+colors = PackedColorArray(0.91, 0.96, 1, 0, 0.91, 0.96, 1, 0.60, 0.91, 0.96, 1, 0.44, 0.91, 0.96, 1, 0.67, 0.91, 0.96, 1, 0.1)
+
+[sub_resource type="Curve" id="CloudTaper"]
+_data = [Vector2(0, 0), 0.0, 3.5, 0, 0, Vector2(0.28, 1), 0.0, 0.0, 0, 0, Vector2(0.72, 0.7), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.0, 0.0, 0, 0]
+point_count = 4
+
 [node name="Archipelago" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -81,7 +82,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("14")
 script = ExtResource("1")
-islands = Array[Resource]([SubResource("Campus"), SubResource("House"), SubResource("Traffic"), SubResource("Water"), SubResource("Network"), SubResource("Emergency"), SubResource("Social"), SubResource("Food"), SubResource("Outdoor")])
+islands = Array[Resource]([SubResource("Campus"), SubResource("House"), SubResource("Traffic"), SubResource("Network"), SubResource("Emergency"), SubResource("Social"), SubResource("Food"), SubResource("Outdoor")])
 
 [node name="Sky" type="TextureRect" parent="."]
 layout_mode = 1
@@ -105,33 +106,48 @@ mouse_default_cursor_shape = 6
 [node name="SelectedIsland" parent="Carousel" instance=ExtResource("15")]
 unique_name_in_owner = true
 
-[node name="Back" type="TextureButton" parent="." groups=["wechat_below_capsule"]]
+[node name="Back" type="TextureButton" parent="." groups=["wechat_top"]]
 unique_name_in_owner = true
-layout_mode = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -92.0
-offset_top = 35.0
-offset_right = -20.0
-offset_bottom = 107.0
+layout_mode = 0
+offset_left = 20.0
+offset_top = 113.0
+offset_right = 92.0
+offset_bottom = 185.0
 mouse_default_cursor_shape = 2
-tooltip_text = "返回游戏首页"
-accessibility_name = "返回游戏首页"
+tooltip_text = "返回上一级"
+accessibility_name = "返回上一级"
 texture_normal = ExtResource("16")
 texture_focused = ExtResource("17")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Title" type="TextureRect" parent="." groups=["wechat_left_of_capsule"]]
+[node name="Title" type="Label" parent="." groups=["wechat_below_capsule"]]
 layout_mode = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -422.0
-offset_top = 32.0
-offset_right = -102.0
-offset_bottom = 110.0
-texture = ExtResource("4")
-expand_mode = 1
-stretch_mode = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -170.0
+offset_top = 113.0
+offset_right = 170.0
+offset_bottom = 172.0
 mouse_filter = 2
-accessibility_name = "选择你的下一站"
+theme_override_colors/font_color = Color(1, 0.969, 0.894, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.085, 0.23, 0.38, 0.44)
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 45
+text = "你想去哪座岛？"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloudLine" type="Line2D" parent="Title"]
+position = Vector2(158, 60)
+points = PackedVector2Array(0, 7, 4, 4.4, 9, 3.7, 14, 5.1, 19, 5.6, 23.2, 4, 24.5, 1, 23.2, -1.1, 20.7, -2, 18.8, -1, 18.8, 0.5, 20.5, 0.9)
+width = 2.7
+width_curve = SubResource("CloudTaper")
+gradient = SubResource("CloudGradient")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true

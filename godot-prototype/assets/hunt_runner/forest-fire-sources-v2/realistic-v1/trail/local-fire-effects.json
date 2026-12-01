@@ -1,0 +1,103 @@
+{
+  "localFireMask": "res://assets/hunt_runner/forest-fire-sources-v2/realistic-v1/trail/local-fire-mask.png",
+  "localFireSources": [
+    {
+      "kind": "flame",
+      "target": "trail_candle",
+      "x": 226,
+      "y": 362,
+      "w": 49,
+      "h": 57,
+      "anchor": [
+        0.5,
+        0.85
+      ],
+      "strength": 0.93,
+      "drift": -0.2
+    },
+    {
+      "kind": "gas",
+      "target": "trail_burner",
+      "x": 676,
+      "y": 401,
+      "w": 100,
+      "h": 44,
+      "anchor": [
+        0.5,
+        0.81
+      ],
+      "strength": 0.85,
+      "drift": 0
+    },
+    {
+      "kind": "smoke",
+      "target": "trail_mosquito_coil",
+      "x": 531,
+      "y": 594,
+      "w": 130,
+      "h": 183,
+      "anchor": [
+        0.46,
+        0.91
+      ],
+      "strength": 0.69,
+      "drift": 0.52
+    },
+    {
+      "kind": "flame",
+      "target": "trail_burning_leaves",
+      "x": 135,
+      "y": 965,
+      "w": 205,
+      "h": 184,
+      "anchor": [
+        0.53,
+        0.85
+      ],
+      "strength": 0.87,
+      "drift": 0.28
+    },
+    {
+      "kind": "sparks",
+      "target": "trail_burning_leaves",
+      "x": 132,
+      "y": 890,
+      "w": 239,
+      "h": 234,
+      "anchor": [
+        0.52,
+        0.89
+      ],
+      "strength": 0.88,
+      "drift": 0.28
+    },
+    {
+      "kind": "smoke",
+      "target": "trail_hot_ash",
+      "x": 673,
+      "y": 773,
+      "w": 172,
+      "h": 222,
+      "anchor": [
+        0.48,
+        0.93
+      ],
+      "strength": 0.72,
+      "drift": 0.47
+    },
+    {
+      "kind": "ember",
+      "target": "trail_hot_ash",
+      "x": 687,
+      "y": 949,
+      "w": 135,
+      "h": 42,
+      "anchor": [
+        0.5,
+        0.6
+      ],
+      "strength": 0.84,
+      "drift": 0
+    }
+  ]
+}

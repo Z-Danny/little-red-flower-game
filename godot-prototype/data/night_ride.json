@@ -1,0 +1,553 @@
+{
+  "stages": [
+    "上车",
+    "安排座位",
+    "弟弟的安全座椅",
+    "小禾系带",
+    "收好行李",
+    "车窗边",
+    "掉落的玩具",
+    "车停稳了",
+    "下车前",
+    "到家"
+  ],
+  "actions": [
+    {
+      "ch": 1,
+      "item": "小禾",
+      "art": "girl",
+      "start": [
+        490,
+        675
+      ],
+      "end": [
+        433,
+        468
+      ],
+      "target": "右后门",
+      "instruction": "带小禾从靠人行道的一边上车。",
+      "error": "左边有车！把孩子带回路边，再去右后门。",
+      "kind": "drag",
+      "sound": "door"
+    },
+    {
+      "ch": 1,
+      "item": "弟弟",
+      "art": "boy",
+      "start": [
+        504,
+        493
+      ],
+      "end": [
+        425,
+        458
+      ],
+      "target": "右后门",
+      "instruction": "带弟弟从靠人行道的一边上车。",
+      "error": "左边有车！把孩子带回路边，再去右后门。",
+      "kind": "drag",
+      "sound": "door"
+    },
+    {
+      "ch": 2,
+      "item": "安全座椅",
+      "art": "seat",
+      "start": [
+        285,
+        735
+      ],
+      "end": [
+        150,
+        562
+      ],
+      "target": "左后座",
+      "instruction": "把安全座椅安置在左后座。",
+      "error": "妈妈摇摇头。孩子坐后排，用适合自己的座椅。",
+      "kind": "drag",
+      "sound": "putback"
+    },
+    {
+      "ch": 2,
+      "item": "增高垫",
+      "art": "booster",
+      "start": [
+        285,
+        735
+      ],
+      "end": [
+        418,
+        574
+      ],
+      "target": "右后座",
+      "instruction": "把增高垫安置在右后座。",
+      "error": "妈妈摇摇头。孩子坐后排，用适合自己的座椅。",
+      "kind": "drag",
+      "sound": "putback"
+    },
+    {
+      "ch": 2,
+      "item": "弟弟",
+      "art": "boy",
+      "start": [
+        285,
+        735
+      ],
+      "end": [
+        150,
+        510
+      ],
+      "target": "安全座椅",
+      "instruction": "把弟弟安置在安全座椅。",
+      "error": "妈妈摇摇头。孩子坐后排，用适合自己的座椅。",
+      "kind": "drag",
+      "sound": "putback"
+    },
+    {
+      "ch": 2,
+      "item": "小禾",
+      "art": "girl",
+      "start": [
+        285,
+        735
+      ],
+      "end": [
+        418,
+        510
+      ],
+      "target": "增高垫",
+      "instruction": "把小禾安置在增高垫。",
+      "error": "妈妈摇摇头。孩子坐后排，用适合自己的座椅。",
+      "kind": "drag",
+      "sound": "putback"
+    },
+    {
+      "ch": 3,
+      "item": "左肩带",
+      "art": "strap",
+      "start": [
+        138,
+        365.43
+      ],
+      "end": [
+        236,
+        377.78
+      ],
+      "target": "左肩",
+      "instruction": "把左肩带拉到左肩。",
+      "error": "带子要贴肩，卡舌插到底。胸扣与腋下齐平。",
+      "kind": "drag",
+      "sound": "webbing"
+    },
+    {
+      "ch": 3,
+      "item": "右肩带",
+      "art": "strap",
+      "start": [
+        441,
+        365.43
+      ],
+      "end": [
+        338,
+        377.78
+      ],
+      "target": "右肩",
+      "instruction": "把右肩带拉到右肩。",
+      "error": "带子要贴肩，卡舌插到底。胸扣与腋下齐平。",
+      "kind": "drag",
+      "sound": "webbing"
+    },
+    {
+      "ch": 3,
+      "item": "左卡舌",
+      "art": "tongue",
+      "start": [
+        247,
+        439.51
+      ],
+      "end": [
+        287,
+        532.1
+      ],
+      "target": "中间卡扣",
+      "instruction": "把左卡舌拉到中间卡扣。",
+      "error": "带子要贴肩，卡舌插到底。胸扣与腋下齐平。",
+      "kind": "drag",
+      "sound": "ride-click"
+    },
+    {
+      "ch": 3,
+      "item": "右卡舌",
+      "art": "tongue",
+      "start": [
+        329,
+        439.51
+      ],
+      "end": [
+        287,
+        532.1
+      ],
+      "target": "中间卡扣",
+      "instruction": "把右卡舌拉到中间卡扣。",
+      "error": "带子要贴肩，卡舌插到底。胸扣与腋下齐平。",
+      "kind": "drag",
+      "sound": "ride-click"
+    },
+    {
+      "ch": 3,
+      "item": "调节带",
+      "art": "strap",
+      "start": [
+        287,
+        562.96
+      ],
+      "end": [
+        287,
+        701.23
+      ],
+      "target": "向下收紧",
+      "instruction": "向下拉调节带，让肩带贴身。",
+      "error": "还松着，肩带能捏起一截。向下把调节带拉紧。",
+      "kind": "drag",
+      "sound": "tighten"
+    },
+    {
+      "ch": 3,
+      "item": "肩带",
+      "art": "strap",
+      "start": [
+        241,
+        396.3
+      ],
+      "end": [
+        241,
+        396.3
+      ],
+      "target": "捏住检查",
+      "instruction": "在肩头捏住织带一秒，检查能否捏起多余的带子。",
+      "error": "手松得太快了。捏住肩带，检查能否捏起多余织带。",
+      "kind": "hold",
+      "sound": "webbing"
+    },
+    {
+      "ch": 3,
+      "item": "胸扣",
+      "art": "strap",
+      "start": [
+        287,
+        495.06
+      ],
+      "end": [
+        287,
+        427.16
+      ],
+      "target": "腋下高度",
+      "instruction": "这把座椅带胸扣，把它推到腋下高度。",
+      "error": "胸扣太低了，把它往上推到弟弟的腋下高度。",
+      "kind": "drag",
+      "sound": "ride-click"
+    },
+    {
+      "ch": 4,
+      "item": "肩带",
+      "art": "strap",
+      "start": [
+        122,
+        328.4
+      ],
+      "end": [
+        236,
+        371.6
+      ],
+      "target": "肩中部",
+      "instruction": "把肩带拉到肩中部。",
+      "error": "避开脖子和腋下，让织带过肩中部。",
+      "kind": "drag",
+      "sound": "webbing"
+    },
+    {
+      "ch": 4,
+      "item": "腰带",
+      "art": "strap",
+      "start": [
+        318,
+        435.8
+      ],
+      "end": [
+        305,
+        513.58
+      ],
+      "target": "胯骨",
+      "instruction": "把腰带拉到胯骨。",
+      "error": "太高了，腰带要压在胯骨上。",
+      "kind": "drag",
+      "sound": "webbing"
+    },
+    {
+      "ch": 4,
+      "item": "卡舌",
+      "art": "tongue",
+      "start": [
+        324,
+        509.88
+      ],
+      "end": [
+        374,
+        544.44
+      ],
+      "target": "卡扣",
+      "instruction": "把卡舌拉到卡扣。",
+      "error": "卡舌对准插槽，再推到底。",
+      "kind": "drag",
+      "sound": "ride-click"
+    },
+    {
+      "ch": 4,
+      "item": "织带",
+      "art": "strap",
+      "start": [
+        296,
+        455.56
+      ],
+      "end": [
+        178,
+        341.98
+      ],
+      "target": "快速外拉",
+      "instruction": "朝外快速拉一下，看看织带是否锁住。",
+      "error": "沿织带方向快速拉一下。",
+      "kind": "pull",
+      "sound": "tighten"
+    },
+    {
+      "ch": 5,
+      "item": "保温杯",
+      "art": "cup",
+      "start": [
+        278,
+        332
+      ],
+      "end": [
+        290,
+        743
+      ],
+      "target": "行李厢收纳网",
+      "instruction": "把保温杯放进行李厢的收纳网。",
+      "error": "急刹时物品会向前冲，收进固定的网兜。",
+      "kind": "drag",
+      "sound": "putback"
+    },
+    {
+      "ch": 5,
+      "item": "平板",
+      "art": "tablet",
+      "start": [
+        410,
+        636
+      ],
+      "end": [
+        290,
+        743
+      ],
+      "target": "行李厢收纳网",
+      "instruction": "把平板放进行李厢的收纳网。",
+      "error": "急刹时物品会向前冲，收进固定的网兜。",
+      "kind": "drag",
+      "sound": "putback"
+    },
+    {
+      "ch": 5,
+      "item": "书包",
+      "art": "bag",
+      "start": [
+        140,
+        648
+      ],
+      "end": [
+        290,
+        743
+      ],
+      "target": "行李厢收纳网",
+      "instruction": "把书包放进行李厢的收纳网。",
+      "error": "急刹时物品会向前冲，收进固定的网兜。",
+      "kind": "drag",
+      "sound": "putback"
+    },
+    {
+      "ch": 6,
+      "item": "弟弟的手",
+      "art": "hand",
+      "start": [
+        82,
+        377
+      ],
+      "end": [
+        158,
+        550
+      ],
+      "target": "车厢内",
+      "instruction": "弟弟想摸窗外的树叶，把手带回车里。",
+      "error": "先把手收回车内，再锁车窗。",
+      "kind": "drag",
+      "sound": "pickup"
+    },
+    {
+      "ch": 6,
+      "item": "车窗锁",
+      "art": "switch",
+      "start": [
+        477,
+        482
+      ],
+      "end": [
+        477,
+        482
+      ],
+      "target": "锁窗",
+      "instruction": "手收回来了。点车窗锁，妈妈锁住升降开关。",
+      "error": "点右侧的车窗开关。",
+      "kind": "tap",
+      "sound": "lock"
+    },
+    {
+      "ch": 7,
+      "item": "卡扣",
+      "art": "buckle",
+      "start": [
+        152,
+        580
+      ],
+      "end": [
+        152,
+        580
+      ],
+      "target": "护住卡扣",
+      "instruction": "玩具掉了！按住弟弟的卡扣一秒，等停车再捡。",
+      "error": "一松手，弟弟就去解带子。车还在走，再护一会儿。",
+      "kind": "hold",
+      "sound": "ride-click"
+    },
+    {
+      "ch": 8,
+      "item": "解锁键",
+      "art": "buckle",
+      "start": [
+        410,
+        573
+      ],
+      "end": [
+        410,
+        573
+      ],
+      "target": "解开",
+      "instruction": "看挡位，等车停稳后再解开安全带。",
+      "error": "妈妈说：“车还没停稳，再等一等。”",
+      "kind": "park",
+      "sound": "ride-click"
+    },
+    {
+      "ch": 9,
+      "item": "左手",
+      "art": "hand",
+      "start": [
+        290,
+        611
+      ],
+      "end": [
+        448,
+        529
+      ],
+      "target": "右门把手",
+      "instruction": "向右后门伸出离门较远的左手。",
+      "error": "这边靠车道。到人行道一侧，用离门远的手。",
+      "kind": "drag",
+      "sound": "pickup"
+    },
+    {
+      "ch": 9,
+      "item": "视线",
+      "art": "look",
+      "start": [
+        413,
+        422
+      ],
+      "end": [
+        154,
+        422
+      ],
+      "target": "后方",
+      "instruction": "手搭在把手上，向左横划，转头看后方。",
+      "error": "再转过去些，看看车后有没有人骑过来。",
+      "kind": "drag",
+      "sound": "scooter"
+    },
+    {
+      "ch": 9,
+      "item": "门把手",
+      "art": "handle",
+      "start": [
+        424,
+        532
+      ],
+      "end": [
+        510,
+        534
+      ],
+      "target": "轻开门",
+      "instruction": "等电动车过去，把门把手轻轻往外拉。",
+      "error": "电动车急刹！先关门，等它完全过去。",
+      "kind": "traffic",
+      "sound": "door"
+    },
+    {
+      "ch": 10,
+      "item": "小禾",
+      "art": "girl",
+      "start": [
+        393,
+        503
+      ],
+      "end": [
+        470,
+        687
+      ],
+      "target": "人行道",
+      "instruction": "从右后门下来，在人行道上站稳。",
+      "error": "车前车后都有盲区，沿右门走到人行道。",
+      "kind": "drag",
+      "sound": "door"
+    },
+    {
+      "ch": 10,
+      "item": "小禾的手",
+      "art": "hand",
+      "start": [
+        460,
+        658
+      ],
+      "end": [
+        366,
+        634
+      ],
+      "target": "妈妈的手",
+      "instruction": "牵住妈妈的手，和弟弟一起回家。",
+      "error": "妈妈在路边等你，牵手一起走。",
+      "kind": "drag",
+      "sound": "pickup"
+    }
+  ],
+  "sources": {
+    "乘车系带": "https://www.samr.gov.cn/zljds/zcfg/art/2023/art_18130867b0fd4e07a3d98c451497ea19.html",
+    "监护人配备座椅": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_54358c05e57642ab895176413f7cd4d7.html",
+    "上下车与车窗": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_92d27a3736be4585af2357930349374c.html",
+    "增高垫与带位": "https://ga.sz.gov.cn/gkmlpt/content/8/8176/post_8176558.html",
+    "儿童后排建议": "https://www.hengyang.gov.cn/amr/ywgz/xxgs/qxzh/20250708/i3743037.html",
+    "五点式肩带检查": "https://www.nhtsa.gov/car-seats-and-booster-seats/car-seat-installation-tips",
+    "物品固定": "https://dmv.colorado.gov/sites/default/files/documents/DR_2337_Jan2025.pdf",
+    "远端手开门": "https://gaj.beijing.gov.cn/xxfb/jwbd/202109/t20210913_2491710.html"
+  },
+  "reminder": "孩子坐后排，按身高体重选座椅。肩带过肩、腰带贴胯，停车后看清后方再开门。",
+  "audio_credits": {
+    "车厢、夜街、车门、织带、收紧、升窗、锁窗、刹车、电动车与铃声": "本关本地合成，CC0 1.0；无外部采样。",
+    "卡扣、正误提示、取放、结算": "复用工程 assets/journey_sfx 原音效，沿用项目授权。"
+  }
+}

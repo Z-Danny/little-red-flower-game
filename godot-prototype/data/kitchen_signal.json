@@ -1,0 +1,96 @@
+{
+  "intro": {
+    "video": "res://assets/kitchen_signal/opening.ogv",
+    "poster": "res://assets/kitchen_signal/opening-poster.webp",
+    "title": "午饭前的厨房",
+    "synopsis": "中午，妈妈准备做鸡肉、切苹果。帮她看看接下来的动作，危险就举红叉，安全就快举绿勾。",
+    "autoplay": true,
+    "captions": [
+      {
+        "at": 0,
+        "text": "中午，妈妈准备做鸡肉，再切个苹果。"
+      },
+      {
+        "at": 2.8,
+        "text": "帮妈妈看看，接下来的动作安全吗？"
+      },
+      {
+        "at": 5.2,
+        "text": "危险就举红叉，安全就快举绿勾。"
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "title": "水槽边",
+      "line": "用流动的水冲洗苹果。",
+      "safe": true,
+      "seconds": 4.5,
+      "action_seconds": 0.94,
+      "lesson": "苹果用流动的清水冲洗。"
+    },
+    {
+      "title": "水槽边",
+      "line": "把生鸡肉拿到水龙头下冲。",
+      "safe": false,
+      "seconds": 4.2,
+      "action_seconds": 0.64,
+      "lesson": "生鸡肉不用冲，水花可能把细菌溅到台面。"
+    },
+    {
+      "title": "切苹果",
+      "line": "切完生鸡肉，刀板没洗就要切苹果。",
+      "safe": false,
+      "seconds": 4.2,
+      "action_seconds": 0.70,
+      "lesson": "吃下沾了细菌的苹果，可能肚子痛。洗手，换干净刀板。"
+    },
+    {
+      "title": "鸡肉快熟了",
+      "line": "拿食品温度计测鸡肉中心。",
+      "safe": true,
+      "seconds": 4.0,
+      "action_seconds": 1.12,
+      "lesson": "让大人测鸡肉最厚处，确认达到 74°C。"
+    },
+    {
+      "title": "起锅前",
+      "line": "鸡肉中心才 62°C，就要上桌。",
+      "safe": false,
+      "seconds": 3.8,
+      "action_seconds": 1.20,
+      "lesson": "继续加热，中心达到 74°C 再上桌。"
+    },
+    {
+      "title": "装盘上桌",
+      "line": "熟鸡肉装回没洗的生肉盘。",
+      "safe": false,
+      "seconds": 3.6,
+      "action_seconds": 0.70,
+      "lesson": "生肉汁可能把细菌带到熟鸡肉上。换干净盘子。"
+    }
+  ],
+  "summary": "苹果用流动的水冲洗，生鸡肉不用冲。碰过生鸡肉先洗手，切水果换干净的刀和砧板。鸡肉内部达到 74°C 后，用干净的盘子上桌。",
+  "sources": [
+    {
+      "label": "北京疾控：家庭食品安全",
+      "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202402/t20240210_3561570.html"
+    },
+    {
+      "label": "美国 FDA：清洗果蔬",
+      "url": "https://www.fda.gov/consumers/consumer-updates/7-tips-cleaning-fruits-vegetables"
+    },
+    {
+      "label": "美国 CDC：生鸡肉与食源性疾病",
+      "url": "https://www.cdc.gov/food-safety/foods/chicken.html"
+    },
+    {
+      "label": "美国 CDC：弯曲菌的传播与症状",
+      "url": "https://www.cdc.gov/campylobacter/about/"
+    },
+    {
+      "label": "美国食品安全网：安全最低内部温度",
+      "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures"
+    }
+  ]
+}

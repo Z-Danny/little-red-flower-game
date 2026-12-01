@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "levels": {
+    "first-aid-airway": {
+      "mode": "pairs",
+      "background": "res://assets/safety_choices/hall.webp",
+      "summary": "还能有力咳嗽时，鼓励继续咳嗽并观察。突然不能说话、有效咳嗽或呼吸时，立即叫大人找受过急救训练的人，同时拨打 120，按调度指导行动。",
+      "sources": ["https://www.gov.cn/lianbo/bumen/202405/P020240530783730074981.pdf"],
+      "rounds": [
+        {
+          "heading": "同一张餐桌，两种信号",
+          "context": "午饭时，一位成人吃东西后突然呛到。把两种表现与各自的第一反应配起来。",
+          "question": "先选一条现场线索，再选右边的应对。",
+          "clues": [
+            {"id": "cough", "label": "咳得很响，停顿时还能回答", "match": "observe", "feedback": "还有有效咳嗽，鼓励他继续咳，陪在身边观察。"},
+            {"id": "silence", "label": "想开口却没声音，咳不动，也吸不进气", "match": "alert", "feedback": "这已经是紧急情况。请大人找受过急救训练的人，同时拨打 120。"}
+          ],
+          "responses": [
+            {"id": "alert", "label": "叫大人找受训者，同时打 120"},
+            {"id": "water", "label": "先递水，试着把食物咽下去", "feedback": "呛咳时别喂水。根据能否有效咳嗽、说话和呼吸选择帮助。"},
+            {"id": "observe", "label": "鼓励继续咳嗽，留下观察变化"}
+          ]
+        },
+        {
+          "heading": "把信息交给对的人",
+          "context": "呛咳变得无声。老师请你分工：一人向接线员说清楚，另一人去入口接人。",
+          "question": "把两条信息配给需要它的人。",
+          "clues": [
+            {"id": "call", "label": "120 接线员问：人在哪儿？现在怎么样？", "match": "status", "feedback": "报准确地点、说清不能说话和呼吸的情况，听接线员指导。"},
+            {"id": "guide", "label": "同学要去接救护人员，问从哪个门进", "match": "route", "feedback": "给同学明确入口，让救护人员尽快找到现场。"}
+          ],
+          "responses": [
+            {"id": "photo", "label": "先拍段视频到群里问", "feedback": "不要把求救时间花在拍摄或等群聊回复上。"},
+            {"id": "status", "label": "学校食堂二楼，有人进食后无法说话、呼吸"},
+            {"id": "route", "label": "到学校东门，引救护人员来食堂二楼"}
+          ]
+        }
+      ]
+    },
+    "quake-exit-practice": {
+      "mode": "pairs",
+      "background": "res://assets/configured_runner/art/levels/reference-storybook-v2/quake-exit-practice/background.webp",
+      "summary": "晃动停止后，按现场指引走确认安全的楼梯，有序到开阔的集合点。避开受损通道和电梯，听通知再返回。",
+      "sources": ["https://www.cneb.gov.cn/kepuku/ziranzaihai/dizhizaihai/dizhen/", "https://www.ahdzj.gov.cn/supervision/detail/631fe2f335988b24b90023cf.html"],
+      "rounds": [
+        {
+          "heading": "核对两条路线",
+          "context": "晃动停了，老师收到两处楼梯的检查回报。读完回报再给每条路线贴上状态。",
+          "question": "先选现场回报，再选相应的处理。",
+          "clues": [
+            {"id": "east", "label": "东楼梯：老师已确认畅通，指引牌亮着", "match": "walk", "feedback": "东楼梯已确认可用。跟随老师，有序步行。"},
+            {"id": "west", "label": "西楼梯：转角落了碎块，管理员已封住", "match": "closed", "feedback": "有掉落物和封闭提示，保持距离，提醒身边人改道。"}
+          ],
+          "responses": [
+            {"id": "wait", "label": "如果楼梯不方便，就改乘电梯", "feedback": "震后的电梯可能故障或停电。沿负责人确认安全的通道撤离。"},
+            {"id": "closed", "label": "避开这条路，提醒后面的人改道"},
+            {"id": "walk", "label": "跟管理员指引，留出间距步行"}
+          ]
+        },
+        {
+          "heading": "排队时、到楼外后",
+          "context": "队伍沿东楼梯慢慢向下。到一楼时，大家又要根据新线索作决定。",
+          "question": "给两个时刻配上当时该做的事。",
+          "clues": [
+            {"id": "turn", "label": "转角队伍停了，后面的人还在往前走", "match": "space", "feedback": "放慢脚步，给前面留空间，提醒后方也别挤。"},
+            {"id": "yard", "label": "已到楼外：外墙有落物，老师指向操场", "match": "gather", "feedback": "离开外墙和落物范围，到指定开阔地点集合，等待点名。"}
+          ],
+          "responses": [
+            {"id": "gather", "label": "远离楼体，去指定集合点等点名"},
+            {"id": "space", "label": "停步留出间距，提醒后面别挤"},
+            {"id": "rush", "label": "赶紧从队伍旁边抢先绕过去", "feedback": "楼梯转角最怕挤。保持队形，按现场指挥移动。"}
+          ]
+        },
+        {
+          "heading": "集合后的两条消息",
+          "context": "操场上，老师正在清点人数。这时同学和保安分别说了一句话。",
+          "question": "把收到的消息与下一步行动配起来。",
+          "clues": [
+            {"id": "belongings", "label": "同学说书包留在教室，想一起回去拿", "match": "stay", "feedback": "余震或掉落物仍可能伤人，未获许可不要回楼。"},
+            {"id": "mate", "label": "保安问：你最后在哪儿看见没到的同学？", "match": "tell", "feedback": "把最后见到的位置告诉负责人员，便于专业人员查找。"}
+          ],
+          "responses": [
+            {"id": "look", "label": "自己沿原路进楼确认", "feedback": "你已经到了集合点。把线索交给负责人员，留在安全处。"},
+            {"id": "tell", "label": "告诉保安最后见到的时间和地点"},
+            {"id": "stay", "label": "留在集合点，听通知再行动"}
+          ]
+        }
+      ]
+    },
+    "quake-cover-practice": {
+      "mode": "dialogue",
+      "background": "res://assets/configured_runner/art/levels/reference-storybook-v2/quake-cover-practice/background.webp",
+      "summary": "强烈晃动时就近伏地、遮挡、抓牢，远离玻璃与坠物。晃动停止并确认路线安全后，再撤离和联系家人。",
+      "sources": ["https://www.cneb.gov.cn/kepuku/ziranzaihai/dizhizaihai/dizhen/", "https://yjgl.sz.gov.cn/zwgk/xxgkml/qt/tzgg/content/post_12507372.html"],
+      "stages": [
+        {
+          "title": "震动还在继续", "speaker": "left", "speaker_name": "小禾", "reply_name": "妈妈",
+          "instruction": "桌上杯子掉了，门口那边还有一面玻璃柜。我脚边就是结实的木桌，往哪儿去？",
+          "controls": [
+            {"id": "run_door", "kind": "reject", "label": "沿玻璃柜冲去门口", "feedback": "现在站都站不稳，玻璃还可能掉下来。先找脚边的掩护。"},
+            {"id": "shelter", "kind": "advance", "label": "伏低钻到桌下，护头抓牢桌腿", "feedback": "就在这儿。护住头颈，抓稳桌腿。"},
+            {"id": "move_window", "kind": "reject", "label": "去窗边看看外面什么情况", "feedback": "震动中靠近窗户，可能被碎玻璃划伤。先伏低找掩护。"}
+          ]
+        },
+        {
+          "title": "手机在响", "speaker": "right", "speaker_name": "妈妈", "reply_name": "小禾",
+          "instruction": "电话响了，手机在窗边。脚下还在晃。现在顾得上接吗？",
+          "controls": [
+            {"id": "take_phone", "kind": "reject", "label": "趁还能走，过去拿手机", "feedback": "窗边还在晃，走过去可能被碎玻璃和掉落物砸到。我还是先护住头。"},
+            {"id": "stand_up", "kind": "reject", "label": "从桌下站起来看看谁在打", "feedback": "站起来就没掩护了。我等晃动停稳再看。"},
+            {"id": "wait", "kind": "advance", "label": "保持掩护，等晃动停止再联络", "feedback": "我抓住桌腿。等到了安全的地方，再回电话报平安。"}
+          ]
+        },
+        {
+          "title": "晃动停止后", "speaker": "left", "speaker_name": "小禾", "reply_name": "妈妈",
+          "instruction": "现在停稳了，管理员在门外指挥撤离。窗边有碎玻璃，爸爸的电话还没回。该先做什么？",
+          "controls": [
+            {"id": "leave_safe", "kind": "advance", "label": "避开玻璃，按指引撤出，到安全处再联系", "feedback": "我们到空旷的位置了。现在可以联系家人，告诉他们人在哪里。"},
+            {"id": "open_window", "kind": "reject", "label": "靠近窗户，先喊楼下家人", "feedback": "窗边有碎玻璃。沿确认安全的路线到集合点后再联系。"},
+            {"id": "wait_in_hall", "kind": "reject", "label": "留在屋里，一直等消息", "feedback": "管理员已确认撤离路线。晃动停稳后，跟随指引有序撤离。"}
+          ]
+        }
+      ]
+    }
+  }
+}

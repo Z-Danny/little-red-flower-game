@@ -6,8 +6,6 @@ render_mode unshaded;
 uniform sampler2D id_mask : filter_nearest, repeat_disable;
 uniform sampler2D permission : filter_nearest, repeat_disable;
 uniform bool uses_permission;
-uniform vec3 target_colors[6];
-uniform int target_count;
 uniform vec2 world_size;
 uniform bool is_vignette;
 uniform vec2 vignette_center;
@@ -21,16 +19,9 @@ void vertex() {
 void fragment() {
 	vec2 uv = art_point / world_size;
 	vec4 id_pixel = texture(id_mask, uv);
-	float visible_alpha = 1.0;
-	if (id_pixel.a >= 0.5) {
-		for (int i = 0; i < 6; i++) {
-			if (i >= target_count) { break; }
-			if (all(lessThan(abs(id_pixel.rgb - target_colors[i]), vec3(0.5 / 255.0)))) {
-				visible_alpha = 0.0;
-				break;
-			}
-		}
-	}
+	// Authored masks reserve black or transparency for empty space.
+	float target = step(0.5, id_pixel.a) * step(0.5 / 255.0, max(id_pixel.r, max(id_pixel.g, id_pixel.b)));
+	float visible_alpha = 1.0 - target;
 	if (uses_permission) {
 		vec4 allowed = texture(permission, uv);
 		visible_alpha *= step(249.5 / 255.0, min(min(allowed.r, allowed.g), min(allowed.b, allowed.a)));

@@ -1,0 +1,113 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/map_ui/map_lock.svg" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="PreviewFrame"]
+bg_color = Color(0.979, 0.942, 0.853, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.66, 0.47, 0.26, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+shadow_color = Color(0.32, 0.19, 0.09, 0.26)
+shadow_size = 3
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="LockedFrame"]
+bg_color = Color(0.35, 0.35, 0.32, 0.16)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.44, 0.43, 0.39, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+
+[sub_resource type="StyleBoxFlat" id="LockPlate"]
+bg_color = Color(0.21, 0.23, 0.22, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.80, 0.71, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+shadow_color = Color(0.15, 0.15, 0.12, 0.45)
+shadow_size = 2
+shadow_offset = Vector2(0, 3)
+
+[node name="FacilityCatalogSlot" type="Panel"]
+custom_minimum_size = Vector2(94, 94)
+offset_right = 94.0
+offset_bottom = 94.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PreviewFrame")
+
+[node name="Art" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = -7.0
+offset_bottom = -7.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Locked" type="Panel" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("LockedFrame")
+
+[node name="DiagonalDown" type="Line2D" parent="Locked"]
+points = PackedVector2Array(7, 7, 87, 87)
+width = 4.0
+default_color = Color(0.27, 0.26, 0.23, 0.57)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="DiagonalUp" type="Line2D" parent="Locked"]
+points = PackedVector2Array(7, 87, 87, 7)
+width = 4.0
+default_color = Color(0.27, 0.26, 0.23, 0.57)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="LockPlate" type="Panel" parent="Locked"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -17.0
+offset_right = 16.0
+offset_bottom = 17.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("LockPlate")
+
+[node name="Lock" type="TextureRect" parent="Locked/LockPlate"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+mouse_filter = 2
+texture = ExtResource("1")
+expand_mode = 1
+stretch_mode = 5

@@ -23,6 +23,7 @@ const MOBILE_BROWSER_MUSIC := """
 	let muted = true;
 	let effectsMuted = true;
 	let starting = false;
+	let paused = false;
 	let mediaURL = null;
 	const effectPath = document.querySelector('meta[name="red-flower-sfx"]')?.content;
 	const effects = new Map();
@@ -35,7 +36,7 @@ const MOBILE_BROWSER_MUSIC := """
 		}
 	}
 	function sync() {
-		const enabled = activated && !muted && !document.hidden;
+		const enabled = activated && !muted && !paused && !document.hidden;
 		if (effectsMuted || document.hidden) {
 			for (const channel of effects.keys()) stopEffect(channel);
 		}
@@ -80,8 +81,16 @@ const MOBILE_BROWSER_MUSIC := """
 			effectsMuted = fxMuted;
 			sync();
 		},
+		setPaused(value) {
+			paused = value;
+			for (const effect of effects.values()) {
+				if (value) effect.pause();
+				else if (!effectsMuted && !document.hidden) effect.play().catch(() => {});
+			}
+			sync();
+		},
 		playEffect(cue, channel, fallback) {
-			if (!effectPath || !activated || effectsMuted || document.hidden) return false;
+			if (!effectPath || !activated || paused || effectsMuted || document.hidden) return false;
 			stopEffect(channel);
 			const effect = document.createElement('audio');
 			effect.dataset.journeyCue = cue;
@@ -197,6 +206,10 @@ func _input(event: InputEvent) -> void:
 		_sync_music()
 
 func _notification(what: int) -> void:
+	if what in [NOTIFICATION_PAUSED, NOTIFICATION_UNPAUSED]:
+		if _browser_music != null:
+			_browser_music.setPaused(what == NOTIFICATION_PAUSED)
+		return
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
 		_window_active = false
 		for channel: String in _effect_players:
@@ -226,7 +239,7 @@ func set_toggles(music_off: bool, effects_off: bool) -> bool:
 	return config.save(preference_path) == OK
 
 func play_cue(cue: String, channel := "interface") -> void:
-	if effects_muted or not _window_active:
+	if effects_muted or not _window_active or get_tree().paused:
 		return
 	var host := _wechat_audio if _wechat_audio != null else _browser_music
 	if host == null or not host.playEffect(cue, channel, _browser_effect_error):
@@ -246,7 +259,7 @@ func stop_effect(channel: String) -> void:
 		_wechat_audio.stopEffect(channel)
 
 func _native_effect_fallback(arguments: Array) -> void:
-	if not effects_muted and _window_active:
+	if not effects_muted and _window_active and not get_tree().paused:
 		_play_native_effect(str(arguments[0]), str(arguments[1]))
 
 func _play_native_effect(cue: String, channel: String) -> void:

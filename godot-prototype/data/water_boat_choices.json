@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "levels": {
+    "water-boat-safety-practice": {
+      "background": "res://assets/boat_story/1-before.webp",
+      "summary": "乘游船要穿好合身的救生衣，航行时坐稳，遇到紧急情况听船员指挥。",
+      "sources": [
+        "https://www.mem.gov.cn/xw/xwfbh/2025n08y05xwfbh/wzsl_4260/202508/t20250805_553395.shtml",
+        "https://gwj.gz.gov.cn/ghzt/ggqy/content/post_8723166.html"
+      ],
+      "mode": "device",
+      "presentation": "scene",
+      "stages": [
+        {
+          "title": "码头试穿",
+          "speaker": "left",
+          "speaker_name": "码头船员",
+          "reply_name": "码头船员",
+          "instruction": "这件救生衣一抬手就往上滑。穿着上船吗？",
+          "background": "res://assets/boat_story/1-before.webp",
+          "clip": {
+            "video": "res://assets/boat_story/1.ogv",
+            "poster": "res://assets/boat_story/1-after.webp",
+            "title": "码头试穿",
+            "synopsis": "船员帮忙换上合身的救生衣，检查卡扣。",
+            "captions": [
+              {
+                "at": 0,
+                "text": "船员帮忙换上合身的救生衣，检查卡扣。"
+              }
+            ],
+            "autoplay": true,
+            "scene_stage": true
+          },
+          "controls": [
+            {
+              "id": "Action0",
+              "kind": "reject",
+              "label": "就穿这件上船",
+              "feedback": "救生衣太松，落水后可能滑脱。请工作人员帮你换一件。"
+            },
+            {
+              "id": "Action1",
+              "kind": "advance",
+              "label": "换合身的，扣紧卡扣",
+              "feedback": "穿好后请大人检查卡扣和系带，确认救生衣贴合身体。"
+            }
+          ]
+        },
+        {
+          "title": "船开了",
+          "speaker": "left",
+          "speaker_name": "同伴",
+          "reply_name": "同伴",
+          "instruction": "快看，有水鸟！要不要探出栏杆拍一张？",
+          "background": "res://assets/boat_story/2-before.webp",
+          "clip": {
+            "video": "res://assets/boat_story/2.ogv",
+            "poster": "res://assets/boat_story/2-after.webp",
+            "title": "船开了",
+            "synopsis": "同伴收起手机，两人留在座位上看水鸟。",
+            "captions": [
+              {
+                "at": 0,
+                "text": "同伴收起手机，两人留在座位上看水鸟。"
+              }
+            ],
+            "autoplay": true,
+            "scene_stage": true
+          },
+          "controls": [
+            {
+              "id": "Action0",
+              "kind": "advance",
+              "label": "坐稳，叫同伴也坐好",
+              "feedback": "船身会随水波晃动。坐稳也能看见水鸟。"
+            },
+            {
+              "id": "Action1",
+              "kind": "reject",
+              "label": "站上座椅拍照",
+              "feedback": "站在座椅上容易摔倒。回座位坐稳。"
+            }
+          ]
+        },
+        {
+          "title": "临时停船",
+          "speaker": "left",
+          "speaker_name": "船员",
+          "reply_name": "船员",
+          "instruction": "引擎停了。我来联系岸上，大家先留在座位上。",
+          "background": "res://assets/boat_story/3-before.webp",
+          "clip": {
+            "video": "res://assets/boat_story/3.ogv",
+            "poster": "res://assets/boat_story/3-after.webp",
+            "title": "临时停船",
+            "synopsis": "船员联络岸上，乘客扣好救生衣等候。",
+            "captions": [
+              {
+                "at": 0,
+                "text": "船员联络岸上，乘客扣好救生衣等候。"
+              }
+            ],
+            "autoplay": true,
+            "scene_stage": true
+          },
+          "controls": [
+            {
+              "id": "Action0",
+              "kind": "reject",
+              "label": "挤去船头看看",
+              "feedback": "乘客聚在船头容易拥挤摔倒，也会妨碍船员处理故障。"
+            },
+            {
+              "id": "Action1",
+              "kind": "advance",
+              "label": "坐稳、检查卡扣，等船员安排",
+              "feedback": "船员会根据现场情况安排救援和撤离。"
+            }
+          ]
+        }
+      ],
+      "art_style": "混合风"
+    }
+  }
+}

@@ -22,21 +22,18 @@ func _ready() -> void:
 	%RankTab.pressed.connect(_set_tab.bind(true))
 	_set_tab(false)
 
-func display(catalogue: Catalog, save: Save, profiles: Profiles) -> void:
+func display(catalogue: Catalog, save: Save, profiles: Profiles, construction: RefCounted = null) -> void:
 	_profiles = profiles
 	var ids := catalogue.playable_ids()
-	var cleared := 0
-	for id in ids:
-		if save.flowers_for(id) > 0: cleared += 1
 	%Count.text = "%d 朵小红花" % save.total(ids)
-	%Totals.text = "已完成 %d / %d 关" % [cleared, ids.size()]
 	$Card/Player.text = profiles.profile().name
 	for list: Control in [%Islands, %RankRows]:
 		for row in list.get_children():
 			list.remove_child(row)
 			row.queue_free()
-	for row in profiles.rows(ids, save):
-		_build_rank(row)
+	for row in profiles.rows(ids, save, construction):
+		if row.rank > 0:
+			_build_rank(row)
 	var source := Catalog.read_json(Catalog.MANIFEST)
 	for map: Dictionary in source.get("maps", []):
 		var total := 0
@@ -58,18 +55,16 @@ func show_ranking() -> void:
 func _set_tab(ranking: bool) -> void:
 	_ranking = ranking
 	$Card/IslandScroll.visible = not ranking
-	%Totals.visible = not ranking
 	%RankBody.visible = ranking
 	%RankTab.modulate = Color.WHITE if ranking else Color("c9b792")
 	%ProgressTab.modulate = Color("c9b792") if ranking else Color.WHITE
-	$Card/Note.text = "本机玩家按花数排名，同分并列。" if ranking else "重玩只补发超过原成绩的小红花。"
 
 func _build_rank(row: Dictionary) -> void:
 	var button := Button.new()
-	var rank := "第 %d 名" % row.rank if row.rank > 0 else "未上榜"
+	var rank := "第 %d 名" % row.rank
 	var current: bool = row.id == _profiles.active_id
 	var region: String = row.region
-	button.text = "%s　%s　%d 朵%s" % [rank, row.name, row.flowers, " · 我" if current else ""]
+	button.text = "%s　%s　建设 %d/%d　%d 朵%s" % [rank, row.name, row.built, row.built_total, row.flowers, "　我" if current else ""]
 	if not region.is_empty():
 		button.text += "\n" + region
 	button.custom_minimum_size.y = 65
@@ -83,8 +78,6 @@ func _build_rank(row: Dictionary) -> void:
 func _switch(id: String) -> void:
 	if _profiles.switch_to(id):
 		active_player_changed.emit()
-	else:
-		$Card/Note.text = "暂时无法切换玩家。"
 
 func _build_row(map: Dictionary, completed: int, total: int) -> void:
 	var row := Control.new()

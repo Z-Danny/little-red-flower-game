@@ -1,0 +1,285 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/energy_cabinet.gd" id="1"]
+[ext_resource type="Theme" path="res://theme/storybook.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/home_menu/energy-station.webp" id="3"]
+[ext_resource type="Texture2D" path="res://assets/home_menu/energy-bolt.webp" id="4"]
+[ext_resource type="FontFile" path="res://assets/home_menu/nunito-seed-numbers.woff2" id="5"]
+[ext_resource type="Texture2D" path="res://assets/settlement_ui/failure/mascot.webp" id="6"]
+[ext_resource type="Texture2D" path="res://assets/home_menu/energy-station-clock.svg" id="7"]
+
+[sub_resource type="StyleBoxEmpty" id="NoButtonPlate"]
+
+[node name="EnergyCabinet" type="ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.082, 0.071, 0.059, 0.80)
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="Card" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -197.0
+offset_top = -267.0
+offset_right = 197.0
+offset_bottom = 304.0
+mouse_filter = 0
+
+[node name="Art" type="TextureRect" parent="Card"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 394.0
+offset_bottom = 571.0
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Mascot" type="TextureRect" parent="Card"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 16.0
+offset_right = 97.0
+offset_bottom = 102.0
+mouse_filter = 2
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Card"]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 49.0
+offset_right = 290.0
+offset_bottom = 93.0
+mouse_filter = 2
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.393, 0.235, 0.133, 1)
+theme_override_font_sizes/font_size = 29
+text = "能量补给站"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="Card"]
+layout_mode = 0
+offset_left = 308.0
+offset_top = 75.0
+offset_right = 352.0
+offset_bottom = 119.0
+unique_name_in_owner = true
+theme_override_styles/normal = SubResource("NoButtonPlate")
+theme_override_styles/hover = SubResource("NoButtonPlate")
+theme_override_styles/pressed = SubResource("NoButtonPlate")
+theme_override_colors/font_color = Color(0.393, 0.235, 0.133, 1)
+theme_override_colors/font_hover_color = Color(0.50, 0.26, 0.10, 1)
+theme_override_colors/font_pressed_color = Color(0.25, 0.12, 0.06, 1)
+theme_override_colors/font_focus_color = Color(0.393, 0.235, 0.133, 1)
+theme_override_font_sizes/font_size = 24
+text = "×"
+accessibility_name = "关闭能量补给站"
+
+[node name="Rule" type="Label" parent="Card"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 143.0
+offset_right = 225.0
+offset_bottom = 179.0
+mouse_filter = 2
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.393, 0.235, 0.133, 1)
+theme_override_font_sizes/font_size = 21
+text = "每 2 分钟恢复"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="RuleAmount" type="Label" parent="Card"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 170.0
+offset_right = 225.0
+offset_bottom = 206.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.393, 0.235, 0.133, 1)
+theme_override_font_sizes/font_size = 21
+text = "一点体力"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="RuleBolt" type="TextureRect" parent="Card"]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 143.0
+offset_right = 260.0
+offset_bottom = 191.0
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Equals" type="Label" parent="Card"]
+layout_mode = 0
+offset_left = 262.0
+offset_top = 156.0
+offset_right = 283.0
+offset_bottom = 178.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.393, 0.235, 0.133, 1)
+theme_override_font_sizes/font_size = 21
+text = "="
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Clock" type="TextureRect" parent="Card"]
+layout_mode = 0
+offset_left = 286.0
+offset_top = 139.0
+offset_right = 324.0
+offset_bottom = 181.0
+mouse_filter = 2
+texture = ExtResource("7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BoltUnit" type="Label" parent="Card"]
+layout_mode = 0
+offset_left = 245.0
+offset_top = 166.0
+offset_right = 265.0
+offset_bottom = 190.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("5")
+theme_override_colors/font_color = Color(1, 0.964, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.46, 0.26, 0.12, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 19
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ClockMinutes" type="Label" parent="Card"]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 167.0
+offset_right = 323.0
+offset_bottom = 191.0
+mouse_filter = 2
+unique_name_in_owner = true
+theme_override_fonts/font = ExtResource("5")
+theme_override_colors/font_color = Color(1, 0.964, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.46, 0.26, 0.12, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 19
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ClockUnit" type="Label" parent="Card"]
+layout_mode = 0
+offset_left = 322.0
+offset_top = 167.0
+offset_right = 339.0
+offset_bottom = 191.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.964, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.46, 0.26, 0.12, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 14
+text = "分"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RefillCountdown" type="Label" parent="Card"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 60.0
+offset_top = 211.0
+offset_right = 334.0
+offset_bottom = 233.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.393, 0.235, 0.133, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/page_layout_dynamic_text = true
+
+[node name="Amount" type="Label" parent="Card"]
+layout_mode = 0
+offset_left = 151.0
+offset_top = 258.0
+offset_right = 243.0
+offset_bottom = 298.0
+mouse_filter = 2
+unique_name_in_owner = true
+theme_override_fonts/font = ExtResource("5")
+theme_override_colors/font_color = Color(0.393, 0.235, 0.133, 1)
+theme_override_font_sizes/font_size = 36
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BoltLeft" type="TextureRect" parent="Card"]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 310.0
+offset_right = 211.0
+offset_bottom = 399.0
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BoltRight" type="TextureRect" parent="Card"]
+layout_mode = 0
+offset_left = 193.0
+offset_top = 310.0
+offset_right = 259.0
+offset_bottom = 399.0
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BoltCenter" type="TextureRect" parent="Card"]
+layout_mode = 0
+offset_left = 165.0
+offset_top = 296.0
+offset_right = 244.0
+offset_bottom = 401.0
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Buy" type="Button" parent="Card"]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 439.0
+offset_right = 323.0
+offset_bottom = 497.0
+unique_name_in_owner = true
+theme_override_styles/normal = SubResource("NoButtonPlate")
+theme_override_styles/hover = SubResource("NoButtonPlate")
+theme_override_styles/pressed = SubResource("NoButtonPlate")
+theme_override_styles/disabled = SubResource("NoButtonPlate")
+theme_override_colors/font_color = Color(0.393, 0.235, 0.133, 1)
+theme_override_colors/font_hover_color = Color(0.50, 0.26, 0.10, 1)
+theme_override_colors/font_pressed_color = Color(0.25, 0.12, 0.06, 1)
+theme_override_colors/font_disabled_color = Color(0.47, 0.33, 0.22, 1)
+theme_override_colors/font_focus_color = Color(0.393, 0.235, 0.133, 1)
+theme_override_font_sizes/font_size = 28
+disabled = true
+text = "体力用完后可领取"
+accessibility_name = "体力用完后可领取"
+metadata/page_layout_dynamic_text = true
+
+[node name="RefreshTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.25

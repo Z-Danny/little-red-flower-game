@@ -8,6 +8,8 @@ func _initialize() -> void:
 	_run.call_deferred()
 
 func _run() -> void:
+	root.size = Vector2i(576, 1024)
+	await process_frame
 	var view := _spawn("rain-street-preparation-v1")
 	var model: RefCounted = view._sim
 	var route := []

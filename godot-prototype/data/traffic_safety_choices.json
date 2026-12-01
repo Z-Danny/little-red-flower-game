@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "levels": {
+    "traffic-crosswalk-practice": {
+      "background": "res://assets/safety_choices/street.webp",
+      "summary": "走人行横道或过街设施。留意车辆遮挡，确认各车道安全后再过街。",
+      "sources": [
+        "https://www.mfa.gov.cn/web/lbfw_673061/clgl1_673073/202201/t20220114_10495577.shtml",
+        "https://www.shanwei.gov.cn/gdsw110/hdhd/ywzsk/jj/content/post_884208.html",
+        "https://gonganju.suzhou.gov.cn/gaj/zxft/202606/32a7d8330da4461bb4c098d59b1a3a9f.shtml"
+      ],
+      "rounds": [
+        {
+          "heading": "公交到站",
+          "context": "你刚下公交，图书馆在对面。旁边就有一座人行天桥。",
+          "question": "从哪儿过街？",
+          "options": [
+            {
+              "label": "从公交车后绕过去",
+              "correct": false,
+              "feedback": "公交车会挡住你和其他司机的视线。"
+            },
+            {
+              "label": "沿人行道走到天桥",
+              "correct": true,
+              "feedback": "走天桥可以避开车流。"
+            },
+            {
+              "label": "趁公交车没启动，从车前穿过",
+              "correct": false,
+              "feedback": "公交车停着时，旁边的车道也可能有车。"
+            }
+          ]
+        },
+        {
+          "heading": "一辆车让行了",
+          "context": "前面还有一段路要过。斑马线没有信号灯，近处的车停下让行，车身挡住了旁边车道。",
+          "question": "现在怎么做？",
+          "options": [
+            {
+              "label": "看见一辆车停下就马上走",
+              "correct": false,
+              "feedback": "一辆车停下，旁边车道仍可能有来车。"
+            },
+            {
+              "label": "绕到斑马线外看路",
+              "correct": false,
+              "feedback": "留在人行横道入口观察，别绕进车道。"
+            },
+            {
+              "label": "先等视线清楚，确认安全再走",
+              "correct": true,
+              "feedback": "看清各车道的情况，再沿斑马线过街。"
+            }
+          ]
+        },
+        {
+          "heading": "走到一半",
+          "context": "你正在过斑马线，口袋里的手机响了。",
+          "question": "什么时候看消息？",
+          "options": [
+            {
+              "label": "看着路，走到对面再看",
+              "correct": true,
+              "feedback": "过街时继续留意车辆，到了人行道再看手机。"
+            },
+            {
+              "label": "站在斑马线上回消息",
+              "correct": false,
+              "feedback": "在车道上停留会增加危险。"
+            },
+            {
+              "label": "一边过街一边看",
+              "correct": false,
+              "feedback": "低头看手机容易漏看来车。"
+            }
+          ]
+        }
+      ]
+    },
+    "traffic-bicycle-check": {
+      "background": "res://assets/safety_choices/street.webp",
+      "summary": "年满 12 周岁才能骑自行车上道路。出发前试刹车、检查车把，上路走非机动车道。",
+      "sources": [
+        "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_92d27a3736be4585af2357930349374c.html",
+        "https://szjj.sz.gov.cn/gkmlpt/content/10/10741/mpost_10741971.html",
+        "https://www.mfa.gov.cn/web/lbfw_673061/clgl1_673073/202201/t20220114_10495577.shtml"
+      ],
+      "rounds": [
+        {
+          "heading": "谁能骑车上路",
+          "context": "小禾刚满 12 周岁，准备跟爸爸骑自行车去书店。11 岁的妹妹也想骑车走这段路。",
+          "question": "妹妹怎么安排？",
+          "options": [
+            {
+              "label": "跟在爸爸后面慢慢骑",
+              "correct": false,
+              "feedback": "家长陪同也不能代替上道路的年龄要求。"
+            },
+            {
+              "label": "只在非机动车道上骑",
+              "correct": false,
+              "feedback": "非机动车道也是道路的一部分。"
+            },
+            {
+              "label": "换成步行或乘车",
+              "correct": true,
+              "feedback": "骑自行车上道路须年满 12 周岁。"
+            }
+          ]
+        },
+        {
+          "heading": "停车区试车",
+          "context": "小禾推着自行车试刹车。刹车捏到底，车轮还在转。",
+          "question": "接下来怎么做？",
+          "options": [
+            {
+              "label": "先别骑，请大人帮忙检查",
+              "correct": true,
+              "feedback": "确认刹车有效、车把牢固后才能出发。"
+            },
+            {
+              "label": "先骑到路口再试一次",
+              "correct": false,
+              "feedback": "刹车有问题时，别上路试车。"
+            },
+            {
+              "label": "一路慢骑，需要时用脚停",
+              "correct": false,
+              "feedback": "需要急停时，用脚很难稳住车。"
+            }
+          ]
+        },
+        {
+          "heading": "从哪条道出发",
+          "context": "爸爸换了一辆大小合适、刹车正常的自行车。路边有标着自行车图案的专用车道。",
+          "question": "小禾在哪里骑？",
+          "options": [
+            {
+              "label": "在人行道上绕开行人骑",
+              "correct": false,
+              "feedback": "人行道留给步行的人。"
+            },
+            {
+              "label": "进入非机动车道，顺着方向骑",
+              "correct": true,
+              "feedback": "有非机动车道时，自行车在非机动车道内通行。"
+            },
+            {
+              "label": "走旁边更宽的机动车道",
+              "correct": false,
+              "feedback": "这段路有非机动车道，按标线骑行。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

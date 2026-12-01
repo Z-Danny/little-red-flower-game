@@ -2,23 +2,27 @@
   "schema_version": 1,
   "levels": {
     "home-kitchen-hygiene-v1": {
-      "engine": "scene-actions",
-      "content_path": "res://data/scene_actions_extra.json",
-      "skin_path": "res://data/scene_actions_extra_skin.json",
-      "description": "把生肉盒和洗净的苹果拖到分开的操作台面。",
-      "knowledge": "生熟分开，用两套洁净工具，避免生肉汁污染即食食物。"
+      "engine": "safety-choices",
+      "runner_path": "res://scenes/kitchen_signal.tscn",
+      "content_path": "res://data/kitchen_signal.json",
+      "title": "开饭前的安全检查",
+      "description": "倒计时结束前举牌。安全举绿勾，危险举红叉。",
+      "knowledge": "苹果用流动的水冲洗，生鸡肉不用冲。碰过生鸡肉先洗手，切水果换干净的刀和砧板，鸡肉中心烧到 74°C，装熟鸡肉用干净的盘子。"
     },
     "home-commute-visibility-v1": {
-      "engine": "safety-choices",
-      "content_path": "res://data/safety_choices_more.json",
-      "description": "看人行灯和来车，选安全的过街时机。",
-      "knowledge": "走过街设施，按人行信号通行，过街时持续观察。"
+      "engine": "scene-actions",
+      "content_path": "res://data/night_ride.json",
+      "description": "放学天黑了。陪小禾和弟弟从路边上车，扣好安全带，一起平安到家。",
+      "knowledge": "孩子坐后排，按身高体重选座椅。肩带过肩、腰带贴胯，停车后看清后方再开门。",
+      "title": "天黑了，坐稳再走",
+      "runner_path": "res://scenes/night_ride.tscn"
     },
     "water-rainy-crossing-v1": {
       "engine": "safety-choices",
       "content_path": "res://data/safety_choices_more.json",
-      "description": "避开被水漫过的便桥和河边封闭路，选择开放的高处绕行。",
-      "knowledge": "避开漫水桥、泄洪区和封闭通道，走已确认开放的高处路线。"
+      "description": "家里的灯突然熄了。和弟弟找到手电，守好冰箱，再联系大人确认停电消息。",
+      "knowledge": "停电先用手电照明，让冰箱门保持关闭。孩子别碰电线和电闸，请大人或物业核实情况。",
+      "title": "停电的夜晚"
     },
     "water-pool-check-v1": {
       "engine": "scene-actions",
@@ -30,14 +34,17 @@
     "social-neighborhood-check-v1": {
       "engine": "safety-choices",
       "content_path": "res://data/safety_choices_more.json",
-      "description": "从社区巡查记录找出入楼充电、飞线和被堵的通道。",
-      "knowledge": "发现楼内充电或消防通道被占，从安全处报告物业。"
+      "description": "门铃响了。隔着对讲机回应来访者，再用自己的手机联系家长。",
+      "knowledge": "保持门锁好，不透露独自在家。用熟悉的号码联系家长核实，有人强行闯入就退到安全处报警。",
+      "title": "独自在家有人敲门"
     },
     "food-market-check-v1": {
+      "title": "超市采购挑战",
       "engine": "safety-choices",
-      "content_path": "res://data/safety_choices_more.json",
-      "description": "把当天日期与包装保质期比对，再检查封口。",
-      "knowledge": "买包装食品时核对日期、包装和标示的保存条件。"
+      "runner_path": "res://scenes/food_market.tscn",
+      "content_path": "res://data/food_market.json",
+      "description": "推着购物车去采购。核对牛奶、饼干和酸奶的日期、封口与存放条件，再挑 500 克散装苹果。",
+      "knowledge": "挑包装食品时，查看生产日期、保质期、封口和存放条件。买散装水果时，挑新鲜的，按需要称重。"
     },
     "outdoor-trail-check-v1": {
       "engine": "scene-actions",
@@ -49,105 +56,103 @@
     "first-aid-sprain": {
       "engine": "safety-choices",
       "content_path": "res://data/safety_choices_more.json",
-      "description": "选停止负重、隔布冷敷和需要求医的条件。",
-      "knowledge": "扭伤先停止活动，可隔布冷敷。无法负重或疼痛严重时及时就医。"
+      "description": "扶小宇坐稳，把包着布的冷袋拖到脚踝，再请老师帮忙。",
+      "knowledge": "扭伤先停止活动，可隔布冷敷。无法负重或疼痛严重时及时就医。",
+      "runner_path": "res://scenes/sprain_practice.tscn"
     },
     "first-aid-fainting": {
-      "engine": "safety-choices",
-      "content_path": "res://data/safety_choices_more.json",
-      "description": "根据有无反应、是否正常呼吸选择报警和后续行动。",
-      "knowledge": "发现无反应者立即呼救和拨打 120，观察呼吸并听调度指引。"
+      "engine": "scene-actions",
+      "runner_path": "res://scenes/emergency_practice.tscn",
+      "content_path": "res://data/emergency_practice.json",
+      "description": "靠近前，点出两处需要避开的地方",
+      "knowledge": "无反应时立即呼救、拨打120，判断有无正常呼吸。有正常呼吸且无创伤嫌疑，可侧卧保暖并持续观察。"
     },
     "first-aid-airway": {
       "engine": "scene-actions",
-      "content_path": "res://data/scene_actions_extra.json",
-      "skin_path": "res://data/scene_actions_extra_skin.json",
-      "description": "先观察能否说话和咳嗽，情况转重后立即模拟呼救。",
-      "knowledge": "还能有力咳嗽时鼓励继续咳嗽，留在身边观察。无法说话、有效咳嗽或呼吸时，立即求助并拨打 120。"
-    },
-    "campus-canteen-check-v1": {
-      "engine": "find-three",
-      "content_path": "res://data/find_three.json",
-      "description": "在洗手廊搜集流动水、洗手液和擦手纸，组好洗手站再练洗手。"
+      "runner_path": "res://scenes/emergency_practice.tscn",
+      "content_path": "res://data/emergency_practice.json",
+      "description": "饭桌旁传来响亮的咳嗽声",
+      "knowledge": "能有效咳嗽就鼓励咳嗽。成人严重梗阻立即呼救，最多五次拍背，仍无效再最多五次腹部冲击，交替进行。异物排出即停，失去反应转心肺复苏。儿童目击者先喊大人、拨120。"
     },
     "home-food-storage-v1": {
       "engine": "find-three",
-      "content_path": "res://data/find_three.json",
-      "description": "按标签找齐冷藏、冷冻和干货各三件，再分别收好。"
+      "runner_path": "res://scenes/food_sliding.tscn",
+      "content_path": "res://data/food_sliding.json",
+      "description": "沿空格横竖滑动食材。把备餐单上的食材送到棋盘底部正中的金色取货口，再点一下或向下滑取出。三袋全部装齐即可通关。",
+      "knowledge": "装袋前照清单逐件核对品名和数量。外观相近的包装，也可能装着不同食材。"
     },
     "food-table-check-v1": {
-      "engine": "find-three",
-      "content_path": "res://data/find_three.json",
-      "description": "在餐桌找齐公筷、公勺和公盘，再为个人餐位配成一组。"
+      "title": "圆桌公筷挑战",
+      "engine": "scene-actions",
+      "runner_path": "res://scenes/food_round_table.tscn",
+      "content_path": "res://data/food_round_table.json",
+      "skin_path": "res://data/food_round_table_skin.json",
+      "description": "奶奶的福建家宴摆了六样菜。用公筷夹菜，试着把主食、鱼蛋、坚果和蔬果搭配起来。",
+      "knowledge": "等别人夹完再转桌。用公筷从公盘夹菜，换自己的筷子在碗里吃。"
     },
     "network-chat-privacy-v1": {
       "engine": "safety-choices",
       "content_path": "res://data/safety_choices.json",
-      "description": "拒绝发送住址、学校和实时位置。遇到反复索要信息的私聊，退出并请可信的大人帮忙。"
+      "description": "陌生网友说要送漫画，小雨已经告诉了对方学校名字。和阿杰一起想想怎么应对。",
+      "knowledge": "陌生网友用礼物换住址、学校或定位时，先停下。已经发过信息，保留聊天记录并告诉可信的大人。对方威胁时，也不用独自应付。"
     },
     "network-link-check-v1": {
       "engine": "safety-choices",
       "content_path": "res://data/safety_choices.json",
-      "description": "发现来路不明的登录通知，关闭消息，独立打开已知入口核实。"
+      "description": "一条短信说借阅证今晚停用，还写对了小川的名字。到借阅台核实，帮他处理填过的密码。",
+      "knowledge": "遇到陌生登录通知，先从平时使用的官方入口核实。若已在可疑页面提交密码，用可信设备走官方渠道修改密码，检查登录活动并告诉可信的大人。"
     },
     "network-purchase-check-v1": {
       "engine": "safety-choices",
       "content_path": "res://data/safety_choices.json",
-      "description": "游戏退款私聊要求先付款或交出验证码时，先离开私聊，由家长陪同到原平台核实。"
+      "description": "改编自阳春警方破获的游戏退款诈骗案。拿起手机，看看自称客服的人哪里可疑。",
+      "knowledge": "要退游戏充值款，先从游戏里找到官方客服。遇到先转账核验的要求，立即停下。已经转账的话，保留记录并尽快报警。"
     },
     "campus-classroom-check-v1": {
-      "engine": "scene-hunt",
-      "content_path": "res://assets/hunt_runner/campus-classroom-check-v1/pack.tres",
-      "description": "观察放学后的教室，找出影响通行、用电和紧急取用的线索。",
-      "knowledge": "先避开危险，再告诉老师，由校方处理障碍和损坏的电线。"
+      "engine": "configured-v1",
+      "runner_path": "res://scenes/classroom_comic.tscn",
+      "content_path": "res://data/classroom_comic.json",
+      "title": "等小宇说完",
+      "description": "最后一次彩排，小宇突然放下话筒。翻开漫画，看看发生了什么，也想想能怎么帮他。",
+      "knowledge": "听同学怎么说，把亲眼看到的事私下告诉老师。陪同求助时，给同学留出自己开口的时间。"
     },
     "campus-lab-check-v1": {
       "engine": "scene-hunt",
       "content_path": "res://assets/hunt_runner/campus-lab-check-v1/pack.tres",
-      "description": "观察试剂标签、容器和实验台上的随身物品，找出有证据的异常。",
-      "knowledge": "发现标签缺失、器具破损或饮料留在实验台，应暂停操作并告知老师。"
+      "description": "巡查化学和生物共用的实验室，找出课前的十处隐患。",
+      "knowledge": "实验前检查防护、器材和通道。遇到异常，先停手并告诉老师。"
     },
     "campus-rain-check-v1": {
       "engine": "scene-actions",
+      "title": "盲盒还是直接买？",
       "content_path": "res://data/scene_actions_extra.json",
       "skin_path": "res://data/scene_actions_extra_skin.json",
-      "description": "标出封闭的积水入口，再把同学带往老师确认开放的连廊。",
-      "knowledge": "校园暴雨过后，从安全处遵循校方指引，绕开积水和未开放路段。"
+      "description": "放学后的文具店，同学拉你抽盲盒。先买齐练习本，再看清概率、回应同学、问问家长。",
+      "knowledge": "先买必需品，买盲盒前看清公示概率，前面没中不会让下一盒更容易中，买盲盒要家长同意。"
     },
     "campus-stairs-check-v1": {
+      "title": "楼梯转角的险情",
       "engine": "scene-actions",
       "content_path": "res://data/scene_actions_extra.json",
       "skin_path": "res://data/scene_actions_extra_skin.json",
-      "description": "叫停楼梯追跑，再把队伍引到扶手一侧有序通行。",
-      "knowledge": "在楼梯上慢走、保持间距。遇到拥挤时先停稳，避免追跑和推挤。"
-    },
-    "first-aid-abrasion": {
-      "engine": "scene-actions",
-      "content_path": "res://data/scene_actions_extra.json",
-      "skin_path": "res://data/scene_actions_extra_skin.json",
-      "description": "把洁净冲洗水和敷料用在小擦伤上，练习先清洗再覆盖。",
-      "knowledge": "轻微浅表擦伤可以用干净的水清洗，再用洁净敷料覆盖。明显出血时先压迫止血并求助。"
+      "description": "两队在楼梯转角相遇，有同学摔倒了。先停稳、提醒后队，再报告老师，最后判断什么时候能下楼。",
+      "knowledge": "楼梯转角有人摔倒，先停步，提醒后方别挤，再报告老师。等老师确认通道畅通，靠右留距，分批通行。"
     },
     "first-aid-nosebleed": {
       "engine": "scene-actions",
-      "content_path": "res://data/scene_actions_extra.json",
-      "skin_path": "res://data/scene_actions_extra_skin.json",
-      "description": "先让流鼻血的同学坐稳前倾，再点选鼻翼压迫动作。",
-      "knowledge": "流鼻血时坐下、稍向前倾，持续捏紧鼻翼软处。出血多或持续不止时及时求医。"
-    },
-    "first-aid-burn": {
-      "engine": "scene-actions",
-      "content_path": "res://data/scene_actions_extra.json",
-      "skin_path": "res://data/scene_actions_extra_skin.json",
-      "description": "把流动凉水用在烫伤处，充分降温后加上洁净敷料。",
-      "knowledge": "尽快用清洁的流动凉水降温。充分降温后可用干净敷料轻盖，粘住的衣物不强扯。严重烫伤立即就医。"
+      "content_path": "res://data/nosebleed.json",
+      "runner_path": "res://scenes/nosebleed.tscn",
+      "replaces": "first-aid-abrasion",
+      "title": "鼻血与擦伤急救",
+      "description": "操场上有同学被撞倒。进医务室帮他处理鼻血，再用托盘里的工具清理膝盖和手肘的擦伤。",
+      "knowledge": "少量鼻血时坐稳前倾，持续捏紧鼻翼软处。轻微擦伤用清水冲洗，轻轻吸干后盖上无菌敷料。"
     },
     "water-riverside-check-v1": {
       "engine": "scene-actions",
-      "content_path": "res://data/scene_actions_extra.json",
-      "skin_path": "res://data/scene_actions_extra_skin.json",
-      "description": "从护栏内喊工作人员，并用模拟手机报清落水位置。",
-      "knowledge": "看到有人落水，从安全处立刻呼救报警，说明位置。儿童不要翻栏、下水或手拉手施救。"
+      "runner_path": "res://scenes/emergency_practice.tscn",
+      "content_path": "res://data/emergency_practice.json",
+      "description": "有人落水！先移动自己的站位",
+      "knowledge": "孩子遇到落水者，在安全处呼救、报警，可投递浮具。下水或拉人链可能让更多人落水。"
     },
     "outdoor-sun-check-v1": {
       "engine": "scene-actions",
@@ -166,47 +171,76 @@
     "campus-playground-check-v1": {
       "engine": "scene-actions",
       "content_path": "res://data/scene_actions.json",
-      "description": "体育老师巡场。先把跑道清出来，再带学生热身。",
-      "knowledge": "体育活动前由老师检查场地和器材，处理障碍，让学生远离损坏器材，再组织热身。"
+      "description": "和小宇上一节体育课，从集合热身到安全练习，再把球、跳绳和标志桶分类还到体育器材室。",
+      "knowledge": "运动前热身，绕开正在使用的跑道，听口令收球。碰撞后停下报告老师。课后器材分类放回原处，通道保持畅通。"
     },
     "food-fridge-check-v1": {
       "engine": "scene-actions",
-      "content_path": "res://data/scene_actions.json",
-      "description": "检查三盒食物，把需要分开的食物放到合适的位置。",
-      "knowledge": "密封生肉放下层，熟食和即食食物分开存放。被生肉汁污染的即食食物应丢弃，并清洁污染处。"
-    },
-    "food-leftovers-check-v1": {
-      "engine": "scene-actions",
-      "content_path": "res://data/scene_actions.json",
-      "description": "看三份熟菜的保存记录。哪盒该冷藏、哪盒该复热？",
-      "knowledge": "熟菜尽快冷藏，吃前彻底热透。常温放了一整夜的熟菜应丢弃。"
+      "content_path": "res://data/fridge_shelves.json",
+      "description": "三件同类食材合成一份，盘子可放三份。各柜装满后上锁。每放对一份进冷藏柜，加 5 秒。",
+      "knowledge": "先看包装上的保存要求。干货密封放阴凉干燥处。生熟分开，沾了生肉汁的即食食物要丢弃。",
+      "runner_path": "res://scenes/fridge_shelves.tscn"
     },
     "food-school-lunch-check-v1": {
+      "title": "饺子煮熟了吗",
       "engine": "scene-actions",
-      "content_path": "res://data/scene_actions.json",
-      "description": "现在 12:10。看封口和食用时限，把餐盒分给老师复核。",
-      "knowledge": "发现餐盒封口破损或超过食用时限，先停吃并告诉老师。食用前由学校指定人员核对配送记录。"
+      "runner_path": "res://scenes/food_dumpling_kitchen.tscn",
+      "content_path": "res://data/food_dumpling_kitchen.json",
+      "skin_path": "res://data/food_dumpling_kitchen_skin.json",
+      "description": "把凉水碗拖给爸爸，帮忙煮两锅饺子。第一锅出锅就能端给家人开吃。",
+      "knowledge": "按包装说明把饺子煮透，出锅时换干净盘。"
     },
     "food-picnic-check-v1": {
-      "engine": "scene-actions",
-      "content_path": "res://data/scene_actions.json",
-      "description": "野餐出发前，把可以带走的食物和饮水装进篮子。",
-      "knowledge": "户外带安全饮水和能按标签妥善保存的食物。野生蘑菇留在原处，未经处理的河水不饮用。"
+      "title": "林间遇见野蘑菇",
+      "engine": "safety-choices",
+      "content_path": "res://data/food_mushroom_trail.json",
+      "description": "沿林间步道发现野蘑菇，做出选择，再练习遇到误食时怎么求助。",
+      "knowledge": "野生蘑菇不采、不尝。误食后马上告诉大人，尽快就医。"
     },
     "network-account-check-v1": {
       "engine": "safety-choices",
       "content_path": "res://data/safety_choices.json",
-      "description": "重要账号分别设置长且独立的密码，在可用时启用二次验证。验证码只用于自己发起并核实的操作。"
+      "description": "游戏里多了一条陌生登录记录，邮箱还用着同一条密码。和爸爸一起判断先查什么、怎么找回账号。",
+      "knowledge": "发现陌生登录后，通过官方入口检查登录记录和设备，退出异常会话。换掉重复使用的密码，给重要账号各设一条长密码，有条件就开启二次验证。"
     },
     "network-device-share-v1": {
       "engine": "safety-choices",
       "content_path": "res://data/safety_choices.json",
-      "description": "用完自己的共用终端会话就退出，避免在设备上保存登录。发现他人账号留在屏幕上，告知工作人员。"
+      "description": "图书馆的共用电脑上留着上一位读者的借阅页。和老师商量怎么交接，用完再检查自己的账号。",
+      "knowledge": "共用设备上发现他人账号仍开着，别翻看，告知工作人员。自己的账号不要保存口令或自动登录，用完主动退出并检查是否回到登录页。"
     },
     "network-message-check-v1": {
       "engine": "safety-choices",
       "content_path": "res://data/safety_choices.json",
-      "description": "比对原文、发布方和日期。没有核实出处的截图先放入待核实，避免转发。"
+      "description": "小宇看到班群里的截图，以为周六的图书角关了。陪他到公告栏看一眼，决定该怎么回。",
+      "knowledge": "先找发布方的原公告，再核对日期和内容。来源不明的消息先别转，请老师核实。"
+    },
+    "traffic-crosswalk-practice": {
+      "engine": "scene-actions",
+      "runner_path": "res://scenes/electric_ride.tscn",
+      "content_path": "res://data/electric_ride.json",
+      "description": "周末去少年宫。陪小禾量头围、挑头盔，和妈妈一起检查后座，再坐稳出发。",
+      "knowledge": "认准 CCC，头盔戴正扣紧。坐稳后座，双脚放在后脚踏上。"
+    },
+    "traffic-bicycle-check": {
+      "engine": "safety-choices",
+      "runner_path": "res://scenes/bicycle_comic.tscn",
+      "content_path": "res://data/bicycle_comic.json",
+      "description": "小禾和妹妹约在书店见。一趟骑行，改变了原本普通的傍晚。",
+      "knowledge": "年满 12 周岁才能骑自行车上道路。出发前试刹车、检查车把，上路走非机动车道。"
+    },
+    "water-boat-safety-practice": {
+      "engine": "safety-choices",
+      "content_path": "res://data/water_boat_choices.json",
+      "description": "在码头试穿救生衣，练习航行和临时停船时的安全选择。",
+      "knowledge": "乘游船要穿好合身的救生衣，航行时坐稳，遇到紧急情况听船员指挥。"
+    },
+    "network-voice-scam-v1": {
+      "engine": "safety-choices",
+      "content_path": "res://data/network_voice_scam.json",
+      "title": "真是家人的语音？",
+      "description": "两条语音听着都像舅舅。比对转写信息，找出可疑之处，再请家长联系本人核实。",
+      "knowledge": "声音熟悉也要核实。遇到借钱先停下，请可信的大人用原来存好的号码确认，并保留聊天记录。"
     }
   }
 }

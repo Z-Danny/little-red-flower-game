@@ -13,16 +13,72 @@ git clone --branch godot-mini-game https://github.com/Z-Danny/little-red-flower-
 用 [Godot 4.6.2 标准版](https://github.com/godotengine/godot-builds/releases/tag/4.6.2-stable)导入 `project.godot`。首次导入素材结束后按 F5。编辑器和 Windows 完整导出自带素材，不依赖网页或资源服务器。渲染用 Compatibility，逻辑画布为 576 × 1024。
 
 - 「开始游戏」按各岛的地标编号逐关解锁。从结算返回地图时，镜头移到下一关。点「去首关」可定位当前岛第一个尚未完成且可进入的关卡。
-- 首页「测试模式 · 解锁全部关卡」对本次旅程临时跳过前置条件，60 个地标均可进入。新增和重做的关卡见[九岛新增关卡与玩法表](../docs/nine-islands/new-levels.md)。
+- 首页「测试模式 · 解锁全部关卡」对本次旅程临时跳过前置条件，59 个地标均可进入。校园安全从 01「雨天校园找险」开始。新增和重做的关卡见[九岛新增关卡与玩法表](../docs/nine-islands/new-levels.md)。
 - 小红花按稳定关卡 ID 保存。守护档案包含闯关进度与小红花排行榜，可在本机添加或切换玩家。原有玩家记录继续使用 `user://prototype-progress-v1.cfg`，每关补发超过旧成绩的差额。
 
 ## 旧关来历
 
-`data/original_levels.json` 记录九岛 60 个地标、26 个原正式关、原 ID、规则引擎、解锁关系、评分参考时长和历史比对。对照 GitHub 主线 `aeded70`、换图前 `510d159`、旧四章 `ce17904`、横屏 `b96cdf7` 和早期 24 关 `edaa408`，旧正式地图地标都能在新九岛找到。
+`data/original_levels.json` 记录九岛 59 个地标、26 个原正式关、原 ID、规则引擎、解锁关系、评分参考时长和历史比对。对照 GitHub 主线 `aeded70`、换图前 `510d159`、旧四章 `ce17904`、横屏 `b96cdf7` 和早期 24 关 `edaa408`，旧正式地图地标都能在新九岛找到。
 
 `fire-patrol`（早期同名睡前防火）、`rainstorm`、`gas-leak`、`scald` 在所核版本只留定义，从未标为可玩，也不在正式进度图中。正式「睡前防火巡查」用 `bedroom-night-check-v2`；正式「暴雨街道找险」用 `rain-street-preparation-v1`。早期定义不重复导入。
 
 ## 编辑入口
+
+### 关卡工作台
+
+Mac 上双击仓库根目录的「打开关卡编辑器.command」。浏览器会打开 `http://127.0.0.1:8787/`，关闭启动用的终端窗口即可停服务。其他系统可以在仓库根目录运行 `node godot-prototype/tools/layout-editor/server.mjs`。
+
+- 左侧按岛屿或名称选关，关卡名称下方显示美术风格和主要玩法。选「试玩本关」会重新进入当前关卡，载入已经准备好的最新草稿。上方菜单直达关内、开场、成功结算、失败结算或岛内地图。
+- 选「编辑」后，在画面上点选、拖动，或在右侧列表选重叠元素。右侧能调整位置、宽高、色调、文案和字体，也能隐藏可单独控制的装饰元素。对应字段按元素类型启用。
+- 「存为草稿」只保存暂存版本。带着尚未存档的修改点击「试玩本关」或切页时，工作台会先暂存同一页。确认后从右上「待确认改动」写入当前关卡布局或审查并写入一批源码。若正式文件已在其他地方被改过，先核对差异再应用。
+
+#### 弹窗目录
+
+工作台顶部的「弹窗目录」支持按位置筛选和按标题、触发条件、源码搜索。目录用卡片网格直接显示每项的位置、触发说明、样式源码、参考缩图和可用的关卡预览入口。点击缩图可放大，点击图片外侧可关闭。[本机弹窗目录](http://127.0.0.1:8787/#popups)
+
+`tools/layout-editor/popup-catalog.json` 是目录数据源。弹窗新增、修改或删除时，在同一批改动更新对应条目、源码位置和截图。截图放在 `tools/layout-editor/popup-screenshots/<id>.webp`，条目的 `screenshot` 记录拍摄时的 Web 草稿编号。外观变化后复拍，暂时无法复拍时移除旧图和该字段。删除弹窗时一并移除条目和截图。校验会检查文件引用和截图归属，弹窗的实际触发与外观在工作台复查。
+
+```sh
+node godot-prototype/tools/layout-editor/check-popup-catalog.mjs
+```
+
+#### Agent 草稿
+
+从仓库根目录运行。布局草稿使用当前页面 ID 和元素路径，右侧属性栏可查看路径。常见页面 ID 如 `runner/campus-rain-check-v1`、`intro/campus-rain-check-v1`。
+
+```sh
+node godot-prototype/tools/layout-editor/review.mjs layout-read intro/campus-rain-check-v1
+node godot-prototype/tools/layout-editor/review.mjs layout intro/campus-rain-check-v1 /path/to/page.json
+```
+
+布局文件包含单页的元素，例如 `{"Card/Start":{"offset":{"x":16,"y":-8},"font_size":30}}`。先读取已有草稿，再把修改合进去。点「试玩本关」或切到对应页面即可读取，布局无需重新导出。
+
+玩法、道具位置、判定区、素材和脚本等改动在草稿工程里做。首次运行 `init` 后，编辑 `godot-prototype/.layout-editor-review/project/` 里的文件，使用原有各类关卡配置和校验方法。随后运行 `build`，在浏览器点「试玩本关」载入新版。浏览器会留在工作台并直达所选关卡。
+
+```sh
+node godot-prototype/tools/layout-editor/review.mjs init
+node godot-prototype/tools/layout-editor/review.mjs build
+node godot-prototype/tools/layout-editor/review.mjs status
+```
+
+构建用 Godot 4.6.2 和相同版本的 Web 发布模板。Mac 上优先使用 `~/Applications/Godot-4.6.2/Godot.app`，其他位置可用 `GODOT_BIN` 指定。共享文件会影响引用它的关卡，确认框会列出本批源码文件。需要移除的文件单独确认并按本机回收站约定处理。
+
+#### 工作台基础预览
+
+新增关卡或修改画风、玩法后，核对 `tools/layout-editor/export-catalog.gd` 的标签。草稿构建会一并导出关卡清单。
+
+更新工作台自己的 Godot 脚本后，重建下列基础预览。日常改关走上述草稿流程。
+
+```sh
+mkdir -p godot-prototype/.layout-editor-web
+godot --headless --path godot-prototype --import
+godot --headless --path godot-prototype --export-release Web .layout-editor-web/index.html
+node godot-prototype/tools/layout-editor/review.mjs catalog
+```
+
+正式导出会把已确认的布局打进游戏资源。比赛平台的部署见[魔搭创空间](https://modelscope.cn/studios/danny3969/little-red-flower)。
+
+### Godot 工程
 
 | 修改内容 | Godot 文件 |
 | --- | --- |

@@ -1,0 +1,240 @@
+{
+  "summary": "年满 12 周岁才能骑自行车上道路。出发前试刹车、查车把。路口离开大车转弯范围，经过停靠车辆减速留距，开门前观察后方。",
+  "sources": [
+    {
+      "publisher": "国务院《道路交通安全法实施条例》第七十二条",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_92d27a3736be4585af2357930349374c.html"
+    },
+    {
+      "publisher": "深圳交警骑行安全提示",
+      "url": "https://szjj.sz.gov.cn/gkmlpt/content/10/10741/mpost_10741971.html"
+    },
+    {
+      "publisher": "《道路交通安全法》第五十七条",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_79dc72ea621f4a9b8adec327abf5d0e1.html"
+    },
+    {
+      "publisher": "安阳法院货车右转事故案例",
+      "url": "https://ayzy.hncourt.gov.cn/public/detail.php?id=7525"
+    },
+    {
+      "publisher": "朝阳区人民检察院开门事故案例",
+      "url": "https://www.bjjc.gov.cn/c/chaoyang/rdxw/301129100.jhtml"
+    },
+    {
+      "publisher": "北京急救中心",
+      "url": "https://120beijing.cn/content/16291?channelId=201"
+    }
+  ],
+  "frames": [
+    {
+      "art": "res://assets/bicycle_comic/tragedy/01.webp",
+      "speaker": "妹妹",
+      "dialogue": "星星书签给你。\n书店见，我们一起读第一章。",
+      "transition": "down",
+      "accent": "e6b776",
+      "music": "normal"
+    },
+    {
+      "art": "res://assets/bicycle_comic/tragedy/02.webp",
+      "speaker": "爸爸",
+      "dialogue": "小禾满 12 岁了。\n妹妹 11 岁，今天跟妈妈走。",
+      "transition": "left",
+      "accent": "dfab79",
+      "music": "normal"
+    },
+    {
+      "art": "res://assets/bicycle_comic/tragedy/03.webp",
+      "speaker": "爸爸",
+      "dialogue": "先试蓝车。\n在停车区，推着它走两步。",
+      "transition": "right",
+      "accent": "eabd79",
+      "music": "normal"
+    },
+    {
+      "art": "res://assets/bicycle_comic/02-brake.webp",
+      "speaker": "爸爸",
+      "dialogue": "捏一下刹把，看看轮子。",
+      "transition": "right",
+      "accent": "e7aa79",
+      "music": "normal",
+      "action": {
+        "type": "brake",
+        "center": [
+          0.47,
+          0.66
+        ],
+        "hint": "捏一下刹把"
+      }
+    },
+    {
+      "art": "res://assets/bicycle_comic/03-wheel.webp",
+      "speaker": "小禾",
+      "dialogue": "我都捏到底了，车轮还在转。",
+      "transition": "down",
+      "accent": "de9779",
+      "music": "normal"
+    },
+    {
+      "art": "res://assets/bicycle_comic/04-switch.webp",
+      "speaker": "爸爸",
+      "dialogue": "蓝车先停这儿。试试红车。\n刹得住，车把也牢。",
+      "transition": "left",
+      "accent": "e5b777",
+      "music": "normal"
+    },
+    {
+      "art": "res://assets/bicycle_comic/tragedy/07.webp",
+      "speaker": "爸爸",
+      "dialogue": "卡扣确认好了。天快黑了，\n把前灯和尾灯打开。",
+      "transition": "up",
+      "accent": "b99b8c",
+      "music": "normal"
+    },
+    {
+      "art": "res://assets/bicycle_comic/tragedy/08.webp",
+      "speaker": "小禾",
+      "dialogue": "地上有自行车标记。\n我沿着箭头，跟在爸爸后面。",
+      "transition": "right",
+      "accent": "8fb29e",
+      "music": "normal",
+      "layout": "wide"
+    },
+    {
+      "art": "res://assets/bicycle_comic/tragedy/09.webp",
+      "speaker": "小禾",
+      "dialogue": "口袋里振了一下。\n到了再看吧。",
+      "transition": "down",
+      "accent": "aa9d85",
+      "music": "quiet"
+    },
+    {
+      "art": "res://assets/bicycle_comic/tragedy/10.webp",
+      "speaker": "爸爸",
+      "dialogue": "红灯，停在线后。右边那辆货车也准备转弯。",
+      "transition": "up",
+      "accent": "ab9586",
+      "music": "quiet"
+    },
+    {
+      "art": "res://assets/bicycle_comic/tragedy/11.webp",
+      "speaker": "路边",
+      "dialogue": "他们在路边等红灯。",
+      "transition": "left",
+      "accent": "9c9f9d",
+      "music": "quiet",
+      "layout": "wide",
+      "action": {
+        "type": "blind_spot",
+        "center": [
+          0.72,
+          0.57
+        ],
+        "alternate_art": "res://assets/bicycle_comic/tragedy/11-cab.webp",
+        "alternate_dialogue": "车身挡住右侧。镜子里只看得到一小块。",
+        "hint": "横划切换视角",
+        "label": "换视角"
+      },
+      "monochrome": true
+    },
+    {
+      "art": "res://assets/bicycle_comic/tragedy/12.webp",
+      "speaker": "爸爸",
+      "dialogue": "货车转过去了。绿灯，\n再看一眼，没车了再走。",
+      "transition": "up",
+      "accent": "8fa99e",
+      "music": "quiet",
+      "layout": "wide"
+    },
+    {
+      "art": "res://assets/bicycle_comic/tragedy/13.webp",
+      "speaker": "爸爸",
+      "dialogue": "书店就在前面。\n慢一点，离停着的车远些。",
+      "transition": "right",
+      "accent": "988a83",
+      "music": "quiet"
+    },
+    {
+      "art": "res://assets/bicycle_comic/tragedy/14.webp",
+      "speaker": "街边",
+      "dialogue": "车里的人伸手推开门。\n书店门口，妹妹抬起头。",
+      "transition": "left",
+      "accent": "897779",
+      "music": "quiet"
+    },
+    {
+      "art": "res://assets/bicycle_comic/tragedy/15.webp",
+      "speaker": "路面",
+      "dialogue": "书签掉在车道边。",
+      "transition": "cut",
+      "accent": "686a70",
+      "music": "silent"
+    },
+    {
+      "art": "res://assets/bicycle_comic/tragedy/16.webp",
+      "speaker": "爸爸",
+      "dialogue": "小禾，听得见吗？\n有谁能帮忙报警？",
+      "transition": "up",
+      "accent": "717480",
+      "music": "silent"
+    },
+    {
+      "art": "res://assets/bicycle_comic/tragedy/17.webp",
+      "speaker": "爸爸",
+      "dialogue": "看看街牌，我们现在在哪儿？",
+      "transition": "right",
+      "accent": "747a84",
+      "music": "silent",
+      "action": {
+        "type": "emergency",
+        "center": [
+          0.725,
+          0.392
+        ],
+        "hint": "点街牌，报出地点",
+        "after_dialogue": "青榆路书店前，一名孩子骑车被撞，有意识。请回拨这个来电号码。",
+        "operator_dialogue": "请说清楚地点、伤情和回拨号码。"
+      }
+    },
+    {
+      "art": "res://assets/bicycle_comic/tragedy/18.webp",
+      "speaker": "书店门口",
+      "dialogue": "妈妈接起电话。\n妹妹手里还捧着那本书。",
+      "transition": "left",
+      "accent": "837689",
+      "music": "silent"
+    },
+    {
+      "art": "res://assets/bicycle_comic/tragedy/19.webp",
+      "speaker": "妹妹",
+      "dialogue": "哥，书给你留着呢。\n医生说，你还要住一阵子。",
+      "transition": "cut",
+      "accent": "8b95a3",
+      "music": "reprise"
+    },
+    {
+      "art": "res://assets/bicycle_comic/tragedy/20.webp",
+      "speaker": "妹妹",
+      "dialogue": "我们从第一章开始吧。",
+      "transition": "down",
+      "accent": "ba9d81",
+      "music": "reprise",
+      "action": {
+        "type": "bookmark",
+        "center": [
+          0.145,
+          0.52
+        ],
+        "target": [
+          0.83,
+          0.53
+        ],
+        "hint": "把星星书签放进书里",
+        "after_dialogue": "那天，妹妹把第一章念给他听。",
+        "after_art": "res://assets/bicycle_comic/tragedy/20-ready.webp",
+        "label": ""
+      }
+    }
+  ],
+  "story_title": "没赴成的约"
+}

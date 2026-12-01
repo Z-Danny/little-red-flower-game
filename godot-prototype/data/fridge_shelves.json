@@ -1,0 +1,305 @@
+{
+  "title": "冰箱收纳挑战",
+  "time_limit_seconds": 150,
+  "chill_bonus_seconds": 5,
+  "opening": "三件同类合成一份，每柜收六份后上锁。熟食放保鲜柜，每放对一份进冷藏柜，加 5 秒。",
+  "result": "食材都收纳打包了",
+  "knowledge": "保鲜柜是存放熟食和即食菜的冷藏区。生熟分开，包装食品按标签存放，沾了生肉汁的即食食物要丢弃。",
+  "background": "res://assets/scene_actions/food-fridge-check-v1/kitchen-life.webp",
+  "shelf_art": "res://assets/scene_actions/food-fridge-check-v1/ice-grid-shelf.webp",
+  "slot_focus_art": "res://assets/scene_actions/food-fridge-check-v1/generated-slot-focus.webp",
+  "pollution_badge_art": "res://assets/scene_actions/food-fridge-check-v1/generated-pollution-badge.webp",
+  "bin_art": "res://assets/scene_actions/food-fridge-check-v1/waste-bin.webp",
+  "bin_lid": "res://assets/scene_actions/food-fridge-check-v1/waste-bin-lid.webp",
+  "foods": {
+    "tomato": {
+      "label": "番茄",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-tomato.webp",
+      "storage": "produce",
+      "storage_hint": "这份新鲜果蔬要短期保鲜，放到果蔬柜。",
+      "storage_situation": "熟透的番茄，准备留到晚饭做菜。"
+    },
+    "greens": {
+      "label": "小白菜",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-greens.webp",
+      "storage": "produce",
+      "storage_hint": "这份新鲜果蔬要短期保鲜，放到果蔬柜。",
+      "storage_situation": "刚买回来的小白菜，明天炒。"
+    },
+    "egg": {
+      "label": "鸡蛋",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-egg.webp",
+      "storage": "chill",
+      "storage_hint": "带壳鸡蛋冷藏"
+    },
+    "sauce": {
+      "label": "开封辣酱",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-sauce.webp",
+      "storage": "chill",
+      "storage_hint": "开封后按标签冷藏",
+      "storage_situation": "午饭开了瓶辣酱，标签写着开封后冷藏。"
+    },
+    "pork": {
+      "label": "密封生猪排",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-pork.webp",
+      "storage": "chill",
+      "storage_hint": "密封后短期冷藏，生熟分开",
+      "storage_situation": "今晚要用的生猪排，刚分装密封。"
+    },
+    "cooked": {
+      "label": "番茄炒蛋",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-cooked.webp",
+      "storage": "fresh",
+      "storage_hint": "番茄炒蛋是熟食，密封后放保鲜柜，和生食分开。",
+      "storage_situation": "晚饭剩下的番茄炒蛋，刚装进保鲜盒。"
+    },
+    "dumpling": {
+      "label": "速冻饺子",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-dumpling.webp",
+      "storage": "freeze",
+      "storage_hint": "按包装说明保持冷冻",
+      "storage_situation": "刚买回家的速冻饺子，打算周末再煮。"
+    },
+    "salad": {
+      "label": "即食沙拉",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-salad.webp",
+      "storage": "fresh",
+      "storage_hint": "沙拉已经洗净装盒，放保鲜柜并尽快吃完。",
+      "storage_situation": "切好的即食沙拉，已经盖好盒盖。"
+    },
+    "grapes": {
+      "label": "葡萄",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-grapes.webp",
+      "storage": "produce",
+      "storage_hint": "这份新鲜果蔬要短期保鲜，放到果蔬柜。"
+    },
+    "carrot": {
+      "label": "胡萝卜",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-carrot.webp",
+      "storage": "produce",
+      "storage_hint": "这份新鲜果蔬要短期保鲜，放到果蔬柜。"
+    },
+    "cheese": {
+      "label": "奶酪",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-cheese.webp",
+      "storage": "chill",
+      "storage_hint": "按包装说明冷藏"
+    },
+    "strawberry": {
+      "label": "草莓",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-strawberry.webp",
+      "storage": "produce",
+      "storage_hint": "这份新鲜果蔬要短期保鲜，放到果蔬柜。",
+      "storage_situation": "草莓刚买回来，想留到明天当点心。"
+    },
+    "mushroom": {
+      "label": "香菇",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-mushroom.webp",
+      "storage": "produce",
+      "storage_hint": "这份新鲜果蔬要短期保鲜，放到果蔬柜。"
+    },
+    "corn": {
+      "label": "速冻玉米",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-corn.webp",
+      "storage": "freeze",
+      "storage_hint": "按包装说明保持冷冻"
+    },
+    "tofu": {
+      "label": "豆腐",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-tofu.webp",
+      "storage": "chill",
+      "storage_hint": "按包装说明冷藏"
+    },
+    "blueberry": {
+      "label": "冷冻蓝莓",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-blueberry.webp",
+      "storage": "freeze",
+      "storage_hint": "按包装说明保持冷冻",
+      "storage_situation": "这袋是做奶昔用的冷冻蓝莓。"
+    },
+    "mackerel": {
+      "label": "冷冻鲭鱼",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-mackerel.webp",
+      "storage": "freeze",
+      "storage_hint": "保持冷冻，使用前再解冻"
+    },
+    "pumpkin": {
+      "label": "南瓜",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-pumpkin.webp",
+      "storage": "pantry",
+      "storage_hint": "完整的小南瓜放阴凉干燥处。",
+      "storage_situation": "这几个小南瓜完整无伤，还没切开。"
+    },
+    "milk": {
+      "label": "低温牛奶",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-milk.webp",
+      "storage": "chill",
+      "storage_hint": "低温奶按包装说明冷藏",
+      "storage_situation": "早餐用的低温牛奶，还没有开封。"
+    },
+    "spoiled": {
+      "label": "沾了生肉汁的凉拌黄瓜",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/contaminated-cucumber.webp"
+    },
+    "rice": {
+      "label": "大米",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-rice.webp",
+      "storage": "pantry",
+      "storage_hint": "大米密封、防潮，放阴凉干燥的干货柜。",
+      "storage_situation": "新买的一袋大米，袋口封好了。"
+    },
+    "noodles": {
+      "label": "干挂面",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-noodles.webp",
+      "storage": "pantry",
+      "storage_hint": "干挂面扎紧袋口，放阴凉干燥的干货柜。",
+      "storage_situation": "挂面开过包，袋口已经扎紧。"
+    },
+    "oats": {
+      "label": "燕麦片",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-oats.webp",
+      "storage": "pantry",
+      "storage_hint": "干燕麦片密封后，按标签放干货柜。",
+      "storage_situation": "早饭用的燕麦片，已经盖紧罐盖。"
+    },
+    "broccoli": {
+      "label": "煮熟的西兰花",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-cooked-broccoli.webp",
+      "storage": "fresh",
+      "storage_hint": "煮熟的西兰花放保鲜柜，和生食分开。"
+    },
+    "cooked_chicken": {
+      "label": "红烧鸡腿",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-cooked-chicken.webp",
+      "storage": "fresh",
+      "storage_hint": "装盒的熟鸡腿放保鲜柜，和生食分开。"
+    },
+    "sandwich": {
+      "label": "即食三明治",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-sandwich.webp",
+      "storage": "fresh",
+      "storage_hint": "这盒三明治是即食食品，按标签放保鲜柜。"
+    },
+    "steamed_fish": {
+      "label": "清蒸鱼",
+      "art": "res://assets/scene_actions/food-fridge-check-v1/shelf-steamed-fish.webp",
+      "storage": "fresh",
+      "storage_hint": "清蒸鱼已经做熟并装盒，放保鲜柜。"
+    },
+    "flour": {
+      "label": "面粉",
+      "art": "res://assets/find_three/props/flour.webp",
+      "storage": "pantry",
+      "storage_hint": "这包面粉放阴凉干燥的干货柜，避免受潮。"
+    },
+    "crackers": {
+      "label": "未开封的饼干",
+      "art": "res://assets/find_three/props/crackers.webp",
+      "storage": "pantry",
+      "storage_hint": "包装写着防潮，放阴凉干燥的干货柜。"
+    },
+    "peas": {
+      "label": "速冻青豆",
+      "art": "res://assets/find_three/props/peas.webp",
+      "storage": "freeze",
+      "storage_hint": "包装标明需冷冻，放冷冻柜。"
+    },
+    "mantou": {
+      "label": "速冻馒头",
+      "art": "res://assets/find_three/props/mantou.webp",
+      "storage": "freeze",
+      "storage_hint": "这袋是速冻馒头，按包装要求放冷冻柜。"
+    }
+  },
+  "fresh_art": "res://assets/scene_actions/food-fridge-check-v1/storybook-fresh-open.webp",
+  "fresh_closed_art": "res://assets/scene_actions/food-fridge-check-v1/storybook-fresh-closed.webp",
+  "cold_art": "res://assets/scene_actions/food-fridge-check-v1/storybook-cold-open.webp",
+  "freeze_art": "res://assets/scene_actions/food-fridge-check-v1/storybook-freeze-open.webp",
+  "dialog_art": "res://assets/scene_actions/food-fridge-check-v1/storage-dialog.webp",
+  "sources": [
+    {
+      "publisher": "中国疾病预防控制中心",
+      "url": "https://www.chinacdc.cn/jkts/202507/t20250708_308252.html"
+    },
+    {
+      "publisher": "国家卫生健康委",
+      "url": "https://www.nhc.gov.cn/bgt/2016dyqg/201707/152c15075eeb473c811fe403f9853d08/files/1745206579600_69134.pdf"
+    },
+    {
+      "publisher": "市场监管总局",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_5b6bf112deb548d5bf21eed62d3e02fe.html"
+    },
+    {
+      "publisher": "湖北省卫生健康委员会",
+      "url": "https://wjw.hubei.gov.cn/bmdt/jkhb/spyy/202004/t20200430_2256697.shtml"
+    }
+  ],
+  "produce_art": "res://assets/scene_actions/food-fridge-check-v1/storybook-produce-open.webp",
+  "pantry_art": "res://assets/scene_actions/food-fridge-check-v1/storybook-pantry-open.webp",
+  "cold_closed_art": "res://assets/scene_actions/food-fridge-check-v1/storybook-cold-closed.webp",
+  "produce_closed_art": "res://assets/scene_actions/food-fridge-check-v1/storybook-produce-closed.webp",
+  "pantry_closed_art": "res://assets/scene_actions/food-fridge-check-v1/storybook-pantry-closed.webp",
+  "freeze_closed_art": "res://assets/scene_actions/food-fridge-check-v1/storybook-freeze-closed.webp",
+  "storage_count_art": "res://assets/scene_actions/food-fridge-check-v1/storybook-count.webp",
+  "storage_complete_art": "res://assets/scene_actions/food-fridge-check-v1/storybook-count-complete.webp",
+  "storage_lock_art": "res://assets/scene_actions/food-fridge-check-v1/full-cabinet-lock.webp",
+  "storage_plate_art": "res://assets/scene_actions/food-fridge-check-v1/three-well-plate.webp",
+  "delivery_box_art": "res://assets/scene_actions/food-fridge-check-v1/full-storage-carton.webp",
+  "shelves": [
+    [
+      ["tomato", "tomato", ""],
+      ["pork", "pork", "spoiled"],
+      ["salad", "carrot", ""],
+      ["tofu", "tofu", ""],
+      ["blueberry", "blueberry", ""],
+      ["milk", "milk", ""],
+      ["broccoli", "broccoli", ""],
+      ["sandwich", "sandwich", ""]
+    ],
+    [
+      ["rice", "tomato", "greens"],
+      ["strawberry", "pork", "cooked"],
+      ["", "grapes", "grapes"],
+      ["sauce", "cheese", "corn"],
+      ["", "blueberry", "mackerel"],
+      ["spoiled", "milk", "noodles"],
+      ["flour", "flour", ""],
+      ["crackers", "crackers", ""]
+    ],
+    [
+      ["greens", "", "greens"],
+      ["cooked", "", "cooked"],
+      ["grapes", "", ""],
+      ["cheese", "", "cheese"],
+      ["mackerel", "", "mackerel"],
+      ["noodles", "", "noodles"],
+      ["broccoli", "flour", "cooked_chicken"],
+      ["peas", "sandwich", "crackers"]
+    ],
+    [
+      ["egg", "", "egg"],
+      ["dumpling", "", "dumpling"],
+      ["salad", "", "salad"],
+      ["corn", "", "corn"],
+      ["", "", "pumpkin"],
+      ["oats", "", "oats"],
+      ["cooked_chicken", "cooked_chicken", ""],
+      ["steamed_fish", "steamed_fish", ""]
+    ],
+    [
+      ["egg", "rice", "rice"],
+      ["mushroom", "mushroom", "dumpling"],
+      ["spoiled", "carrot", "carrot"],
+      ["sauce", "sauce", "tofu"],
+      ["", "", "oats"],
+      ["peas", "peas", ""],
+      ["mantou", "mantou", ""]
+    ],
+    [
+      ["strawberry", "spoiled", "strawberry"],
+      ["spoiled", "mushroom", ""],
+      ["pumpkin", "pumpkin", ""],
+      ["steamed_fish", "mantou", ""]
+    ]
+  ]
+}

@@ -1,0 +1,448 @@
+{
+  "levels": {
+    "first-aid-fainting": {
+      "media": "faint",
+      "stages": {
+        "start": {
+          "title": "靠近前，点出两处需要避开的地方",
+          "art": "faint",
+          "actions": [
+            {
+              "label": "车道",
+              "x": 416,
+              "y": 150,
+              "to": "steps"
+            },
+            {
+              "label": "台阶",
+              "x": 344,
+              "y": 333,
+              "to": "cars"
+            }
+          ]
+        },
+        "steps": {
+          "title": "还有一处要避开",
+          "art": "faint",
+          "actions": [
+            {
+              "label": "台阶",
+              "x": 344,
+              "y": 333,
+              "to": "wake"
+            }
+          ]
+        },
+        "cars": {
+          "title": "还有一处要避开",
+          "art": "faint",
+          "actions": [
+            {
+              "label": "车道",
+              "x": 416,
+              "y": 150,
+              "to": "wake"
+            }
+          ]
+        },
+        "wake": {
+          "title": "平地上有人倒下。轻拍两侧肩膀并呼喊",
+          "art": "faint",
+          "actions": [
+            {
+              "label": "轻拍左肩",
+              "x": 185,
+              "y": 478,
+              "to": "right"
+            },
+            {
+              "label": "用力摇晃",
+              "x": 420,
+              "y": 881,
+              "to": "!可能加重损伤"
+            }
+          ]
+        },
+        "right": {
+          "title": "轻拍另一侧肩膀，大声问他怎么了",
+          "art": "faint",
+          "actions": [
+            {
+              "label": "拍右肩呼喊",
+              "x": 201,
+              "y": 511,
+              "to": "call"
+            },
+            {
+              "label": "掐人中",
+              "x": 416,
+              "y": 881,
+              "to": "!对方仍无反应，呼救被耽搁了"
+            }
+          ]
+        },
+        "call": {
+          "title": "没有回应。指定一位路人立即呼救",
+          "art": "faint",
+          "actions": [
+            {
+              "label": "路人",
+              "x": 130,
+              "y": 293,
+              "to": "observe",
+              "target": "拨打 120",
+              "tx": 410,
+              "ty": 805,
+              "icon": "res://assets/emergency_practice/witness.png"
+            },
+            {
+              "label": "围观拍照",
+              "x": 414,
+              "y": 882,
+              "to": "!人群挡住了救援通道"
+            }
+          ]
+        },
+        "observe": {
+          "title": "保持气道通畅，观察胸口的起伏",
+          "art": "faint",
+          "actions": [
+            {
+              "label": "观察胸口",
+              "x": 231,
+              "y": 480,
+              "to": "assess"
+            },
+            {
+              "label": "喂水",
+              "x": 420,
+              "y": 881,
+              "to": "!水可能误入气道"
+            }
+          ]
+        },
+        "assess": {
+          "title": "观察胸部标记，判断呼吸",
+          "art": "faint",
+          "actions": [
+            {
+              "label": "规律起伏",
+              "x": 145,
+              "y": 881,
+              "to": "breath"
+            },
+            {
+              "label": "无正常呼吸",
+              "x": 417,
+              "y": 881,
+              "to": "no_breath"
+            }
+          ],
+          "breathing": true
+        },
+        "hand": {
+          "title": "无外伤迹象。把远侧手背托到近侧脸颊",
+          "art": "faint",
+          "actions": [
+            {
+              "label": "远侧手",
+              "x": 308,
+              "y": 460,
+              "to": "knee",
+              "target": "近侧脸颊",
+              "tx": 151,
+              "ty": 483
+            }
+          ]
+        },
+        "knee": {
+          "title": "屈起远侧膝，向自己一侧轻轻翻转",
+          "art": "faint",
+          "actions": [
+            {
+              "label": "远侧膝",
+              "x": 375,
+              "y": 520,
+              "to": "blanket",
+              "target": "朝向自己",
+              "tx": 236,
+              "ty": 641
+            }
+          ]
+        },
+        "blanket": {
+          "title": "侧卧后保持口鼻通畅，再给他保暖",
+          "art": "side",
+          "actions": [
+            {
+              "label": "薄毯",
+              "x": 142,
+              "y": 813,
+              "to": "wait",
+              "target": "躯干",
+              "tx": 224,
+              "ty": 461,
+              "icon": "res://assets/emergency_practice/blanket.png"
+            }
+          ]
+        },
+        "wait": {
+          "title": "留在身边，持续观察呼吸",
+          "art": "side",
+          "actions": [
+            {
+              "label": "等候救护车",
+              "x": 289,
+              "y": 882,
+              "to": "win"
+            }
+          ]
+        },
+        "cpr": {
+          "title": "没有正常呼吸。请路人取 AED，立即开始按压",
+          "art": "faint",
+          "actions": [
+            {
+              "label": "交接按压练习",
+              "x": 287,
+              "y": 881,
+              "to": "win_cpr"
+            }
+          ]
+        }
+      },
+      "seconds": 80,
+      "summary": "无反应时立即呼救、拨打120，判断有无正常呼吸。有正常呼吸且无创伤嫌疑，可侧卧保暖并持续观察。",
+      "sources": [
+        "https://www.nhc.gov.cn/xcs/c100122/202405/f251e896a50a49ff8c632b4b3da93126/files/1734001844015_12363.pdf"
+      ]
+    },
+    "first-aid-airway": {
+      "media": "airway",
+      "stages": {
+        "start": {
+          "title": "饭桌旁传来响亮的咳嗽声",
+          "art": "airway",
+          "actions": [
+            {
+              "label": "鼓励继续咳嗽",
+              "x": 155,
+              "y": 881,
+              "to": "severe"
+            },
+            {
+              "label": "伸手抠喉",
+              "x": 420,
+              "y": 881,
+              "to": "!盲目抠挖可能把异物推深"
+            }
+          ]
+        },
+        "severe": {
+          "title": "现在他已经说不出话，也咳不出声",
+          "art": "airway",
+          "actions": [
+            {
+              "label": "喊大人",
+              "x": 172,
+              "y": 810,
+              "to": "adult",
+              "target": "呼叫 120",
+              "tx": 409,
+              "ty": 715
+            },
+            {
+              "label": "继续等待",
+              "x": 413,
+              "y": 881,
+              "to": "!他已经无法有效咳嗽"
+            }
+          ]
+        },
+        "adult": {
+          "title": "成人接手。让他前倾，用掌根拍击两肩胛骨之间",
+          "art": "back",
+          "actions": [
+            {
+              "label": "拍背",
+              "x": 290,
+              "y": 397,
+              "to": "locate",
+              "times": 5
+            }
+          ]
+        },
+        "locate": {
+          "title": "拍背后仍梗阻。在成人模型上放好拳眼",
+          "art": "torso",
+          "actions": [
+            {
+              "label": "拳头",
+              "x": 140,
+              "y": 810,
+              "to": "push",
+              "target": "",
+              "tx": 291,
+              "ty": 532,
+              "error": "位置偏了，找肚脐上两横指、胸骨下方",
+              "icon": "res://assets/emergency_practice/fist.png"
+            }
+          ]
+        },
+        "push": {
+          "title": "成人从身后施救。沿箭头向内上方划动",
+          "art": "torso",
+          "actions": [
+            {
+              "label": "拳头 ↖",
+              "x": 291,
+              "y": 532,
+              "to": "expel",
+              "target": "",
+              "tx": 251,
+              "ty": 461,
+              "swipe": true,
+              "times": 3,
+              "icon": "res://assets/emergency_practice/fist.png"
+            }
+          ]
+        },
+        "expel": {
+          "title": "异物排出，他又能呼吸了",
+          "art": "relief",
+          "actions": [
+            {
+              "label": "陪同就医",
+              "x": 145,
+              "y": 881,
+              "to": "win"
+            },
+            {
+              "label": "练独处自救",
+              "x": 410,
+              "y": 881,
+              "to": "chair"
+            }
+          ]
+        },
+        "chair": {
+          "title": "成人独处已呼救。上腹抵住牢固圆钝的椅背",
+          "art": "chair",
+          "actions": [
+            {
+              "label": "上腹部",
+              "x": 295,
+              "y": 648,
+              "to": "self",
+              "target": "椅背",
+              "tx": 290,
+              "ty": 226
+            }
+          ]
+        },
+        "self": {
+          "title": "俯身压向椅背，让压力朝内上方",
+          "art": "chair",
+          "actions": [
+            {
+              "label": "俯身",
+              "x": 290,
+              "y": 183,
+              "to": "win",
+              "target": "圆钝椅背",
+              "tx": 277,
+              "ty": 263
+            }
+          ]
+        }
+      },
+      "seconds": 85,
+      "summary": "能有效咳嗽就鼓励咳嗽。成人严重梗阻立即呼救，最多五次拍背，仍无效再最多五次腹部冲击，交替进行。异物排出即停，失去反应转心肺复苏。儿童目击者先喊大人、拨120。",
+      "sources": [
+        "https://www.fuzhou.gov.cn/zgfzzt/swjw/fzwj/jkkp/202601/t20260108_5268351.htm",
+        "https://hsz.jiaxing.gov.cn/art/2021/8/9/art_1229558332_401.html"
+      ]
+    },
+    "water-riverside-check-v1": {
+      "media": "river",
+      "stages": {
+        "start": {
+          "title": "有人落水！先移动自己的站位",
+          "art": "rescue",
+          "actions": [
+            {
+              "label": "自己",
+              "x": 152,
+              "y": 581,
+              "to": "shout",
+              "target": "护栏后方",
+              "tx": 266,
+              "ty": 783,
+              "fatal": "停在岸沿，脚底打滑，巡护员拉你退回。"
+            }
+          ]
+        },
+        "shout": {
+          "title": "从安全处大声叫人来帮忙",
+          "art": "rescue",
+          "actions": [
+            {
+              "label": "有人落水！",
+              "x": 152,
+              "y": 881,
+              "to": "phone"
+            },
+            {
+              "label": "手拉手去救",
+              "x": 415,
+              "y": 881,
+              "to": "fail_chain"
+            }
+          ]
+        },
+        "phone": {
+          "title": "用手机报警，报清滨河公园的位置",
+          "art": "rescue",
+          "actions": [
+            {
+              "label": "拨 110 报位置",
+              "x": 290,
+              "y": 881,
+              "to": "ring"
+            }
+          ]
+        },
+        "ring": {
+          "title": "留在护栏后，把浮具投向落水者身旁",
+          "art": "rescue",
+          "actions": [
+            {
+              "label": "救生圈",
+              "x": 141,
+              "y": 737,
+              "to": "win",
+              "target": "落水者身旁",
+              "tx": 324,
+              "ty": 368,
+              "icon": "res://assets/emergency_practice/ring.png"
+            },
+            {
+              "label": "自己下水",
+              "x": 421,
+              "y": 817,
+              "to": "fail_water",
+              "target": "落水者身旁",
+              "tx": 324,
+              "ty": 368
+            }
+          ]
+        }
+      },
+      "seconds": 50,
+      "summary": "孩子遇到落水者，在安全处呼救、报警，可投递浮具。下水或拉人链可能让更多人落水。",
+      "sources": [
+        "https://jw.beijing.gov.cn/xxgk/2024zcwj/2024qtwj/202407/t20240722_3756487.html"
+      ]
+    }
+  }
+}

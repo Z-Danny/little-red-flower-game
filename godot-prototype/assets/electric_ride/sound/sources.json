@@ -1,0 +1,5 @@
+{
+  "tape-out, tape-in, dial, seat, flip, start": "本关本地原创程序合成，无第三方采样；允许随本项目使用、修改和分发。",
+  "configured_runner/audio": "复用工程内置动作与环境 WAV，来源 tools/prepare_configured_audio.mjs 及其调用的项目合成器；沿用原工程授权。",
+  "journey_sfx": "取放、放大镜提示、正确、错误及结算沿用原工程音效，来源 tools/prepare_journey_sfx.mjs；沿用原工程授权。"
+}

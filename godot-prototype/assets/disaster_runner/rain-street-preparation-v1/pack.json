@@ -124,7 +124,7 @@
       }
     ],
     "summary": "暴雨时尽量不出行；必须出行时避开深积水、井盖、电线、广告牌和低洼地下空间。",
-    "opening": "90 秒内圈出 7 处隐患。误点扣 5 秒；重复点已发现目标不扣时。",
+    "opening": "50 秒内找出 7 处隐患。误点扣 5 秒。",
     "safety": "圈选与结局是灾前安全方案示意，不代表洪水被消除。现实中非必要不外出，遵从当地预警与疏散指令。",
     "timeout": "时间到了，还有隐患未找到。再挑战一次吧。",
     "finishTitle": "把危险留在安全距离之外",
@@ -133,19 +133,19 @@
   "skin": {
     "width": 720,
     "height": 1280,
-    "scene": "res://assets/disaster_runner/rain-street-preparation-v1/scene.webp",
-    "clean": "res://assets/disaster_runner/rain-street-preparation-v1/clean.webp",
-    "ending": "res://assets/disaster_runner/rain-street-preparation-v1/ending.webp",
-    "mask": "res://assets/disaster_runner/rain-street-preparation-v1/mask.png",
+    "scene": "res://assets/disaster_runner/rain-street-preparation-v1/mixed-weather-v1/scene.webp",
+    "clean": "res://assets/disaster_runner/rain-street-preparation-v1/mixed-weather-v1/clean.webp",
+    "ending": "res://assets/disaster_runner/rain-street-preparation-v1/mixed-weather-v1/ending.webp",
+    "mask": "res://assets/disaster_runner/rain-street-preparation-v1/mixed-weather-v1/mask.png",
     "sprites": {
       "pool": {
-        "src": "res://assets/disaster_runner/rain-street-preparation-v1/pool.png",
-        "icon": "res://assets/disaster_runner/rain-street-preparation-v1/pool-icon.png",
+        "src": "res://assets/disaster_runner/rain-street-preparation-v1/mixed-weather-v1/pool.png",
+        "icon": "res://assets/disaster_runner/rain-street-preparation-v1/mixed-weather-v1/pool-icon.png",
         "box": {
-          "x": 243,
-          "y": 455,
-          "w": 201,
-          "h": 167
+          "x": 244,
+          "y": 783,
+          "w": 270,
+          "h": 94
         },
         "color": [
           255,
@@ -157,13 +157,13 @@
         "fixed": false
       },
       "manhole": {
-        "src": "res://assets/disaster_runner/rain-street-preparation-v1/manhole.png",
-        "icon": "res://assets/disaster_runner/rain-street-preparation-v1/manhole-icon.png",
+        "src": "res://assets/disaster_runner/rain-street-preparation-v1/mixed-weather-v1/manhole.png",
+        "icon": "res://assets/disaster_runner/rain-street-preparation-v1/mixed-weather-v1/manhole-icon.png",
         "box": {
-          "x": 72,
-          "y": 785,
-          "w": 190,
-          "h": 59
+          "x": 312,
+          "y": 713,
+          "w": 130,
+          "h": 60
         },
         "color": [
           0,
@@ -175,13 +175,13 @@
         "fixed": false
       },
       "cable": {
-        "src": "res://assets/disaster_runner/rain-street-preparation-v1/cable.png",
-        "icon": "res://assets/disaster_runner/rain-street-preparation-v1/cable-icon.png",
+        "src": "res://assets/disaster_runner/rain-street-preparation-v1/mixed-weather-v1/cable.png",
+        "icon": "res://assets/disaster_runner/rain-street-preparation-v1/mixed-weather-v1/cable-icon.png",
         "box": {
-          "x": 530,
-          "y": 260,
-          "w": 117,
-          "h": 181
+          "x": 533,
+          "y": 326,
+          "w": 66,
+          "h": 128
         },
         "color": [
           0,
@@ -193,13 +193,13 @@
         "fixed": false
       },
       "sign": {
-        "src": "res://assets/disaster_runner/rain-street-preparation-v1/sign.png",
-        "icon": "res://assets/disaster_runner/rain-street-preparation-v1/sign-icon.png",
+        "src": "res://assets/disaster_runner/rain-street-preparation-v1/mixed-weather-v1/sign.png",
+        "icon": "res://assets/disaster_runner/rain-street-preparation-v1/mixed-weather-v1/sign-icon.png",
         "box": {
-          "x": 387,
-          "y": 105,
-          "w": 102,
-          "h": 164
+          "x": 61,
+          "y": 322,
+          "w": 140,
+          "h": 117
         },
         "color": [
           255,
@@ -211,13 +211,13 @@
         "fixed": false
       },
       "car": {
-        "src": "res://assets/disaster_runner/rain-street-preparation-v1/car.png",
-        "icon": "res://assets/disaster_runner/rain-street-preparation-v1/car-icon.png",
+        "src": "res://assets/disaster_runner/rain-street-preparation-v1/mixed-weather-v1/car.png",
+        "icon": "res://assets/disaster_runner/rain-street-preparation-v1/mixed-weather-v1/car-icon.png",
         "box": {
-          "x": 21,
-          "y": 499,
-          "w": 198,
-          "h": 117
+          "x": 101,
+          "y": 625,
+          "w": 189,
+          "h": 107
         },
         "color": [
           255,
@@ -229,13 +229,13 @@
         "fixed": false
       },
       "garage": {
-        "src": "res://assets/disaster_runner/rain-street-preparation-v1/garage.png",
-        "icon": "res://assets/disaster_runner/rain-street-preparation-v1/garage-icon.png",
+        "src": "res://assets/disaster_runner/rain-street-preparation-v1/mixed-weather-v1/garage.png",
+        "icon": "res://assets/disaster_runner/rain-street-preparation-v1/mixed-weather-v1/garage-icon.png",
         "box": {
-          "x": 446,
-          "y": 501,
-          "w": 184,
-          "h": 160
+          "x": 492,
+          "y": 552,
+          "w": 174,
+          "h": 109
         },
         "color": [
           0,
@@ -247,13 +247,13 @@
         "fixed": false
       },
       "person": {
-        "src": "res://assets/disaster_runner/rain-street-preparation-v1/person.png",
-        "icon": "res://assets/disaster_runner/rain-street-preparation-v1/person-icon.png",
+        "src": "res://assets/disaster_runner/rain-street-preparation-v1/mixed-weather-v1/person.png",
+        "icon": "res://assets/disaster_runner/rain-street-preparation-v1/mixed-weather-v1/person-icon.png",
         "box": {
-          "x": 439,
-          "y": 695,
-          "w": 152,
-          "h": 469
+          "x": 548,
+          "y": 725,
+          "w": 101,
+          "h": 173
         },
         "color": [
           255,
@@ -287,7 +287,123 @@
         }
       ]
     ],
-    "faces": {}
+    "faces": {},
+    "art_style": "混合风",
+    "streetScene": {
+      "drawOrder": [
+        "tree",
+        "garage",
+        "sign",
+        "cable",
+        "car",
+        "manhole",
+        "pool",
+        "person"
+      ],
+      "scenery": {
+        "tree": {
+          "src": "res://assets/disaster_runner/rain-street-preparation-v1/mixed-weather-v1/tree.png",
+          "box": {
+            "x": 42,
+            "y": 451,
+            "w": 252,
+            "h": 246
+          }
+        }
+      },
+      "sway": {
+        "tree": {
+          "pivot": {
+            "x": 77,
+            "y": 695
+          },
+          "degrees": 2.3,
+          "period": 3.45,
+          "phase": 0.7
+        },
+        "cable": {
+          "pivot": {
+            "x": 548,
+            "y": 326
+          },
+          "degrees": 6.4,
+          "period": 2.3,
+          "phase": 1.1
+        }
+      },
+      "whirlpool": {
+        "center": {
+          "x": 367,
+          "y": 830
+        },
+        "radius": {
+          "x": 91,
+          "y": 25
+        }
+      },
+      "critical": {
+        "x": 44,
+        "y": 307,
+        "w": 639,
+        "h": 640
+      },
+      "barricades": {
+        "src": "res://assets/disaster_runner/rain-street-preparation-v1/mixed-weather-v1/barricade.png",
+        "zones": {
+          "pool": {
+            "x": 285,
+            "y": 834,
+            "w": 166,
+            "h": 66
+          },
+          "manhole": {
+            "x": 315,
+            "y": 746,
+            "w": 126,
+            "h": 50
+          },
+          "cable": {
+            "x": 539,
+            "y": 678,
+            "w": 121,
+            "h": 48
+          },
+          "sign": {
+            "x": 49,
+            "y": 683,
+            "w": 89,
+            "h": 36
+          },
+          "car": {
+            "x": 135,
+            "y": 698,
+            "w": 124,
+            "h": 50
+          },
+          "garage": {
+            "x": 505,
+            "y": 613,
+            "w": 150,
+            "h": 60
+          },
+          "person": {
+            "x": 530,
+            "y": 886,
+            "w": 120,
+            "h": 48
+          }
+        }
+      },
+      "shortNames": {
+        "pool": "低洼积水",
+        "manhole": "异常井盖",
+        "cable": "低垂断线",
+        "sign": "松动招牌",
+        "car": "树下停车",
+        "garage": "地下车库",
+        "person": "涉水行人"
+      }
+    }
   },
   "safe_hold_ms": 650
 }

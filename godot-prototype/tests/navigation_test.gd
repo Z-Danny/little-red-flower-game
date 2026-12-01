@@ -22,9 +22,12 @@ func _run() -> void:
 	var page := _page(app)
 	_check(page.name == &"Home", "home opens first")
 	var data := Catalog.read_json(Catalog.MANIFEST)
-	_check(int(data.totals.playable) == 26 and int(data.totals.preview) == 6 and int(data.totals.placeholder) == 28, "exact original map state")
+	_check(int(data.totals.playable) == 26 and int(data.totals.preview) == 6 and int(data.totals.placeholder) == 27, "exact original map state")
 	var catalog := Catalog.new()
 	_check(catalog.original_playable_ids().size() == 26, "26 original enabled ID records")
+	_check(catalog.entry_for("campus-canteen-check-v1").is_empty(), "retired campus level is absent from the catalog")
+	progress.claim("campus-canteen-check-v1", 10.0, 50.0)
+	_check(progress.total(catalog.playable_ids()) == 0, "legacy results for retired levels are excluded from current progress")
 	for baseline: Dictionary in data.baselines.values():
 		_check(baseline.absent_from_nine_islands.is_empty(), "baseline map is covered")
 	var ready := 0
@@ -91,7 +94,7 @@ func _run() -> void:
 		_check(visible_stars == total, "exactly one star is shown for each playable level in " + String(info.island_id))
 	page.set_current(0)
 	_check(center.accessibility_name.contains(page.islands[0].title), "the selected portrait exposes the current island name")
-	_check(center.accessibility_name.contains("已完成 0 关，共 8 关"), "the center exposes the initial campus clear count")
+	_check(center.accessibility_name.contains("已完成 0 关，共 7 关"), "the center exposes the initial campus clear count")
 	_check(cues.count("island-switch") == 0, "initial and programmatic selections play no switch cue")
 	if previous != null:
 		var point := previous.get_global_transform_with_canvas() * (previous.size * 0.5)
@@ -124,7 +127,9 @@ func _run() -> void:
 	page.get_node("%SelectedIsland").pressed.emit()
 	await process_frame
 	page = _page(app)
-	_check(page.get_node("%Map").visible and page._buttons.size() == 8, "campus shows eight original entry positions")
+	_check(page.get_node("%Map").visible and page._buttons.size() == 7, "campus shows seven entries")
+	var first_stop: Control = page._buttons["campus-rain-check-v1"]
+	_check(first_stop.get_node("%Number").text == "01", "rain safety is labeled as the first campus stop")
 	page.inspect("first-aid-abrasion")
 	_check(page._intro.start_button.disabled, "later campus stop cannot start out of order")
 	page._intro.closed.emit()
@@ -172,7 +177,7 @@ func _run() -> void:
 	DirAccess.remove_absolute(path)
 	DirAccess.remove_absolute(audio_path)
 	if _failures == 0:
-		print("PASS: 60 stops, unfinished entries locked, %d original levels currently verified" % ready)
+		print("PASS: 59 stops, unfinished entries locked, %d original levels currently verified" % ready)
 	quit(_failures)
 
 func _page(app: Node) -> Control:

@@ -16,10 +16,12 @@ import islandData from './content/island-level-maps.json';
 export const levelsDeclaredPlayable=levels.filter(l=>l.playable).map(l=>l.id);
 export const sourceOnlyDefinitions=levels.filter(l=>!l.playable).map(l=>({id:l.id,title:l.title}));
 const nodes=new Map(journeyMap.regions.flatMap(r=>r.nodes).map(node=>[node.id,node]));
+// This stop remains in the historical Web maps but was retired from Godot.
+const retiredGodotStops=new Set(['campus-canteen-check-v1']);
 export const maps=islandData.maps.map(map=>({
   id:map.id, name:map.name, source_image:map.image, source_sha256:map.sha256,
   image:'res://assets/island_maps/'+map.id+'.webp', width:map.width, height:map.height,
-  stops:map.stops.map((stop,index)=>{
+  stops:map.stops.filter(stop=>!retiredGodotStops.has(stop.id)).map((stop,index)=>{
     const id=stop.id, level=getLevel(id), playable=Boolean(level?.playable);
     const engine=!playable?null:level.engine==='first-aid-cpr'?'first-aid-cpr':getDisaster(id)?'disaster-v1':getHunt(id)?'scene-hunt':getPackage(id)?'configured-v1':level.engine;
     const intro=level?.briefing || stop.preview;

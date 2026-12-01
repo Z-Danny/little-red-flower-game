@@ -1,14 +1,30 @@
-[gd_resource type="Resource" load_steps=10 format=3]
+[gd_resource type="Resource" load_steps=26 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/scene.webp" id="1"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/clean.webp" id="2"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/ending.webp" id="3"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/family.png" id="4"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/id-mask.png" id="5"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/target-1.png" id="6"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/target-2.png" id="7"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/target-3.png" id="8"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/character-mask.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/ending.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/id-mask.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/target-1.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/target-2.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/target-3.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/target-4.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/target-5.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/target-6.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/target-7.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/target-8.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/target-9.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/target-10.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/layered-scene.webp" id="14"]
+[ext_resource type="VideoStreamTheora" path="res://assets/hunt_runner/campus-lab-check-v1/daylight.ogv" id="15"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/foreground-target-1.png" id="16"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/foreground-target-2.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/foreground-target-3.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/foreground-target-4.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/foreground-target-5.png" id="20"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/foreground-target-6.png" id="21"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/foreground-target-7.png" id="22"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/foreground-target-8.png" id="23"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/foreground-target-9.png" id="24"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/campus-lab-check-v1/foreground-target-10.png" id="25"]
 
 [resource]
 metadata/rules = {
@@ -16,26 +32,71 @@ metadata/rules = {
   "seconds": 50,
   "markMs": 800,
   "revealMs": 5500,
-  "summary": "实验前检查标签和器具。异常物品交给老师处理。饮料放在实验室外。",
+  "summary": "实验前戴好护目镜、束起长发，检查器具和试剂，清空台边和通道。遇到异常，先停手并告诉老师。",
   "timeout": "fail",
   "id": "campus-lab-check-v1",
-  "title": "实验室课前巡查",
+"title": "实验室找隐患",
   "order": 34,
   "targets": [
     {
       "id": "target-1",
       "name": "无标签的分装试剂瓶",
-      "lesson": "分装试剂要贴清楚的标签。发现瓶子没有标签，先停下，请老师核实。"
+      "shortName": "无标签瓶",
+      "lesson": "分装试剂先贴标签。不明试剂交给老师。"
     },
     {
       "id": "target-2",
       "name": "破裂的烧杯",
-      "lesson": "杯口有缺口，杯身有裂纹。请老师收走并换用完好的器具。"
+      "shortName": "裂纹烧杯",
+      "lesson": "破裂烧杯交给老师，换用完好的器具。"
     },
     {
       "id": "target-3",
       "name": "实验台上的饮料",
-      "lesson": "实验台可能沾有试剂。饮料留在实验室外，离开实验室前洗手。"
+      "shortName": "台上饮料",
+      "lesson": "饮料放在实验室外。"
+    },
+    {
+      "id": "target-4",
+      "name": "走道上的书包",
+      "shortName": "走道书包",
+      "lesson": "把书包放到指定位置，留出通道。"
+    },
+    {
+      "id": "target-5",
+      "name": "敞口的试剂瓶",
+      "shortName": "敞口试剂",
+      "lesson": "试剂不用时盖紧。看到敞口瓶先告诉老师。"
+    },
+    {
+      "id": "target-6",
+      "name": "没戴护目镜的实验人员",
+      "shortName": "没戴护目镜",
+      "lesson": "开始操作前，按要求戴好护目镜。"
+    },
+    {
+      "id": "target-7",
+      "name": "没有束起的长头发",
+      "shortName": "长发未束",
+      "lesson": "先扎好长发，再开始实验。"
+    },
+    {
+      "id": "target-8",
+      "name": "走道上的积水",
+      "shortName": "地面积水",
+      "lesson": "绕开积水并告诉老师。"
+    },
+    {
+      "id": "target-9",
+      "name": "横在台边的试管",
+      "shortName": "台边试管",
+      "lesson": "试管横放容易滚落，用完放回试管架。"
+    },
+    {
+      "id": "target-10",
+      "name": "湿台面上的插线板",
+      "shortName": "湿区插线板",
+      "lesson": "插线板远离水。发现异常先告诉老师。"
     }
   ]
 }
@@ -43,17 +104,10 @@ metadata/skin = {
   "version": 1,
   "width": 720,
   "height": 1280,
-  "scene": "/levels/hunts/campus-lab-check-v1/realistic-campus-v2/scene.webp",
-  "clean": "/levels/hunts/campus-lab-check-v1/realistic-campus-v2/clean.webp",
-  "safe": "/levels/hunts/campus-lab-check-v1/realistic-campus-v2/ending.webp",
-  "mask": "/levels/hunts/campus-lab-check-v1/realistic-campus-v2/id-mask.png",
-  "family": "/levels/hunts/campus-lab-check-v1/realistic-campus-v2/family.png",
-  "familyBox": {
-    "x": 29,
-    "y": 370,
-    "w": 142,
-    "h": 527
-  },
+  "scene": "res://assets/hunt_runner/campus-lab-check-v1/scene.webp",
+  "clean": "res://assets/hunt_runner/campus-lab-check-v1/scene.webp",
+  "safe": "res://assets/hunt_runner/campus-lab-check-v1/ending.webp",
+  "mask": "res://assets/hunt_runner/campus-lab-check-v1/id-mask.png",
   "targets": {
     "target-1": {
       "color": [
@@ -62,12 +116,12 @@ metadata/skin = {
         0
       ],
       "bounds": {
-        "x": 235,
-        "y": 519,
-        "w": 83,
-        "h": 188
+        "x": 134,
+        "y": 427,
+        "w": 40,
+        "h": 84
       },
-      "icon": "/levels/hunts/campus-lab-check-v1/realistic-campus-v2/target-1.png"
+      "icon": "res://assets/hunt_runner/campus-lab-check-v1/target-1.png"
     },
     "target-2": {
       "color": [
@@ -76,12 +130,12 @@ metadata/skin = {
         0
       ],
       "bounds": {
-        "x": 477,
-        "y": 596,
-        "w": 172,
-        "h": 244
+        "x": 424,
+        "y": 531,
+        "w": 92,
+        "h": 121
       },
-      "icon": "/levels/hunts/campus-lab-check-v1/realistic-campus-v2/target-2.png"
+      "icon": "res://assets/hunt_runner/campus-lab-check-v1/target-2.png"
     },
     "target-3": {
       "color": [
@@ -90,41 +144,239 @@ metadata/skin = {
         255
       ],
       "bounds": {
-        "x": 409,
-        "y": 841,
-        "w": 120,
-        "h": 253
+        "x": 480,
+        "y": 617,
+        "w": 80,
+        "h": 171
       },
-      "icon": "/levels/hunts/campus-lab-check-v1/realistic-campus-v2/target-3.png"
+      "icon": "res://assets/hunt_runner/campus-lab-check-v1/target-3.png"
+    },
+    "target-4": {
+      "color": [
+        255,
+        255,
+        0
+      ],
+      "bounds": {
+        "x": 139,
+        "y": 652,
+        "w": 116,
+        "h": 158
+      },
+      "icon": "res://assets/hunt_runner/campus-lab-check-v1/target-4.png"
+    },
+    "target-5": {
+      "color": [
+        255,
+        0,
+        255
+      ],
+      "bounds": {
+        "x": 535,
+        "y": 564,
+        "w": 111,
+        "h": 119
+      },
+      "icon": "res://assets/hunt_runner/campus-lab-check-v1/target-5.png"
+    },
+    "target-6": {
+      "color": [
+        0,
+        255,
+        255
+      ],
+      "bounds": {
+        "x": 552,
+        "y": 345,
+        "w": 64,
+        "h": 78
+      },
+      "icon": "res://assets/hunt_runner/campus-lab-check-v1/target-6.png"
+    },
+    "target-7": {
+      "color": [
+        255,
+        128,
+        0
+      ],
+      "bounds": {
+        "x": 605,
+        "y": 386,
+        "w": 27,
+        "h": 137
+      },
+      "icon": "res://assets/hunt_runner/campus-lab-check-v1/target-7.png"
+    },
+    "target-8": {
+      "color": [
+        128,
+        0,
+        255
+      ],
+      "bounds": {
+        "x": 203,
+        "y": 832,
+        "w": 157,
+        "h": 65
+      },
+      "icon": "res://assets/hunt_runner/campus-lab-check-v1/target-8.png"
+    },
+    "target-9": {
+      "color": [
+        0,
+        255,
+        128
+      ],
+      "bounds": {
+        "x": 456,
+        "y": 800,
+        "w": 196,
+        "h": 43
+      },
+      "icon": "res://assets/hunt_runner/campus-lab-check-v1/target-9.png"
+    },
+    "target-10": {
+      "color": [
+        255,
+        0,
+        128
+      ],
+      "bounds": {
+        "x": 113,
+        "y": 533,
+        "w": 74,
+        "h": 28
+      },
+      "icon": "res://assets/hunt_runner/campus-lab-check-v1/target-10.png"
     }
   },
   "effects": {
-    "characterMask": "/levels/hunts/campus-lab-check-v1/realistic-campus-v2/character-mask.png"
+    "ambientMotion": [
+      {
+        "box": {
+          "x": 193,
+          "y": 267,
+          "w": 22,
+          "h": 81
+        },
+        "color": "#ffffff",
+        "opacity": 0.68,
+        "swayPx": 5,
+        "scaleDelta": 0.24,
+        "periodMs": 3900,
+        "phase": 0.38
+      },
+      {
+        "box": {
+          "x": 565,
+          "y": 539,
+          "w": 24,
+          "h": 13
+        },
+        "color": "#bdeaff",
+        "opacity": 0.83,
+        "swayPx": 3,
+        "scaleDelta": 0.27,
+        "periodMs": 2800,
+        "phase": 0.1
+      }
+    ]
   },
   "criticalRegions": [
     {
-      "x": 72,
+      "x": 552,
+      "y": 345,
       "w": 64,
-      "y": 373,
-      "h": 85
+      "h": 78
     }
-  ]
+  ],
+  "foregroundLayers": {
+    "target-1": {
+      "x": 123,
+      "y": 416,
+      "w": 62,
+      "h": 106
+    },
+    "target-2": {
+      "x": 413,
+      "y": 520,
+      "w": 114,
+      "h": 143
+    },
+    "target-3": {
+      "x": 469,
+      "y": 606,
+      "w": 102,
+      "h": 193
+    },
+    "target-4": {
+      "x": 128,
+      "y": 641,
+      "w": 138,
+      "h": 180
+    },
+    "target-5": {
+      "x": 524,
+      "y": 553,
+      "w": 133,
+      "h": 141
+    },
+    "target-6": {
+      "x": 541,
+      "y": 334,
+      "w": 86,
+      "h": 100
+    },
+    "target-7": {
+      "x": 594,
+      "y": 375,
+      "w": 49,
+      "h": 159
+    },
+    "target-8": {
+      "x": 192,
+      "y": 821,
+      "w": 179,
+      "h": 87
+    },
+    "target-9": {
+      "x": 445,
+      "y": 789,
+      "w": 218,
+      "h": 65
+    },
+    "target-10": {
+      "x": 102,
+      "y": 522,
+      "w": 96,
+      "h": 50
+    }
+  },
+  "artScale": 3,
+  "daylightBox": {
+    "x": 0,
+    "y": 72,
+    "w": 576,
+    "h": 768
+  }
 }
 metadata/presentation = {
-  "location": "中学化学实验室",
+  "location": "中学化学与生物实验室",
   "environment": "none",
-  "characters": "breathing",
+  "characters": "static",
   "audio": "quiet_electric",
   "timer": "pressure-bar",
-  "opening": "化学课即将开始。观察实验室，圈出 3 处隐患。",
-  "reveal": "老师已暂停操作，检查实验台。",
+  "opening": "实验课快开始了。找出 10 处隐患。",
+  "reveal": "老师叫停了操作。防护用品已戴好，实验台和走道已整理。",
   "completeTitle": "观察完成",
-  "pauseNote": "先观察。遇到不明试剂或破损器具，停手并告诉老师。",
-  "endingNote": "老师已收走待核查的试剂瓶、破损烧杯和实验台上的饮料。由老师确认后再开始实验。",
-  "preview": "观察试剂瓶、烧杯和实验台上的随身物品，找出有证据的异常。",
+  "pauseNote": "先停手，遇到异常告诉老师。",
+  "endingNote": "先检查人员防护、桌面和通道，再请老师确认可以开始实验。",
+  "preview": "在化学和生物共用的实验室里，巡查人员防护、实验台和走道。",
   "warnings": [],
   "celebration": false,
-  "clues": "on-demand"
+  "clues": "on-demand",
+  "timeoutAdvice": "再试一次。卡住时，点灯泡看线索剪影。",
+  "collectionTray": true
 }
 metadata/performance = {
   "version": 2,
@@ -150,7 +402,7 @@ metadata/performance = {
       "breathMs": 2300,
       "breathPx": 2.4,
       "retractPx": 4,
-      "vignette": 0.06,
+      "vignette": 0,
       "bpm": 70,
       "rainCount": 0,
       "smokeCount": 0,
@@ -162,7 +414,7 @@ metadata/performance = {
       "breathMs": 1900,
       "breathPx": 2.8,
       "retractPx": 7,
-      "vignette": 0.12,
+      "vignette": 0,
       "bpm": 76,
       "rainCount": 0,
       "smokeCount": 0,
@@ -174,7 +426,7 @@ metadata/performance = {
       "breathMs": 1700,
       "breathPx": 3.2,
       "retractPx": 10,
-      "vignette": 0.16,
+      "vignette": 0,
       "bpm": 82,
       "rainCount": 0,
       "smokeCount": 0,
@@ -185,67 +437,138 @@ metadata/performance = {
   "timing": "quarters"
 }
 metadata/source = {
-  "rules": {
-    "path": "content/scenes/campus-lab-check-v1/rules.json",
-    "sha256": "56de63d2ec935ea168c59d110df022f9b8f71f31647dc922051ac259ef72c96d"
-  },
-  "skin": {
-    "path": "content/scenes/campus-lab-check-v1/skins/realistic-campus-v2.json",
-    "sha256": "436ed39a6bf84965c8bc826c6c802adeea8a480fd66a4558dbeaeda8ad4be52d"
-  },
-  "presentation": {
-    "path": "content/scenes/campus-lab-check-v1/presentation.json",
-    "sha256": "1cd3e9f2e3fa1a1a8ba014d4b9245a088f02bd49528885a4c0e00feaa1867cc7"
-  },
-  "performance": {
-    "path": "content/scenes/campus-lab-check-v1/performance.json",
-    "sha256": "33660c167e9f23ef5f99ff5cbbaf8d992e38347787cc1c9a2a801d3e4085e52e"
-  },
   "scene": {
-    "path": "public/levels/hunts/campus-lab-check-v1/realistic-campus-v2/scene.webp",
-    "sha256": "680e858972e957b2ddd6cda519d4cf1fdcdaabd286d18473d494128c2bf79fc7"
-  },
-  "clean": {
-    "path": "public/levels/hunts/campus-lab-check-v1/realistic-campus-v2/clean.webp",
-    "sha256": "6dda8acac83c61f0f7d3563606eaceca5a4f49a938c23d5e09111d09e4366e7d"
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/scene.webp",
+    "sha256": "5b30a188a10ddc2aeb631ec1357003c204045f3861b9a98d6c5dab7553caf0a8",
+    "width": 2160,
+    "height": 3840
   },
   "safe": {
-    "path": "public/levels/hunts/campus-lab-check-v1/realistic-campus-v2/ending.webp",
-    "sha256": "9e8d0d6e66025964ec9c6679af4e9ce71fa3f21f604c265eb8032b9a1acbad3f"
-  },
-  "family": {
-    "path": "public/levels/hunts/campus-lab-check-v1/realistic-campus-v2/family.png",
-    "sha256": "90473a582db1fb314c431513226b28d61514f4b71769228c3093ac1f507830eb"
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/ending.webp",
+    "sha256": "de8c636f00866696fa3e56f563b9bd3a4175d3513bc35c9e3a97a192db5ff66f",
+    "width": 2160,
+    "height": 3840
   },
   "mask": {
-    "path": "public/levels/hunts/campus-lab-check-v1/realistic-campus-v2/id-mask.png",
-    "sha256": "528973c1e064a53f6440a3bdba4050bfab31c5e322417eeeee2ec1b2b4f3d275"
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/id-mask.png",
+    "sha256": "91144386dd1c0dc2e77244fe7ec59da039a96cd539083ca27387b98b20bb4bbb"
   },
   "icon:target-1": {
-    "path": "public/levels/hunts/campus-lab-check-v1/realistic-campus-v2/target-1.png",
-    "sha256": "f13438a82424655145c2a115ed80ee7ffd6c84d55d9c244dbb5ec99ca2d98421"
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/target-1.png",
+    "sha256": "1aa423503ef24098e8d3a261cf2a238a469968baba8ab6383c6ab083974108d2"
   },
   "icon:target-2": {
-    "path": "public/levels/hunts/campus-lab-check-v1/realistic-campus-v2/target-2.png",
-    "sha256": "9d53c1683d79b95e9e1175ea86e8466a2f3b479fca0a8010895fb3aab4ab4ed3"
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/target-2.png",
+    "sha256": "99cbc87820dff69411f23ef25ee220a48faf306274295802b1c05cabc6c58922"
   },
   "icon:target-3": {
-    "path": "public/levels/hunts/campus-lab-check-v1/realistic-campus-v2/target-3.png",
-    "sha256": "806d5045cc72cfd76d59d09c0c4348825944254f58265995294c393be0b73f91"
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/target-3.png",
+    "sha256": "58bec5fe92ef6a9ea6cb6eca0654b17bec6306ac0e22b4490d0736c2b5a8184d"
   },
-  "characterMask": {
-    "path": "public/levels/hunts/campus-lab-check-v1/realistic-campus-v2/character-mask.png",
-    "sha256": "223bd0257c00418f79de732fe85ffd760e467291498c62ef971d6c926fa9efb6"
+  "icon:target-4": {
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/target-4.png",
+    "sha256": "a7dd6b3498e3b253fe44022da9fad04325889cfbd28abafc87cc47e5fa4dfed3"
+  },
+  "icon:target-5": {
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/target-5.png",
+    "sha256": "0ad3250b619a967934a14713664710d73c2e69b10cd0c5a797e6133c4fed3f62"
+  },
+  "icon:target-6": {
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/target-6.png",
+    "sha256": "9b3922a08d3199d6ceca0fb8a15c819e3bf1edf69cb51664570228e0ad84081d"
+  },
+  "icon:target-7": {
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/target-7.png",
+    "sha256": "e16a93f55062ee522db3596478c1338d88751be0367542d34571a0057b8397cd"
+  },
+  "icon:target-8": {
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/target-8.png",
+    "sha256": "38497d9f14c085d846e14a58f37db34f0aee7551db4dc69d8d9851806359829f"
+  },
+  "icon:target-9": {
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/target-9.png",
+    "sha256": "49fc980c50b600fc0f5c81047f0abc915b33a7c338d305f2b59e2688b13373b9"
+  },
+  "icon:target-10": {
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/target-10.png",
+    "sha256": "e465edb8e98bb8a7ca734c9c5efb1e447cfb6d70af3afc302ab94b9546df5b8e"
+  },
+  "layeredScene": {
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/layered-scene.webp",
+    "sha256": "a4708816a76dc591051adcaecd1c0eb8cdc06daf5327ffb9b69e066cfac7d3a3",
+    "width": 2160,
+    "height": 3840
+  },
+  "foreground:target-1": {
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/foreground-target-1.png",
+    "sha256": "33ae94e5a24678a17b3c0d7b6814d5d6282e51232197232559c3916c7cec4f6f"
+  },
+  "foreground:target-2": {
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/foreground-target-2.png",
+    "sha256": "e48983ca8305cdc744928de4dfac7be137cb4af0f34c4546417ec66f55c72bf0"
+  },
+  "foreground:target-3": {
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/foreground-target-3.png",
+    "sha256": "b274d5f7105769513787158544c1be2cf7cb2b996723fc4a9839a389f26459a5"
+  },
+  "foreground:target-4": {
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/foreground-target-4.png",
+    "sha256": "8d794cf95a2abd3ce06a402938e90ac4d9b755a78fb3d307ee8b6df7fdceea59"
+  },
+  "foreground:target-5": {
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/foreground-target-5.png",
+    "sha256": "46b927a84ea28eb67c5b4b79c459189d5c6067da40bc123375866cd62753de77"
+  },
+  "foreground:target-6": {
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/foreground-target-6.png",
+    "sha256": "5bbb7d40deb7ffbd0d639dba559475c70568bfecd72c7952598d59a46468ef49"
+  },
+  "foreground:target-7": {
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/foreground-target-7.png",
+    "sha256": "b3e18169beb627c399a7dbc5b7e8b926d3f5072679dbc87687b48103a7816074"
+  },
+  "foreground:target-8": {
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/foreground-target-8.png",
+    "sha256": "73da1042a90adae0d09b7df15c7f6adc0af8cb246e9f7f5df24bf1aa46a295f1"
+  },
+  "foreground:target-9": {
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/foreground-target-9.png",
+    "sha256": "f736e166d5666fddcf1746c6e26193cf4b42d8d6d7394cda4e5556e9ba0c35c4"
+  },
+  "foreground:target-10": {
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/foreground-target-10.png",
+    "sha256": "159968b423451943355ed3479db80445ea328067987084945463246e9dab9f33"
+  },
+  "daylightVideo": {
+    "path": "res://assets/hunt_runner/campus-lab-check-v1/daylight.ogv",
+    "sha256": "0823e54e1e6742fcfe29921b865ee7618ac1702ea79a9db6d3e6c2233a38ccf0"
   }
 }
 metadata/resources = {
 "scene": ExtResource("1"),
-"clean": ExtResource("2"),
-"safe": ExtResource("3"),
-"family": ExtResource("4"),
-"mask": ExtResource("5"),
-"icon:target-1": ExtResource("6"),
-"icon:target-2": ExtResource("7"),
-"icon:target-3": ExtResource("8"),
-"characterMask": ExtResource("9")
+"safe": ExtResource("2"),
+"mask": ExtResource("3"),
+"icon:target-1": ExtResource("4"),
+"icon:target-2": ExtResource("5"),
+"icon:target-3": ExtResource("6"),
+"icon:target-4": ExtResource("7"),
+"icon:target-5": ExtResource("8"),
+"icon:target-6": ExtResource("9"),
+"icon:target-7": ExtResource("10"),
+"icon:target-8": ExtResource("11"),
+"icon:target-9": ExtResource("12"),
+"icon:target-10": ExtResource("13"),
+"clean": ExtResource("1"),
+"layeredScene": ExtResource("14"),
+"daylightVideo": ExtResource("15"),
+"foreground:target-1": ExtResource("16"),
+"foreground:target-2": ExtResource("17"),
+"foreground:target-3": ExtResource("18"),
+"foreground:target-4": ExtResource("19"),
+"foreground:target-5": ExtResource("20"),
+"foreground:target-6": ExtResource("21"),
+"foreground:target-7": ExtResource("22"),
+"foreground:target-8": ExtResource("23"),
+"foreground:target-9": ExtResource("24"),
+"foreground:target-10": ExtResource("25")
 }

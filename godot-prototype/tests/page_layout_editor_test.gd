@@ -31,7 +31,7 @@ func _run() -> void:
 	if FileAccess.file_exists(path):
 		DirAccess.remove_absolute(path)
 	if _failures == 0:
-		print("PASS: real page drag/text input, cancel/save/restore, same-path page isolation, and normal page editor retargeting")
+		print("PASS: real drag, text, numeric offsets, font changes, save/restore, page isolation, and normal editor retargeting")
 	quit(_failures)
 
 func _test_editing(storage: Overrides, path: String) -> bool:
@@ -85,10 +85,22 @@ func _test_editing(storage: Overrides, path: String) -> bool:
 	_type_text(editor._text_box, "马上试玩")
 	await process_frame
 	_drag(label.get_global_rect().get_center(), LABEL_MOVE)
+	editor._x_field.value = -27
+	editor._y_field.value = 21
+	editor._font_size.value = 34
+	editor._font_family.select(2)
+	editor._font_family.item_selected.emit(2)
+	_check(label.get_global_rect().position.is_equal_approx(label_rect.position + Vector2(-27, 21)), "numeric offsets move the selected label")
+	_check(label.get_theme_font_size("font_size") == 34 and label.get_theme_font("font").resource_path.ends_with("flower-display.woff2"), "preview applies the selected size and font to the visible label")
+	_check(not editor.can_leave(), "navigation or mode change is refused with an unsaved edit")
 	_click(editor._save_button)
 	var saved := Overrides.new(path)
 	_check(saved.page(HOME_ID).get(button_path) == {"offset": Vector2i(BUTTON_MOVE), "text": "马上试玩"}, "saved button position and text can be read afresh")
-	_check(saved.page(HOME_ID).get(label_path) == {"offset": Vector2i(LABEL_MOVE)}, "moving a label does not save an unsolicited text override")
+	_check(saved.page(HOME_ID).get(label_path) == {"offset": Vector2i(-27, 21), "font_size": 34, "font_family": "display"}, "source JSON preserves coordinates and font without an unsolicited text override")
+	_check(editor.can_leave(), "saving unlocks normal navigation")
+	var bridge_source := FileAccess.get_file_as_string(path)
+	var bridge_storage := Overrides.new()
+	_check(bridge_storage.replace_document(bridge_source) == OK and bridge_storage.page(HOME_ID) == saved.page(HOME_ID), "JSON supplied by the browser loads the same typed layout")
 	_check(saved.page(MAP_ID).is_empty(), "saving this page does not populate another page")
 
 	var saved_button_rect := button.get_global_rect()
@@ -126,11 +138,31 @@ func _test_editing(storage: Overrides, path: String) -> bool:
 	var reopened := _mount_fixture(host, HOME_ID, "继续", two_pages)
 	await process_frame
 	var reopened_button: Button = reopened.button
+	var reopened_label: Label = reopened.caption
 	var reopened_runtime: Runtime = reopened.runtime
 	_check(reopened_button.text == "马上试玩" and reopened_button.get_global_rect().is_equal_approx(saved_button_rect), "an ordinary fresh runtime applies the saved source overrides")
+	_check(reopened_label.get_theme_font_size("font_size") == 34, "an ordinary fresh runtime applies the saved type size")
+	reopened_runtime.draft.erase(label_path)
+	reopened_runtime.apply_draft()
+	_check(reopened_label.get_theme_font_size("font_size") == 20 and not reopened_label.has_theme_font_override("font"), "removing type overrides restores authored theme values")
 	reopened_runtime.apply_draft()
 	reopened_runtime.apply_draft()
 	_check(reopened_button.get_global_rect().is_equal_approx(saved_button_rect), "reapplying a layout does not add the offsets again")
+	var art: TextureRect = reopened.art
+	var art_path := reopened_runtime.path_for(art)
+	var tint := "#D1984E"
+	reopened_runtime.draft[button_path]["size"] = {"width": 248, "height": 86}
+	reopened_runtime.draft[art_path] = {"offset": Vector2i.ZERO, "tint": tint, "hidden": true}
+	reopened_runtime.apply_draft()
+	await process_frame
+	_check(reopened_button.size == Vector2(248.0, 86.0) and reopened_button.get_global_rect().position.is_equal_approx(saved_button_rect.position), "absolute resize preserves the moved control's anchor")
+	_check(art.self_modulate == Color.html(tint) and not art.visible and art in reopened_runtime.targets(), "decorative art can be tinted or hidden and stays selectable")
+	var encoded := Overrides.encode_page(reopened_runtime.draft)
+	var source := JSON.stringify({"schema_version": 1, "pages": {HOME_ID: encoded}})
+	_check(bridge_storage.replace_document(source) == OK and bridge_storage.page(HOME_ID) == reopened_runtime.draft, "new layout properties round-trip using schema version one")
+	reopened_runtime.restore()
+	await process_frame
+	_check(reopened_button.get_global_rect().is_equal_approx(saved_button_rect) and art.visible and art.self_modulate == Color.WHITE, "removed overrides restore authored size, tint, and visibility")
 	host.queue_free()
 	await process_frame
 	return true
@@ -150,15 +182,23 @@ func _mount_fixture(host: Control, id: String, text: String, storage: Overrides)
 	button.owner = page
 	var caption := Label.new()
 	caption.name = "Caption"
+	caption.add_theme_font_size_override("font_size", 20)
 	caption.position = Vector2(235.0, 290.0)
 	caption.size = Vector2(120.0, 38.0)
 	caption.text = "提示"
 	page.add_child(caption)
 	caption.owner = page
+	var art := TextureRect.new()
+	art.name = "Art"
+	art.position = Vector2(40.0, 70.0)
+	art.size = Vector2(100.0, 100.0)
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	page.add_child(art)
+	art.owner = page
 	var runtime := Runtime.new()
 	page.add_child(runtime)
 	runtime.setup(page, id, storage)
-	return {"page": page, "button": button, "caption": caption, "runtime": runtime}
+	return {"page": page, "button": button, "caption": caption, "art": art, "runtime": runtime}
 
 func _test_normal_pages(name: String) -> bool:
 	var app := Main.instantiate()
@@ -188,9 +228,9 @@ func _test_normal_pages(name: String) -> bool:
 	await process_frame
 	_check(editor._selected == map_title and editor._text_box.editable, "the actual painted map title can be selected and edited above the toolbar")
 	_click(editor._close_button)
-	map.inspect("campus-canteen-check-v1")
+	map.inspect("campus-rain-check-v1")
 	await process_frame
-	_check(editor._runtime.page == map._intro and editor._runtime.page_id == "intro/campus-canteen-check-v1", "the selected level introduction has its own layout")
+	_check(editor._runtime.page == map._intro and editor._runtime.page_id == "intro/campus-rain-check-v1", "the selected level introduction has its own layout")
 	map._dismiss_intro()
 	await process_frame
 	_check(editor._runtime.page == map, "closing the introduction returns to island editing")

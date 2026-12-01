@@ -1,0 +1,548 @@
+[
+  {
+    "id": "full-page-loading",
+    "title": "红花全屏过场",
+    "group": "首页与岛屿",
+    "location": "首页、岛屿地图、关卡",
+    "trigger": "在首页选岛、进入关卡或返回地图时播放。若需下载素材，过场会继续显示进度；加载失败时提示检查网络并回到原页面。",
+    "sources": [
+      "scenes/loading_screen.tscn",
+      "scripts/loading_screen.gd",
+      "scripts/main.gd"
+    ],
+    "preview": {
+      "stage": "archipelago"
+    },
+    "screenshot": "108df214998b47e38abce6a10f5d7f2c"
+  },
+  {
+    "id": "settings",
+    "title": "游戏设置",
+    "group": "首页与岛屿",
+    "location": "首页 / 游戏设置",
+    "trigger": "首页齿轮，或工作台「公共页面 → 设置」。含背景音乐、游戏音效、重置入口",
+    "sources": [
+      "scenes/journey_settings.tscn"
+    ],
+    "preview": {
+      "stage": "settings"
+    },
+    "screenshot": "353a48616e72410aa1e523f672dd1f4d"
+  },
+  {
+    "id": "reset-records",
+    "title": "重置记录",
+    "group": "首页与岛屿",
+    "location": "首页 / 游戏设置 / 重置记录",
+    "trigger": "设置 → 重置当前玩家记录。「保留记录／清空记录」，沿用设置外框",
+    "sources": [
+      "scripts/journey_settings.gd:44"
+    ],
+    "preview": {
+      "stage": "settings"
+    },
+    "screenshot": "353a48616e72410aa1e523f672dd1f4d"
+  },
+  {
+    "id": "journal",
+    "title": "守护档案",
+    "group": "首页与岛屿",
+    "location": "首页或岛内地图 / 守护档案",
+    "trigger": "首页或岛内地图的档案入口。显示当前玩家与各岛闯关进度",
+    "sources": [
+      "scenes/journey_progress.tscn"
+    ],
+    "preview": {
+      "stage": "progress"
+    },
+    "screenshot": "353a48616e72410aa1e523f672dd1f4d"
+  },
+  {
+    "id": "ranking",
+    "title": "小红花排行榜",
+    "group": "首页与岛屿",
+    "location": "首页 / 排行榜，或守护档案 / 小红花排行榜",
+    "trigger": "首页排行榜，或守护档案内切换标签。沿用档案外框",
+    "sources": [
+      "scripts/journey_progress.gd:51"
+    ],
+    "preview": {
+      "stage": "progress"
+    },
+    "screenshot": "353a48616e72410aa1e523f672dd1f4d"
+  },
+  {
+    "id": "medals",
+    "title": "成就勋章",
+    "group": "首页与岛屿",
+    "location": "首页 / 成就勋章",
+    "trigger": "首页 → 成就勋章。勋章列表和空列表文案",
+    "sources": [
+      "scenes/home_shortcuts.tscn"
+    ],
+    "preview": {
+      "stage": "home"
+    },
+    "screenshot": "353a48616e72410aa1e523f672dd1f4d"
+  },
+  {
+    "id": "messages",
+    "title": "消息",
+    "group": "首页与岛屿",
+    "location": "首页 / 消息",
+    "trigger": "首页 → 消息。消息列表、未读标记和空列表文案",
+    "sources": [
+      "scripts/home_shortcuts.gd:30"
+    ],
+    "preview": {
+      "stage": "home"
+    },
+    "screenshot": "353a48616e72410aa1e523f672dd1f4d"
+  },
+  {
+    "id": "energy-recovery",
+    "title": "能量补给站",
+    "group": "首页与岛屿",
+    "location": "首页 / 体力加号",
+    "trigger": "点体力胶囊旁的加号。补给站显示实时倒计时，每 2 分钟恢复 1 点体力。体力为 0 时可免费领取 5 点。",
+    "sources": [
+      "scenes/energy_cabinet.tscn",
+      "scripts/energy_cabinet.gd",
+      "data/journey_economy.json"
+    ],
+    "preview": {
+      "stage": "home"
+    },
+    "screenshot": "1b1b264128334416aecfea2cef841a2d"
+  },
+  {
+    "id": "energy-empty",
+    "title": "体力不足",
+    "group": "首页与岛屿",
+    "location": "首页 / 开始或继续挑战；岛内地图 / 开始练习",
+    "trigger": "体力为 0 时，开始挑战会打开能量补给站。倒计时内可点「免费领取 5 点体力」，到账后再点开始即可进关。",
+    "sources": [
+      "scripts/main.gd",
+      "scenes/energy_cabinet.tscn"
+    ],
+    "preview": {
+      "level": "campus-stairs-check-v1",
+      "stage": "intro"
+    },
+    "screenshot": "1b1b264128334416aecfea2cef841a2d"
+  },
+  {
+    "id": "facilities",
+    "title": "设施图鉴",
+    "group": "首页与岛屿",
+    "location": "首页 / 岛屿建设 / 设施图鉴",
+    "trigger": "首页 → 岛屿建设 → 图鉴。翻页查看设施和解锁状态",
+    "sources": [
+      "scenes/facility_catalog.tscn"
+    ],
+    "preview": {
+      "stage": "home"
+    },
+    "screenshot": "353a48616e72410aa1e523f672dd1f4d"
+  },
+  {
+    "id": "map-levels",
+    "title": "岛内关卡列表",
+    "group": "首页与岛屿",
+    "location": "岛内地图 / 片区视图 / 浏览关卡",
+    "trigger": "带片区视图的岛内地图 → 浏览关卡。浮层内滚动选关，可关闭回到地图",
+    "sources": [
+      "scenes/island_region_map.tscn:214"
+    ],
+    "preview": {
+      "level": "campus-stairs-check-v1",
+      "stage": "map"
+    }
+  },
+  {
+    "id": "level-intro",
+    "title": "关卡开场",
+    "group": "首页与岛屿",
+    "location": "岛内地图 / 关卡牌",
+    "trigger": "点地图关卡牌，或工作台选「开场」。含关名、说明、开始／再玩，以及未解锁、暂未开放状态",
+    "sources": [
+      "scripts/painted_map_intro.gd"
+    ],
+    "preview": {
+      "level": "campus-stairs-check-v1",
+      "stage": "intro"
+    },
+    "screenshot": "353a48616e72410aa1e523f672dd1f4d"
+  },
+  {
+    "id": "pause",
+    "title": "共用暂停",
+    "group": "暂停与结算",
+    "location": "关内 / 暂停键",
+    "trigger": "关内点暂停。冻结当前关内画面，含「继续」「重新开始」。工作台标为 T62 已确认",
+    "sources": [
+      "scenes/pause_dialog.tscn",
+      "scripts/pause_dialog.gd"
+    ],
+    "preview": {
+      "level": "campus-stairs-check-v1",
+      "stage": "runner"
+    },
+    "screenshot": "353a48616e72410aa1e523f672dd1f4d"
+  },
+  {
+    "id": "success",
+    "title": "通用成功结算",
+    "group": "暂停与结算",
+    "location": "关内 / 通关后的结算",
+    "trigger": "正常通关，或工作台选「成功结算」。含关名、得分／小红花、回顾、再玩及返图；奖励与背景随关卡和记录变化",
+    "sources": [
+      "scenes/settlement.tscn",
+      "scripts/settlement.gd"
+    ],
+    "preview": {
+      "level": "campus-stairs-check-v1",
+      "stage": "success"
+    },
+    "screenshot": "353a48616e72410aa1e523f672dd1f4d"
+  },
+  {
+    "id": "failure",
+    "title": "通用失败结算",
+    "group": "暂停与结算",
+    "location": "关内 / 失败后的结算",
+    "trigger": "失败后进入，或工作台选「失败结算」。含失败原因／提示、重试和返图；部分玩法先显示关内失败卡",
+    "sources": [
+      "scenes/settlement.tscn",
+      "scripts/settlement.gd"
+    ],
+    "preview": {
+      "level": "campus-stairs-check-v1",
+      "stage": "failure"
+    },
+    "screenshot": "353a48616e72410aa1e523f672dd1f4d"
+  },
+  {
+    "id": "first-aid-result",
+    "title": "急救专用结算",
+    "group": "暂停与结算",
+    "location": "关内 / 鼻血与擦伤急救 / 结算",
+    "trigger": "《鼻血与擦伤急救》。成绩与急救要点使用专用卡",
+    "sources": [
+      "scripts/nosebleed_result.gd"
+    ],
+    "preview": {
+      "level": "first-aid-nosebleed",
+      "stage": "success"
+    },
+    "screenshot": "353a48616e72410aa1e523f672dd1f4d"
+  },
+  {
+    "id": "first-aid-sources",
+    "title": "急救资料来源",
+    "group": "暂停与结算",
+    "location": "关内 / 鼻血与擦伤急救 / 结算 / 查看急救资料",
+    "trigger": "急救专用结算 → 查看急救资料。结算上再打开的遮罩与资料链接列表",
+    "sources": [
+      "scripts/nosebleed_result.gd:59"
+    ],
+    "preview": {
+      "level": "first-aid-nosebleed",
+      "stage": "success"
+    },
+    "screenshot": "353a48616e72410aa1e523f672dd1f4d"
+  },
+  {
+    "id": "bicycle-ending",
+    "title": "骑行漫画专用结尾",
+    "group": "暂停与结算",
+    "location": "关内 / 骑行出发检查 / 漫画尾页",
+    "trigger": "《骑行出发检查》成功读完。结尾文案、重读和返回地图，独立页面",
+    "sources": [
+      "scripts/bicycle_comic_end.gd"
+    ],
+    "preview": {
+      "level": "traffic-bicycle-check",
+      "stage": "success"
+    }
+  },
+  {
+    "id": "inspection",
+    "title": "场景检查题卡",
+    "group": "关内专用弹窗",
+    "location": "关内 / 场景检查 / 底部题卡",
+    "trigger": "《楼梯转角的险情》等。点检查目标或推进情节后出现，含题干、选项、反馈。部分关卡有关闭和下一题",
+    "sources": [
+      "scripts/scene_actions.gd:992"
+    ],
+    "preview": {
+      "level": "campus-stairs-check-v1",
+      "stage": "runner"
+    },
+    "screenshot": "353a48616e72410aa1e523f672dd1f4d"
+  },
+  {
+    "id": "hunt-failure",
+    "title": "找隐患失败卡",
+    "group": "关内专用弹窗",
+    "location": "关内 / 找隐患 / 本轮失败",
+    "trigger": "找隐患关用完时间或达到失败条件。显示已发现数量，可重试或返回",
+    "sources": [
+      "scripts/hunt_runner/hunt_modal.gd:68"
+    ],
+    "preview": {
+      "level": "campus-lab-check-v1",
+      "stage": "runner"
+    }
+  },
+  {
+    "id": "hunt-load-error",
+    "title": "找隐患／课堂漫画载入异常",
+    "group": "关内专用弹窗",
+    "location": "关内 / 找隐患或等小宇说完 / 进关时",
+    "trigger": "关卡包或漫画未能加载，显示错误和返图按钮",
+    "sources": [
+      "scripts/hunt_runner/hunt_modal.gd:76",
+      "scripts/classroom_comic.gd:83"
+    ]
+  },
+  {
+    "id": "classroom-hint",
+    "title": "课堂漫画剧情提示",
+    "group": "关内专用弹窗",
+    "location": "关内 / 等小宇说完 / 剧情提示",
+    "trigger": "《等小宇说完》触发剧情提示，沿用找隐患弹框外壳",
+    "sources": [
+      "scripts/classroom_comic.gd:378",
+      "scripts/hunt_runner/hunt_modal.gd:51"
+    ],
+    "preview": {
+      "level": "campus-classroom-check-v1",
+      "stage": "runner"
+    }
+  },
+  {
+    "id": "disaster-stop",
+    "title": "灾害终止提示",
+    "group": "关内专用弹窗",
+    "location": "关内 / 灾害处置 / 失败或撤离",
+    "trigger": "灾害玩法触发「本次练习未完成」或「已先行转移」，分别进入结算或返回地图",
+    "sources": [
+      "scenes/disaster_runner.tscn:98",
+      "scripts/disaster_runner.gd:281"
+    ],
+    "preview": {
+      "level": "storm-street-check-v2",
+      "stage": "runner"
+    }
+  },
+  {
+    "id": "response-load-error",
+    "title": "配置型处置关载入异常",
+    "group": "关内专用弹窗",
+    "location": "关内 / 配置型处置关 / 进关时",
+    "trigger": "数据缺失或不可用时显示「关卡未加载」和返回按钮",
+    "sources": [
+      "scripts/configured_runner/runner.gd:991"
+    ]
+  },
+  {
+    "id": "response-result",
+    "title": "配置型处置关末段结果",
+    "group": "关内专用弹窗",
+    "location": "关内 / 配置型处置关 / 失败或撤离",
+    "trigger": "达成提前撤离或进入失败状态后，显示本次结果和后续操作",
+    "sources": [
+      "scripts/configured_runner/runner.gd:1084"
+    ]
+  },
+  {
+    "id": "response-choice",
+    "title": "配置型处置关对话选择",
+    "group": "关内专用弹窗",
+    "location": "关内 / 配置型处置关 / 人物对话",
+    "trigger": "场景触发人物对话，显示题干、选项和答题反馈",
+    "sources": [
+      "scripts/configured_runner/runner.gd:1099"
+    ]
+  },
+  {
+    "id": "inventory",
+    "title": "应急背包",
+    "group": "关内专用弹窗",
+    "location": "关内 / 配置型处置关 / 背包入口",
+    "trigger": "支持背包的配置型关卡中打开，显示物品、容量和物品操作，计时继续",
+    "sources": [
+      "scripts/configured_runner/runner.gd:1117"
+    ],
+    "preview": {
+      "level": "flood-kit",
+      "stage": "runner"
+    }
+  },
+  {
+    "id": "coaching",
+    "title": "练习进度与现场提示",
+    "group": "关内专用弹窗",
+    "location": "关内 / 配置型处置关 / 帮助入口",
+    "trigger": "配置型处置关打开帮助，显示当前进度、提示与演练步骤",
+    "sources": [
+      "scripts/configured_runner/runner.gd:1150"
+    ]
+  },
+  {
+    "id": "goals",
+    "title": "练习提示",
+    "group": "关内专用弹窗",
+    "location": "关内 / 配置型处置关 / 目标提示",
+    "trigger": "配置型处置关打开目标提示，显示当前练习目标",
+    "sources": [
+      "scripts/configured_runner/runner.gd:1162"
+    ]
+  },
+  {
+    "id": "text-actions",
+    "title": "文字操作",
+    "group": "关内专用弹窗",
+    "location": "关内 / 配置型处置关 / 文字操作入口",
+    "trigger": "开启配置型关卡的文字操作入口，列出可选操作及各项状态",
+    "sources": [
+      "scripts/configured_runner/runner.gd:1178"
+    ]
+  },
+  {
+    "id": "kitchen-rules",
+    "title": "安全判断规则",
+    "group": "关内专用弹窗",
+    "location": "关内 / 开饭前的安全检查 / 规则",
+    "trigger": "《开饭前的安全检查》打开规则说明，显示红绿牌含义与倒计时规则",
+    "sources": [
+      "scripts/kitchen_signal.gd:424"
+    ],
+    "preview": {
+      "level": "home-kitchen-hygiene-v1",
+      "stage": "runner"
+    }
+  },
+  {
+    "id": "kitchen-retry",
+    "title": "安全判断重试",
+    "group": "关内专用弹窗",
+    "location": "关内 / 开饭前的安全检查 / 举错牌或超时",
+    "trigger": "《开饭前的安全检查》举错牌或超时，各有卡面，含「重试这一步」",
+    "sources": [
+      "scripts/kitchen_signal.gd:459"
+    ],
+    "preview": {
+      "level": "home-kitchen-hygiene-v1",
+      "stage": "runner"
+    }
+  },
+  {
+    "id": "pickup-retry",
+    "title": "线索配对选错",
+    "group": "关内专用弹窗",
+    "location": "关内 / 谁来接我？ / 选错线索",
+    "trigger": "《谁来接我？》选错，显示「先停一下」、原因和「返回重选」",
+    "sources": [
+      "scripts/mall_pickup.gd:168"
+    ],
+    "preview": {
+      "level": "clear-corridor",
+      "stage": "runner"
+    }
+  },
+  {
+    "id": "bicycle-call",
+    "title": "骑行漫画模拟通话",
+    "group": "关内专用弹窗",
+    "location": "关内 / 骑行出发检查 / 青榆路街牌",
+    "trigger": "《骑行出发检查》点青榆路街牌后打开求救通话面板",
+    "sources": [
+      "scripts/bicycle_comic.gd:223"
+    ],
+    "preview": {
+      "level": "traffic-bicycle-check",
+      "stage": "runner"
+    }
+  },
+  {
+    "id": "bicycle-load-error",
+    "title": "骑行漫画载入异常",
+    "group": "关内专用弹窗",
+    "location": "关内 / 骑行出发检查 / 进关时",
+    "trigger": "漫画未能全部载入，显示错误和返回地图",
+    "sources": [
+      "scripts/bicycle_comic.gd:241"
+    ]
+  },
+  {
+    "id": "blind-box",
+    "title": "盲盒机与抽取结果",
+    "group": "关内专用弹窗",
+    "location": "关内 / 盲盒还是直接买？ / 盲盒机",
+    "trigger": "《盲盒还是直接买？》进入盲盒机，抽取后展示奖品、结果及后续选择。属于关内独立画面，含可关闭的机台状态",
+    "sources": [
+      "scripts/blind_box_stage.gd:37"
+    ],
+    "preview": {
+      "level": "campus-rain-check-v1",
+      "stage": "runner"
+    }
+  },
+  {
+    "id": "first-aid-coach",
+    "title": "急救老师指导",
+    "group": "关内专用弹窗",
+    "location": "关内 / 急救操作或短剧 / 老师指导",
+    "trigger": "鼻血／擦伤、扭伤的操作纠正，以及使用成人急救短剧的指导阶段。两套实现，均有老师提示文案",
+    "sources": [
+      "scripts/nosebleed.gd:161",
+      "scripts/sprain_practice.gd",
+      "scripts/adult_aid_story.gd:240"
+    ],
+    "preview": {
+      "level": "first-aid-nosebleed",
+      "stage": "runner"
+    }
+  },
+  {
+    "id": "market-coach",
+    "title": "采购老师指导",
+    "group": "关内专用弹窗",
+    "location": "关内 / 超市采购挑战 / 买错商品",
+    "trigger": "《超市采购挑战》选错时出示纠正说明，可继续采购",
+    "sources": [
+      "scripts/food_market_story.gd:77",
+      "scenes/food_market_story.tscn:115"
+    ],
+    "preview": {
+      "level": "food-market-check-v1",
+      "stage": "runner"
+    }
+  },
+  {
+    "id": "apply-layout",
+    "title": "写入当前关卡布局",
+    "group": "工作台网页",
+    "location": "工作台右侧 / 待确认改动 / 写入本关布局",
+    "trigger": "有本关或当前页布局草稿时，点「写入本关布局／写入当前页布局」。显示页面清单，提供「先不写入／确认写入」",
+    "sources": [
+      "tools/layout-editor/editor.js:365",
+      "tools/layout-editor/editor.css:220"
+    ],
+    "screenshot": "353a48616e72410aa1e523f672dd1f4d"
+  },
+  {
+    "id": "apply-source",
+    "title": "写入这批游戏源码",
+    "group": "工作台网页",
+    "location": "工作台右侧 / 待确认改动 / 审查源码改动",
+    "trigger": "最新预览加载后，点「审查源码改动」。显示变更文件清单，复用布局确认框",
+    "sources": [
+      "tools/layout-editor/index.html:119",
+      "tools/layout-editor/editor.css:220"
+    ],
+    "screenshot": "353a48616e72410aa1e523f672dd1f4d"
+  }
+]

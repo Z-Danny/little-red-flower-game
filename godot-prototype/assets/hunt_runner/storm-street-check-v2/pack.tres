@@ -1,166 +1,504 @@
-[gd_resource type="Resource" load_steps=14 format=3]
+[gd_resource type="Resource" load_steps=32 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/scene.webp" id="1"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/clean.webp" id="2"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/ending.webp" id="3"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/family.png" id="4"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/id-mask.png" id="5"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/flooded_underpass.png" id="6"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/wet_power_box.png" id="7"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/missing_cover.png" id="8"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/loose_sign.png" id="9"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/leaning_fence.png" id="10"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/character-mask.png" id="11"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/weather-mask.png" id="12"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/water-mask.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/backdrop.webp" id="1"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/scene.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/clue-pool.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/prop-pool.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/clue-car.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/prop-car.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/clue-cable.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/prop-cable.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/clue-missing_cover.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/prop-missing_cover.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/clue-flooded_underpass.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/prop-flooded_underpass.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/clue-loose_sign.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/prop-loose_sign.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/clue-wet_power_box.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/prop-wet_power_box.png" id="16"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/clue-loose_canopy.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/prop-loose_canopy.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/clue-leaning_fence.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/prop-leaning_fence.png" id="20"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/id-mask.png" id="21"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/tree.png" id="22"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/barricade.png" id="23"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/ending.webp" id="24"]
+[ext_resource type="VideoStreamTheora" path="res://assets/hunt_runner/storm-street-check-v2/night-market/whirlpool.ogv" id="25"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/whirlpool-mask.png" id="26"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/sign-light.png" id="27"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/car-light.png" id="28"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/underpass-light.png" id="29"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/manhole-light.png" id="30"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/storm-street-check-v2/night-market/electric-light.png" id="31"]
 
 [resource]
 metadata/rules = {
   "feedbackVersion": 2,
   "id": "storm-street-check-v2",
-  "title": "风雨中的街口",
-  "order": 18,
-  "seconds": 50,
+  "title": "暴雨夜市找险",
+  "order": 17,
+  "seconds": 75,
   "markMs": 800,
   "revealMs": 5500,
   "targets": [
     {
-      "id": "flooded_underpass",
-      "name": "积水的地下通道",
-      "lesson": "积水的地下通道不要进入。"
+      "id": "pool",
+      "name": "低洼积水",
+      "shortName": "低洼积水",
+      "lesson": "积水看不出深浅，绕开并走地势较高的安全路线。"
     },
     {
-      "id": "wet_power_box",
-      "name": "积水中的配电箱",
-      "lesson": "积水电力设施要远离。"
+      "id": "car",
+      "name": "树下停车",
+      "shortName": "树下停车",
+      "lesson": "大风天别把车停在大树或可能坠物的地方。"
+    },
+    {
+      "id": "cable",
+      "name": "断落电线",
+      "shortName": "断落电线",
+      "lesson": "断线可能带电，远离并请成年人联系供电部门。"
     },
     {
       "id": "missing_cover",
-      "name": "缺失井盖的检查井",
-      "lesson": "缺失井盖，不能靠近。"
+      "name": "缺失井盖",
+      "shortName": "缺失井盖",
+      "lesson": "远离敞开的井口，提醒成年人报告。"
+    },
+    {
+      "id": "flooded_underpass",
+      "name": "积水通道",
+      "shortName": "积水通道",
+      "lesson": "地下通道的积水可能迅速上涨，要从安全路线绕行。"
     },
     {
       "id": "loose_sign",
-      "name": "连接脱开的广告牌",
-      "lesson": "大风天远离松动广告牌。"
+      "name": "松动招牌",
+      "shortName": "松动招牌",
+      "lesson": "招牌固定件已经脱开，大风天要远离它的下方。"
+    },
+    {
+      "id": "wet_power_box",
+      "name": "受淹配电箱",
+      "shortName": "受淹配电箱",
+      "lesson": "不要触碰配电箱，也不要涉水靠近它。"
+    },
+    {
+      "id": "loose_canopy",
+      "name": "未固定棚架",
+      "shortName": "未固定棚架",
+      "lesson": "大风天远离没有固定好的棚架，别过去扶。"
     },
     {
       "id": "leaning_fence",
-      "name": "倾斜的轻质围挡",
-      "lesson": "大风天要远离不稳围挡。"
+      "name": "倾斜围挡",
+      "shortName": "倾斜围挡",
+      "lesson": "围挡可能继续倒下，应绕开整个区域。"
     }
   ],
-  "summary": "暴雨大风时远离积水地下通道、受淹电力设施、缺失井盖、松动广告牌和不稳围挡；不要涉水靠近或自行处理。",
+  "summary": "暴雨大风时留在坚固建筑内，远离积水、打开的井口、断落电线、配电设施和不稳的招牌、棚架。",
   "timeout": "fail"
 }
 metadata/skin = {
   "version": 1,
-  "width": 720,
+  "art_style": "混合风",
+  "width": 1440,
   "height": 1280,
-  "scene": "/levels/hazard-batch-v2/storm-street-check-v2/scene.webp",
-  "clean": "/levels/hazard-batch-v2/storm-street-check-v2/clean.webp",
-  "safe": "/levels/hazard-batch-v2/storm-street-check-v2/ending.webp",
-  "mask": "/levels/hazard-batch-v2/storm-street-check-v2/id-mask.png",
-  "family": "/levels/hazard-batch-v2/storm-street-check-v2/family.png",
-  "familyBox": {
-    "x": 406,
-    "y": 743,
-    "w": 314,
-    "h": 537
-  },
+  "scene": "res://assets/hunt_runner/storm-street-check-v2/night-market/scene.webp",
+  "safe": "res://assets/hunt_runner/storm-street-check-v2/night-market/ending.webp",
+  "mask": "res://assets/hunt_runner/storm-street-check-v2/night-market/id-mask.png",
+  "layeredScene": "res://assets/hunt_runner/storm-street-check-v2/night-market/backdrop.webp",
   "targets": {
-    "flooded_underpass": {
+    "pool": {
       "color": [
         255,
-        0,
-        0
+        25,
+        25
       ],
       "bounds": {
-        "x": 55,
-        "y": 126,
-        "w": 263,
-        "h": 228
+        "x": 255,
+        "y": 910,
+        "w": 188,
+        "h": 92
       },
-      "icon": "/levels/hazard-batch-v2/storm-street-check-v2/flooded_underpass.png"
+      "icon": "res://assets/hunt_runner/storm-street-check-v2/night-market/clue-pool.png"
     },
-    "wet_power_box": {
+    "car": {
       "color": [
-        0,
-        255,
-        0
+        10,
+        245,
+        30
       ],
       "bounds": {
-        "x": 458,
-        "y": 373,
-        "w": 205,
-        "h": 273
+        "x": 197,
+        "y": 758,
+        "w": 210,
+        "h": 114
       },
-      "icon": "/levels/hazard-batch-v2/storm-street-check-v2/wet_power_box.png"
+      "icon": "res://assets/hunt_runner/storm-street-check-v2/night-market/clue-car.png"
+    },
+    "cable": {
+      "color": [
+        30,
+        60,
+        255
+      ],
+      "bounds": {
+        "x": 369,
+        "y": 442,
+        "w": 75,
+        "h": 146
+      },
+      "icon": "res://assets/hunt_runner/storm-street-check-v2/night-market/clue-cable.png"
     },
     "missing_cover": {
       "color": [
-        0,
-        0,
-        255
+        255,
+        215,
+        30
       ],
       "bounds": {
-        "x": 138,
-        "y": 440,
-        "w": 229,
-        "h": 79
+        "x": 522,
+        "y": 899,
+        "w": 178,
+        "h": 66
       },
-      "icon": "/levels/hazard-batch-v2/storm-street-check-v2/missing_cover.png"
+      "icon": "res://assets/hunt_runner/storm-street-check-v2/night-market/clue-missing_cover.png"
+    },
+    "flooded_underpass": {
+      "color": [
+        245,
+        25,
+        235
+      ],
+      "bounds": {
+        "x": 746,
+        "y": 584,
+        "w": 159,
+        "h": 172
+      },
+      "icon": "res://assets/hunt_runner/storm-street-check-v2/night-market/clue-flooded_underpass.png"
     },
     "loose_sign": {
       "color": [
-        255,
-        255,
-        0
+        20,
+        238,
+        238
       ],
       "bounds": {
-        "x": 408,
-        "y": 41,
-        "w": 258,
-        "h": 138
+        "x": 928,
+        "y": 375,
+        "w": 244,
+        "h": 108
       },
-      "icon": "/levels/hazard-batch-v2/storm-street-check-v2/loose_sign.png"
+      "icon": "res://assets/hunt_runner/storm-street-check-v2/night-market/clue-loose_sign.png"
     },
-    "leaning_fence": {
+    "wet_power_box": {
       "color": [
         255,
-        0,
+        125,
+        20
+      ],
+      "bounds": {
+        "x": 1111,
+        "y": 665,
+        "w": 93,
+        "h": 126
+      },
+      "icon": "res://assets/hunt_runner/storm-street-check-v2/night-market/clue-wet_power_box.png"
+    },
+    "loose_canopy": {
+      "color": [
+        155,
+        90,
         255
       ],
       "bounds": {
-        "x": 59,
-        "y": 533,
-        "w": 278,
-        "h": 285
+        "x": 1214,
+        "y": 608,
+        "w": 216,
+        "h": 230
       },
-      "icon": "/levels/hazard-batch-v2/storm-street-check-v2/leaning_fence.png"
+      "icon": "res://assets/hunt_runner/storm-street-check-v2/night-market/clue-loose_canopy.png"
+    },
+    "leaning_fence": {
+      "color": [
+        10,
+        160,
+        120
+      ],
+      "bounds": {
+        "x": 900,
+        "y": 837,
+        "w": 157,
+        "h": 143
+      },
+      "icon": "res://assets/hunt_runner/storm-street-check-v2/night-market/clue-leaning_fence.png"
+    }
+  },
+  "panorama": {
+    "viewWidth": 720,
+    "start": 0.0
+  },
+  "foregroundLayers": {
+    "loose_sign": {
+      "x": 928,
+      "y": 375,
+      "w": 244,
+      "h": 108
+    },
+    "cable": {
+      "x": 369,
+      "y": 442,
+      "w": 75,
+      "h": 146
+    },
+    "flooded_underpass": {
+      "x": 746,
+      "y": 584,
+      "w": 160,
+      "h": 172
+    },
+    "wet_power_box": {
+      "x": 1110,
+      "y": 665,
+      "w": 94,
+      "h": 126
+    },
+    "loose_canopy": {
+      "x": 1214,
+      "y": 607,
+      "w": 216,
+      "h": 231
+    },
+    "car": {
+      "x": 197,
+      "y": 758,
+      "w": 210,
+      "h": 114
+    },
+    "leaning_fence": {
+      "x": 900,
+      "y": 837,
+      "w": 157,
+      "h": 143
+    },
+    "pool": {
+      "x": 222,
+      "y": 894,
+      "w": 254,
+      "h": 124
+    },
+    "missing_cover": {
+      "x": 522,
+      "y": 899,
+      "w": 178,
+      "h": 66
+    }
+  },
+  "foundBarricades": {
+    "pool": {
+      "x": 273,
+      "y": 973,
+      "w": 155,
+      "h": 62
+    },
+    "car": {
+      "x": 216,
+      "y": 837,
+      "w": 147,
+      "h": 59
+    },
+    "cable": {
+      "x": 405,
+      "y": 807,
+      "w": 118,
+      "h": 47
+    },
+    "missing_cover": {
+      "x": 537,
+      "y": 947,
+      "w": 149,
+      "h": 60
+    },
+    "flooded_underpass": {
+      "x": 751,
+      "y": 717,
+      "w": 145,
+      "h": 58
+    },
+    "loose_sign": {
+      "x": 958,
+      "y": 757,
+      "w": 109,
+      "h": 44
+    },
+    "wet_power_box": {
+      "x": 1115,
+      "y": 772,
+      "w": 105,
+      "h": 42
+    },
+    "loose_canopy": {
+      "x": 1243,
+      "y": 810,
+      "w": 141,
+      "h": 57
+    },
+    "leaning_fence": {
+      "x": 919,
+      "y": 946,
+      "w": 141,
+      "h": 57
     }
   },
   "effects": {
-    "characterMask": "/levels/hazard-batch-v2/storm-street-check-v2/character-mask.png",
-    "weatherMask": "/levels/hazard-batch-v2/storm-street-check-v2/weather-mask.png",
-    "waterMask": "/levels/hazard-batch-v2/storm-street-check-v2/water-mask.png"
-  }
+    "street": {
+      "rain": true,
+      "rainDensity": 300,
+      "props": {
+        "tree": {
+          "pivot": {
+            "x": 142,
+            "y": 810
+          },
+          "degrees": 2.5,
+          "period": 4.3,
+          "phase": 0.15
+        },
+        "cable": {
+          "pivot": {
+            "x": 387,
+            "y": 446
+          },
+          "degrees": 3.1,
+          "period": 2.8,
+          "phase": 0.9
+        },
+        "loose_canopy": {
+          "pivot": {
+            "x": 1247,
+            "y": 832
+          },
+          "degrees": 1.55,
+          "period": 3.4,
+          "phase": 0.7,
+          "scaleX": 0.009
+        },
+        "leaning_fence": {
+          "pivot": {
+            "x": 958,
+            "y": 974
+          },
+          "degrees": 1.9,
+          "period": 3.6,
+          "phase": 1.6
+        }
+      },
+      "lights": {
+        "sign": {
+          "flicker": true,
+          "period": 4.6,
+          "phase": 0.1,
+          "strength": 1.0,
+          "tint": "#fff4d5",
+          "box": {
+            "x": 928,
+            "y": 375,
+            "w": 244,
+            "h": 108
+          }
+        },
+        "car": {
+          "period": 3.9,
+          "phase": 0.45,
+          "strength": 0.62,
+          "tint": "#fee6b5",
+          "box": {
+            "x": 197,
+            "y": 758,
+            "w": 210,
+            "h": 114
+          }
+        },
+        "underpass": {
+          "period": 3.1,
+          "phase": 0.12,
+          "strength": 0.8,
+          "tint": "#e5b783",
+          "box": {
+            "x": 746,
+            "y": 584,
+            "w": 160,
+            "h": 172
+          }
+        },
+        "manhole": {
+          "period": 2.8,
+          "phase": 0.62,
+          "strength": 0.62,
+          "tint": "#cfefff",
+          "box": {
+            "x": 522,
+            "y": 899,
+            "w": 178,
+            "h": 66
+          }
+        },
+        "electric": {
+          "period": 5.1,
+          "phase": 0.81,
+          "strength": 0.6,
+          "tint": "#c4e4ef",
+          "box": {
+            "x": 1110,
+            "y": 665,
+            "w": 94,
+            "h": 126
+          }
+        }
+      },
+      "scenery": {
+        "tree": {
+          "x": 72,
+          "y": 409,
+          "w": 322,
+          "h": 406
+        }
+      },
+      "whirlpool": {
+        "box": {
+          "x": 222,
+          "y": 894,
+          "w": 254,
+          "h": 124
+        },
+        "feather": 0.17,
+        "mask": "streetWhirlpoolMask"
+      }
+    }
+  },
+  "criticalRegions": []
 }
 metadata/presentation = {
-  "location": "风雨街口 · 室内观察",
+  "location": "暴雨夜市 · 室内观察",
   "environment": "none",
-  "characters": "breathing",
+  "characters": "static",
   "audio": "quiet_electric",
   "timer": "pressure-bar",
-  "opening": "人在安全建筑内，找出街口五处危险。",
-  "reveal": "人员已避险。积水和危险区域仍须远离。",
-  "completeTitle": "五处已识别，继续远离危险",
+  "opening": "左右滑动查看整条街，找出 9 处隐患。误点扣 5 秒。",
+  "reveal": "九处已设置警戒栏，积水和带电设施仍须远离。",
+  "completeTitle": "九处隐患已找到",
   "pauseNote": "人物已在干燥、较高处的坚固建筑内并远离窗玻璃。这是教学观察，不建议在户外停留找隐患；现实中应优先避险。画面演出不是水位或灾害预测，计时不是可安全等待的时间。",
   "endingNote": "图示为管理人员设置隔离、人员继续避险后的状态。积水、缺失井盖和松动设施仍待专业处置，找到目标不代表可以外出或涉水。",
-  "preview": "从人员已避险的教学视角观察风雨街口，识别五处危险。结局仍保留积水和待处置区域。",
+  "preview": "左右滑动查看同一条暴雨夜市街，找到九处隐患后逐处设置隔离。",
   "warnings": [],
   "celebration": false,
-  "clues": "on-demand"
+  "clues": "on-demand",
+  "collectionTray": true,
+  "extendedCollection": true,
+  "timeoutAdvice": "再试一次。卡住时，点提示看线索剪影。"
 }
 metadata/performance = {
   "version": 2,
@@ -221,87 +559,182 @@ metadata/performance = {
   "timing": "quarters"
 }
 metadata/source = {
-  "rules": {
-    "path": "content/scenes/storm-street-check-v2/rules.json",
-    "sha256": "aa0f89ae498ce074b0a964030ee624018ce35434995b544211530b122fcec02b"
-  },
-  "skin": {
-    "path": "content/scenes/storm-street-check-v2/skin.json",
-    "sha256": "1fb39930b728f66aec5b33449e20733b0b2c24a59cb95742154503a77db3b644"
-  },
-  "presentation": {
-    "path": "content/scenes/storm-street-check-v2/presentation.json",
-    "sha256": "52375ed64d5702716109bc87b42dc97666a867061814123c9205e633052d67d6"
-  },
-  "performance": {
-    "path": "content/scenes/storm-street-check-v2/performance.json",
-    "sha256": "a827b1426e70fbdbe07787669d2780d5262db521790fe3a9abdf17e099eed5d0"
+  "layeredScene": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/backdrop.webp",
+    "sha256": "7937566326ab0371f403d52d47e2317e5cd650243cd6c2aef3a41bdfc7e716dc",
+    "inputSha256": "56baddb46f1290cc9043f092c84d837c339109f0244516d3c0d5bf369c8f3499"
   },
   "scene": {
-    "path": "public/levels/hazard-batch-v2/storm-street-check-v2/scene.webp",
-    "sha256": "5db5d6cae3fb0f280bc1f8c50634f9b42f7fdeb89f7c0d02d14928cf39e41a38"
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/scene.webp",
+    "sha256": "59218b6d7b96a07cd5c79fab9f18894a04d2cfd1aa840bf2e34228485493c768",
+    "inputSha256": "56baddb46f1290cc9043f092c84d837c339109f0244516d3c0d5bf369c8f3499"
   },
-  "clean": {
-    "path": "public/levels/hazard-batch-v2/storm-street-check-v2/clean.webp",
-    "sha256": "90fb4f56ad626e8c08748735e3e5ab467f12298d87271616d1131836d3cab3f0"
+  "revealScene": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/scene.webp",
+    "sha256": "59218b6d7b96a07cd5c79fab9f18894a04d2cfd1aa840bf2e34228485493c768",
+    "inputSha256": "56baddb46f1290cc9043f092c84d837c339109f0244516d3c0d5bf369c8f3499"
   },
-  "safe": {
-    "path": "public/levels/hazard-batch-v2/storm-street-check-v2/ending.webp",
-    "sha256": "e8a950bcb5446e684557e1a1e2ce18d58723d53110e5e626c1680effbbee3721"
+  "icon:pool": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/clue-pool.png",
+    "sha256": "73796aa49015c93095eb2d7dfcd5409600ad7b95704e95c3969e8aef0c7dbe4d"
   },
-  "family": {
-    "path": "public/levels/hazard-batch-v2/storm-street-check-v2/family.png",
-    "sha256": "f9dc737e114e768742f7bca7b8e2cfb6bb663df1375d2a18096822437f631075"
+  "foreground:pool": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/prop-pool.png",
+    "sha256": "55ae5cba003efaff2133b49c67c1a24096ba9c350545f64c065f5a88d4a8718c",
+    "inputSha256": "016d4034c63bca1406889852549db3270d85424c7d644d5076e8718ae582268e"
   },
-  "mask": {
-    "path": "public/levels/hazard-batch-v2/storm-street-check-v2/id-mask.png",
-    "sha256": "ad9a5c64226fadfe9997c9058d556888e9e3ac05e2f34e7f9901ca069a312e88"
+  "icon:car": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/clue-car.png",
+    "sha256": "f764f2eff804d4e0435845eb3c29942670d4fe20b22e3520e2ecb92e88b30c6f"
   },
-  "icon:flooded_underpass": {
-    "path": "public/levels/hazard-batch-v2/storm-street-check-v2/flooded_underpass.png",
-    "sha256": "7e6c479e83decc2c636837244c4c56f6e485915403946793ad0df4e33018c35e"
+  "foreground:car": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/prop-car.png",
+    "sha256": "0f875f0083586288397aca153b84dbbb24db4d4664a771f6d282988d2c080525",
+    "inputSha256": "a4b0c9629189e43e7a1b019ed47eafee6f12626be3df69db6474079cec648ab9"
   },
-  "icon:wet_power_box": {
-    "path": "public/levels/hazard-batch-v2/storm-street-check-v2/wet_power_box.png",
-    "sha256": "5ac68ec42dd2d4fba80745d57614c0dc5c66f79bd0b28c42d01cc6b446728d58"
+  "icon:cable": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/clue-cable.png",
+    "sha256": "8f196eaa21a8d332291dde6ed44bcd8325fe3189dc21788cd8a13027ee9b39d4"
+  },
+  "foreground:cable": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/prop-cable.png",
+    "sha256": "58e73c8380cba7e8abc408480e0dd14fade0108b87ea992aafee602945686a49",
+    "inputSha256": "5d7f5baa229dabc7d0b0425924acc762541b3c889da96768ccfa104230b3747e"
   },
   "icon:missing_cover": {
-    "path": "public/levels/hazard-batch-v2/storm-street-check-v2/missing_cover.png",
-    "sha256": "170c6e9ded949669ae592d9f3f2a217b6506cf0d6c38b18231d8987375fc3dfd"
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/clue-missing_cover.png",
+    "sha256": "8428fc18b9cd99ef9954724229962126a870e0624a363c2ba78536cdd5e260a1"
+  },
+  "foreground:missing_cover": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/prop-missing_cover.png",
+    "sha256": "39b98f29ebf3040abc5fb1beddceab7012bd9f810e8db97a4a562b3129f075ae",
+    "inputSha256": "c4c6e27a97d10e0a14b09b02032b987788f798b3feac9d8042b356440f857ee0"
+  },
+  "icon:flooded_underpass": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/clue-flooded_underpass.png",
+    "sha256": "889c09af1015a1065823c47cbbb6abc61a5f2610a4fa8423876ae3a00655f0c7"
+  },
+  "foreground:flooded_underpass": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/prop-flooded_underpass.png",
+    "sha256": "5fddcb11053458e24157c197c5da59d96003c4190df726f035aeb1580eb7c96e",
+    "inputSha256": "45844c26c202aef07cbe5097a3e033e5d5c11c7630f2022f84c07d219abb01b1"
   },
   "icon:loose_sign": {
-    "path": "public/levels/hazard-batch-v2/storm-street-check-v2/loose_sign.png",
-    "sha256": "9a44924531345e096d86565fca8db2ac795b1ef0a96786dc7973469a37d3967f"
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/clue-loose_sign.png",
+    "sha256": "8d49a6a65c266698dd0ffd6743ae508b24c66d02b338475e1f3037680a5d0548"
+  },
+  "foreground:loose_sign": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/prop-loose_sign.png",
+    "sha256": "ae3ce29dc95f2de4201103cc28ca7da85949caf8496cb47a44e04e515dfafb5a",
+    "inputSha256": "53829480a01990cbc73cad88387627d63650ec3ebf0e3333d603ef4e3d0544af"
+  },
+  "icon:wet_power_box": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/clue-wet_power_box.png",
+    "sha256": "1cbbe36aa35ee65c9da9e45f222aba594780f3874640c69fc8bf34878a52d3b5"
+  },
+  "foreground:wet_power_box": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/prop-wet_power_box.png",
+    "sha256": "b1852be7548cee46f6b650a287c3275db20b79fcd1a6c5d541c177269fdf8238",
+    "inputSha256": "4fc03d286a6dc2083a4b5a490452fb988d9dc98006f030a44aae559697428f23"
+  },
+  "icon:loose_canopy": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/clue-loose_canopy.png",
+    "sha256": "f8426d3ab57b378ee3f55fb26d75f916811e309d2def21dde8604d37107127d5"
+  },
+  "foreground:loose_canopy": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/prop-loose_canopy.png",
+    "sha256": "a5913edb789bca47e69053fa0a776220c5796f627bbf15e509ec554a29db2b2c",
+    "inputSha256": "2c2cf42af62f14a9e3f1abcb691efdd8c6b7a1782fd7dfd739a0fd48a8becb64"
   },
   "icon:leaning_fence": {
-    "path": "public/levels/hazard-batch-v2/storm-street-check-v2/leaning_fence.png",
-    "sha256": "b8ca597bbff2e47ab63cc1a033a646f1ec4012a50d037d1def57f7757e10b49b"
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/clue-leaning_fence.png",
+    "sha256": "b2cfcc3efcc7877c72da6c2df343912ec590952bede64ce8eb156d1aa87cb0bc"
   },
-  "characterMask": {
-    "path": "public/levels/hazard-batch-v2/storm-street-check-v2/character-mask.png",
-    "sha256": "d7b717d00550c88c1df5972453f4bd613f3ce0a4c97ba031d1e57a7b934625cc"
+  "foreground:leaning_fence": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/prop-leaning_fence.png",
+    "sha256": "f921cb77f4d0d48767d0187d4722794660deb67963c489fd7c040fb942f8c98f",
+    "inputSha256": "52a0ad1ea3d6c4f0c7447a438c992452c932cf5ec1a78b0c56996737b695dd4c"
   },
-  "weatherMask": {
-    "path": "public/levels/hazard-batch-v2/storm-street-check-v2/weather-mask.png",
-    "sha256": "f1bad590a56b939bb9e9bb2783accffdb543858935d3a5e3bcd9b3a310c6644d"
+  "mask": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/id-mask.png",
+    "sha256": "20bd920707bc5e830fdf9d21a1adea9ad5f65a21b94d0e22ce9d3d9dec3545a0"
   },
-  "waterMask": {
-    "path": "public/levels/hazard-batch-v2/storm-street-check-v2/water-mask.png",
-    "sha256": "2f69ce8adcc38c9b82af4272c1ffb6b7c87072c1952ee79bd697826b94c72159"
+  "streetLayer:tree": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/tree.png",
+    "sha256": "1c05b82e80cf652681f89fdc87b083c7d8697e0a9b83a6c6469d56d81c78092d",
+    "inputSha256": "2c2cf42af62f14a9e3f1abcb691efdd8c6b7a1782fd7dfd739a0fd48a8becb64"
+  },
+  "foundBarricade": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/barricade.png",
+    "sha256": "fe6abf8e4b09a9666adc7e51886fc7cf1eddf435c70feb783d39170c67305c92",
+    "inputSha256": "7ba8623c430ecb6466d0d9c95bcc72786b114e1562876e2f0a237c68cf51ad50"
+  },
+  "safe": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/ending.webp",
+    "sha256": "098acce16e91741f292461e60cec4db759ade2cb81522c36a9620b2ba02f11bc",
+    "inputSha256": "56baddb46f1290cc9043f092c84d837c339109f0244516d3c0d5bf369c8f3499"
+  },
+  "streetWhirlpoolVideo": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/whirlpool.ogv",
+    "sha256": "eb0679212e13034bb3100d83211c3c813a972e3c10114fb9c27be970236009bf",
+    "inputSha256": "eb0679212e13034bb3100d83211c3c813a972e3c10114fb9c27be970236009bf"
+  },
+  "streetWhirlpoolMask": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/whirlpool-mask.png",
+    "sha256": "2b1a50f57ccebd3d61b676a5c1227c7f3839b27416c8181135a6cc3165172af4"
+  },
+  "streetLight:sign": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/sign-light.png",
+    "sha256": "a8d41c5c56c0b2151e9c3521fd8c72864a6f122d4a112fe138935b085f9eaf6a"
+  },
+  "streetLight:car": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/car-light.png",
+    "sha256": "d573e6acd1c04efa53fa5dc5706d5fa3a70157686d65792982a79e492706325c"
+  },
+  "streetLight:underpass": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/underpass-light.png",
+    "sha256": "e30863524e027321c29b666d45affae0d3b66e5253d464ba8efb4d47f9d1f546"
+  },
+  "streetLight:manhole": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/manhole-light.png",
+    "sha256": "161af21978b11a02bdb1e808cf7a30134a4cbbcb3097b423f1340cfafd7b56ce"
+  },
+  "streetLight:electric": {
+    "path": "res://assets/hunt_runner/storm-street-check-v2/night-market/electric-light.png",
+    "sha256": "12b8c38efd7f0ffe6475abf4865f3d1fcfd06c5979be76de75ccc879644c7890"
   }
 }
 metadata/resources = {
-"scene": ExtResource("1"),
-"clean": ExtResource("2"),
-"safe": ExtResource("3"),
-"family": ExtResource("4"),
-"mask": ExtResource("5"),
-"icon:flooded_underpass": ExtResource("6"),
-"icon:wet_power_box": ExtResource("7"),
-"icon:missing_cover": ExtResource("8"),
-"icon:loose_sign": ExtResource("9"),
-"icon:leaning_fence": ExtResource("10"),
-"characterMask": ExtResource("11"),
-"weatherMask": ExtResource("12"),
-"waterMask": ExtResource("13")
+"layeredScene": ExtResource("1"),
+"scene": ExtResource("2"),
+"revealScene": ExtResource("2"),
+"icon:pool": ExtResource("3"),
+"foreground:pool": ExtResource("4"),
+"icon:car": ExtResource("5"),
+"foreground:car": ExtResource("6"),
+"icon:cable": ExtResource("7"),
+"foreground:cable": ExtResource("8"),
+"icon:missing_cover": ExtResource("9"),
+"foreground:missing_cover": ExtResource("10"),
+"icon:flooded_underpass": ExtResource("11"),
+"foreground:flooded_underpass": ExtResource("12"),
+"icon:loose_sign": ExtResource("13"),
+"foreground:loose_sign": ExtResource("14"),
+"icon:wet_power_box": ExtResource("15"),
+"foreground:wet_power_box": ExtResource("16"),
+"icon:loose_canopy": ExtResource("17"),
+"foreground:loose_canopy": ExtResource("18"),
+"icon:leaning_fence": ExtResource("19"),
+"foreground:leaning_fence": ExtResource("20"),
+"mask": ExtResource("21"),
+"streetLayer:tree": ExtResource("22"),
+"foundBarricade": ExtResource("23"),
+"safe": ExtResource("24"),
+"streetWhirlpoolVideo": ExtResource("25"),
+"streetWhirlpoolMask": ExtResource("26"),
+"streetLight:sign": ExtResource("27"),
+"streetLight:car": ExtResource("28"),
+"streetLight:underpass": ExtResource("29"),
+"streetLight:manhole": ExtResource("30"),
+"streetLight:electric": ExtResource("31")
 }

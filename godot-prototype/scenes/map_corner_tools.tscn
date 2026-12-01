@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/map_corner_tools.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/map_ui/map_corner_home.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/map_ui/archipelago-home-enamel.webp" id="2"]
 [ext_resource type="Texture2D" path="res://assets/map_ui/map_corner_progress.webp" id="3"]
 [ext_resource type="Texture2D" path="res://assets/map_ui/map_corner_focus.svg" id="5"]
 [ext_resource type="FontFile" path="res://assets/ui/flower-ui.woff2" id="6"]

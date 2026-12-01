@@ -1,14 +1,14 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/island_map.gd" id="1"]
 [ext_resource type="Theme" path="res://theme/storybook.tres" id="2"]
 [ext_resource type="Texture2D" path="res://assets/ui/sky.webp" id="3"]
-[ext_resource type="PackedScene" path="res://scenes/map_corner_tools.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/map_selection_hud.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/painted_map_intro.tscn" id="5"]
-[ext_resource type="Texture2D" path="res://assets/map_ui/map_plaque_nature.webp" id="6"]
 [ext_resource type="Texture2D" path="res://assets/map_ui/island-title-parchment.webp" id="7"]
-[ext_resource type="Texture2D" path="res://assets/home_menu/island-map-icon.webp" id="8"]
 [ext_resource type="Texture2D" path="res://assets/map_ui/map_corner_focus.svg" id="9"]
+
+[ext_resource type="PackedScene" path="res://scenes/island_region_map.tscn" id="10"]
 
 [node name="IslandMap" type="Control"]
 layout_mode = 3
@@ -56,70 +56,77 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 0
 
-[node name="Header" type="Control" parent="."]
+[node name="ConstructionPlot" type="TextureRect" parent="Map/Painting"]
+unique_name_in_owner = true
+visible = false
 layout_mode = 1
-anchor_right = 1.0
-offset_bottom = 72.0
-mouse_filter = 0
-
-[node name="Timber" type="NinePatchRect" parent="Header"]
-layout_mode = 1
-anchors_preset = 15
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -15.0
-offset_top = -5.0
-offset_right = 15.0
-texture = ExtResource("6")
-patch_margin_left = 36
-patch_margin_top = 25
-patch_margin_right = 36
-patch_margin_bottom = 22
+offset_top = -306.0
 mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
 
-[node name="TitlePlate" type="TextureRect" parent="Header"]
-layout_mode = 0
-offset_left = 150.0
-offset_top = 8.0
-offset_right = 426.0
-offset_bottom = 56.0
-texture = ExtResource("7")
+[node name="ConstructionSite" type="TextureButton" parent="Map/Painting"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -294.0
+offset_right = 180.0
+offset_bottom = -14.0
+mouse_default_cursor_shape = 2
+texture_focused = ExtResource("9")
+ignore_texture_size = true
+stretch_mode = 5
+accessibility_name = "岛屿建设"
+
+[node name="ConstructionArt" type="TextureRect" parent="Map/Painting/ConstructionSite"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -54.0
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
-mouse_filter = 2
 
-[node name="Title" type="Label" parent="Header/TitlePlate"]
+[node name="ConstructionPlaque" type="TextureRect" parent="Map/Painting/ConstructionSite"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -158.0
+offset_top = -55.0
+offset_right = 158.0
+offset_bottom = 0.0
+mouse_filter = 2
+texture = ExtResource("7")
+expand_mode = 1
+
+[node name="ConstructionStatus" type="Label" parent="Map/Painting/ConstructionSite/ConstructionPlaque"]
 unique_name_in_owner = true
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.14, 0.26, 0.18, 1)
-theme_override_font_sizes/font_size = 26
-text = "居家安全"
+theme_override_font_sizes/font_size = 21
+text = "岛屿建设"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Back" type="TextureButton" parent="Header"]
-unique_name_in_owner = true
-offset_left = 30.0
-offset_top = 8.0
-offset_right = 104.0
-offset_bottom = 56.0
-mouse_default_cursor_shape = 2
-texture_normal = ExtResource("8")
-texture_focused = ExtResource("9")
-ignore_texture_size = true
-stretch_mode = 5
-accessibility_name = "岛屿选择"
+[node name="Region" parent="." instance=ExtResource("10")]
+visible = false
 
-[node name="MapTools" parent="Header" instance=ExtResource("4")]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 0)
+[node name="SelectionHud" parent="." instance=ExtResource("4")]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
 
 [node name="Intro" parent="." instance=ExtResource("5")]
 unique_name_in_owner = true

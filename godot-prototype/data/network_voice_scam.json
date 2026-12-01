@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "levels": {
+    "network-voice-scam-v1": {
+      "mode": "device",
+      "background": "res://assets/safety_choices/refund-room.webp",
+      "handheld_art": "res://assets/safety_choices/refund-hand.webp",
+      "summary": "AI 可以模仿家人的声音。遇到借钱先停下，请可信的大人用原来存好的号码核实，并留好记录。",
+      "sources": [
+        "https://gaj.wuhan.gov.cn/jmzx/gayw/202611/t20261117_2880980.html",
+        "https://ycga.yancheng.gov.cn/art/2026/9/21/art_17297_4455412.html"
+      ],
+      "stages": [
+        {
+          "title": "两条语音",
+          "instruction": "两条语音听着都像舅舅。哪两处提醒你先停一停？",
+          "note": "语音转文字（模拟）\n昨天，舅舅说周日来接你。\n刚刚，陌生号自称舅舅，催转钱。",
+          "controls": [
+            {
+              "id": "unknown_account",
+              "kind": "mark",
+              "label": "这次发来的是陌生账号",
+              "feedback": "以前舅舅用的是存好的联系人。要用原来的联系方式问清楚。"
+            },
+            {
+              "id": "rush_transfer",
+              "kind": "mark",
+              "label": "对方催我马上转钱",
+              "feedback": "对方越催，越要先停下来核实。"
+            },
+            {
+              "id": "familiar_voice",
+              "kind": "reject",
+              "label": "声音熟悉，应该就是舅舅",
+              "feedback": "声音可以被模仿。听着像，也要找本人核实。"
+            },
+            {
+              "id": "compare_done",
+              "kind": "advance",
+              "label": "去核实",
+              "feedback": "",
+              "blocked": "再看看是谁发的，还有消息里让你做什么。"
+            }
+          ]
+        },
+        {
+          "title": "请妈妈帮忙",
+          "instruction": "妈妈就在旁边。你想怎么联系舅舅？",
+          "controls": [
+            {
+              "id": "reply_to_sender",
+              "kind": "reject",
+              "label": "直接回拨这条消息的发送人",
+              "feedback": "这样还是在联系发来可疑语音的人。"
+            },
+            {
+              "id": "known_contact",
+              "kind": "advance",
+              "label": "请妈妈打通讯录里原先存好的号码",
+              "feedback": ""
+            },
+            {
+              "id": "send_first",
+              "kind": "reject",
+              "label": "先把钱转过去，晚点再问",
+              "feedback": "先请大人帮忙联系本人，核实前别转钱。"
+            }
+          ]
+        },
+        {
+          "title": "留好线索",
+          "instruction": "舅舅接了电话，确认他没找你借钱。把这条会话的截图交给妈妈。",
+          "note": "截图里保留发件账号、时间和消息内容。",
+          "controls": [
+            {
+              "id": "message_capture",
+              "kind": "carry",
+              "label": "可疑会话截图",
+              "feedback": ""
+            },
+            {
+              "id": "trusted_adult",
+              "kind": "drop",
+              "accept": "message_capture",
+              "label": "归档后交给妈妈",
+              "feedback": "线索留好了。妈妈可以在平台举报这个账号。"
+            },
+            {
+              "id": "finish",
+              "kind": "advance",
+              "label": "完成演练",
+              "feedback": "",
+              "blocked": "先点选截图，再点留存文件夹。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

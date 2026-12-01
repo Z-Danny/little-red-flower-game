@@ -1,0 +1,117 @@
+{
+  "localFireMask": "res://assets/hunt_runner/forest-fire-sources-v2/realistic-v1/local-fire-mask.png",
+  "localFireSources": [
+    {
+      "kind": "smoke",
+      "target": "forest_grill",
+      "x": 174,
+      "y": 250,
+      "w": 230,
+      "h": 215,
+      "anchor": [
+        0.51,
+        0.91
+      ],
+      "strength": 0.71,
+      "drift": -0.34
+    },
+    {
+      "kind": "ember",
+      "target": "forest_grill",
+      "x": 229,
+      "y": 414,
+      "w": 114,
+      "h": 58,
+      "anchor": [
+        0.53,
+        0.59
+      ],
+      "strength": 0.62,
+      "drift": 0
+    },
+    {
+      "kind": "smoke",
+      "target": "smouldering_cigarette",
+      "x": 251,
+      "y": 925,
+      "w": 141,
+      "h": 295,
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "strength": 0.66,
+      "drift": 0.12
+    },
+    {
+      "kind": "flame",
+      "target": "forest_campfire",
+      "x": 445,
+      "y": 565,
+      "w": 147,
+      "h": 229,
+      "anchor": [
+        0.49,
+        0.86
+      ],
+      "strength": 0.91,
+      "drift": -0.15
+    },
+    {
+      "kind": "sparks",
+      "target": "forest_campfire",
+      "x": 430,
+      "y": 480,
+      "w": 178,
+      "h": 256,
+      "anchor": [
+        0.47,
+        0.92
+      ],
+      "strength": 0.93,
+      "drift": -0.22
+    },
+    {
+      "kind": "flame",
+      "target": "burning_paper",
+      "x": 685,
+      "y": 390,
+      "w": 111,
+      "h": 137,
+      "anchor": [
+        0.54,
+        0.89
+      ],
+      "strength": 0.89,
+      "drift": 0.12
+    },
+    {
+      "kind": "sparks",
+      "target": "burning_paper",
+      "x": 685,
+      "y": 334,
+      "w": 134,
+      "h": 197,
+      "anchor": [
+        0.47,
+        0.85
+      ],
+      "strength": 0.9,
+      "drift": 0.18
+    },
+    {
+      "kind": "firework",
+      "target": "forest_fireworks",
+      "x": 704,
+      "y": 676,
+      "w": 151,
+      "h": 324,
+      "anchor": [
+        0.49,
+        0.955
+      ],
+      "strength": 1.0,
+      "drift": 0
+    }
+  ]
+}

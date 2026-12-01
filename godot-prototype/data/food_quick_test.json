@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "levels": {
+    "food-school-lunch-check-v1": {
+      "background": "res://assets/safety_choices/food_quick_test.webp",
+      "summary": "样品、封签和结果用同一编号。快检只筛查指定项目，待复核记录交给检测员。",
+      "sources": [
+        "https://scjgj.beijing.gov.cn/zwxx/scjgdt/202605/t20260530_4676772.html"
+      ],
+      "rounds": [
+        {
+          "heading": "贴封签",
+          "context": "快检车来到学校食堂门口。检测员递来一份黄瓜样品，登记编号是 A-03。以下为模拟记录。",
+          "question": "给这份样品贴哪张封签？",
+          "options": [
+            { "label": "A-03 封签", "correct": true, "feedback": "黄瓜样品已贴上 A-03。" },
+            { "label": "C-07 封签", "correct": false, "feedback": "C-07 是另一份样品的编号。再看黄瓜的登记编号。" },
+            { "label": "B-12 封签", "correct": false, "feedback": "封签要和样品的登记编号一致。再核对字母和数字。" }
+          ]
+        },
+        {
+          "heading": "贴封签",
+          "context": "接下来是苹果样品。检测员在登记单上写了 C-07。",
+          "question": "给苹果样品贴哪张封签？",
+          "options": [
+            { "label": "B-12 封签", "correct": false, "feedback": "B-12 的字母和数字都对不上。再看苹果的登记单。" },
+            { "label": "C-07 封签", "correct": true, "feedback": "苹果样品已贴上 C-07。" },
+            { "label": "C-70 封签", "correct": false, "feedback": "字母对了，数字的顺序还要再核对。" }
+          ]
+        },
+        {
+          "heading": "贴封签",
+          "context": "最后一份样品是小番茄，登记编号是 B-12。",
+          "question": "给小番茄样品贴哪张封签？",
+          "options": [
+            { "label": "A-03 封签", "correct": false, "feedback": "A-03 是黄瓜的编号。再看小番茄的登记单。" },
+            { "label": "B-21 封签", "correct": false, "feedback": "核对 B 后面的两位数字，顺序也要一致。" },
+            { "label": "B-12 封签", "correct": true, "feedback": "三份样品都贴好了。检测员完成快筛后，会把结果单给你。" }
+          ]
+        },
+        {
+          "heading": "归档结果",
+          "context": "第一张结果单写着 B-12。项目是农药残留快筛，所测项未见异常。",
+          "question": "这张结果单放进哪份档案？",
+          "options": [
+            { "label": "C-07 苹果档案", "correct": false, "feedback": "C-07 和结果单上的 B-12 对不上。再找找。" },
+            { "label": "B-12 小番茄档案", "correct": true, "feedback": "B-12 的结果已归档。它只记录本次快筛的这一项。" },
+            { "label": "A-03 黄瓜档案", "correct": false, "feedback": "看结果单的编号，找到同号的档案。" }
+          ]
+        },
+        {
+          "heading": "归档结果",
+          "context": "第二张结果单写着 A-03。项目是农药残留快筛，所测项未见异常。",
+          "question": "这张结果单放进哪份档案？",
+          "options": [
+            { "label": "A-03 黄瓜档案", "correct": true, "feedback": "黄瓜的结果已存入 A-03 档案。" },
+            { "label": "C-07 苹果档案", "correct": false, "feedback": "这是另一份样品。请对照结果单和档案的编号。" },
+            { "label": "B-12 小番茄档案", "correct": false, "feedback": "两张单子都写着所测项未见异常，还是要按编号归档。" }
+          ]
+        },
+        {
+          "heading": "归档结果",
+          "context": "最后一张结果单写着 C-07。项目是农药残留快筛，检测员标了「该项待复核」。",
+          "question": "这张结果单放进哪份档案？",
+          "options": [
+            { "label": "B-12 小番茄档案", "correct": false, "feedback": "B-12 是小番茄的档案。请找和这张结果单同号的档案。" },
+            { "label": "A-03 黄瓜档案", "correct": false, "feedback": "A-03 是黄瓜的档案。再看这张单上的编号。" },
+            { "label": "C-07 苹果档案", "correct": true, "feedback": "苹果的结果已归档。记住 C-07，接下来要交给检测员。" }
+          ]
+        },
+        {
+          "heading": "交给检测员",
+          "context": "检测员请你把标着「该项待复核」的记录递给他。",
+          "question": "哪份记录需要交给检测员？",
+          "options": [
+            { "label": "B-12 所测项未见异常", "correct": false, "feedback": "这份结果无需交接。再看哪份标着「该项待复核」。" },
+            { "label": "C-07 该项待复核", "correct": true, "feedback": "C-07 的记录已交接。检测员会进一步核查这一项。" },
+            { "label": "A-03 所测项未见异常", "correct": false, "feedback": "A-03 记录已归档。请找明确标记待复核的那份。" }
+          ]
+        }
+      ]
+    }
+  }
+}

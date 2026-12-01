@@ -1,0 +1,422 @@
+{
+  "background": "res://assets/find_three/storage-kitchen-realistic.webp",
+  "art_style": "混合风",
+  "summary": "装袋前照清单逐件核对品名和数量。外观相近的包装，也可能装着不同食材。",
+  "items": {
+    "yoghurt": {
+      "name": "酸奶",
+      "asset": "res://assets/find_three/shopping-food/yoghurt.webp"
+    },
+    "flour": {
+      "name": "面粉",
+      "asset": "res://assets/find_three/shopping-food/flour.webp"
+    },
+    "peas": {
+      "name": "青豆",
+      "asset": "res://assets/find_three/shopping-food/peas.webp"
+    },
+    "milk": {
+      "name": "鲜奶",
+      "asset": "res://assets/find_three/shopping-food/milk.webp"
+    },
+    "fish": {
+      "name": "鱼片",
+      "asset": "res://assets/find_three/shopping-food/fish.webp"
+    },
+    "fresh_juice": {
+      "name": "鲜果汁",
+      "asset": "res://assets/find_three/shopping-food/fresh_juice.webp"
+    },
+    "rice": {
+      "name": "大米",
+      "asset": "res://assets/find_three/shopping-food/rice.webp"
+    },
+    "mantou": {
+      "name": "馒头",
+      "asset": "res://assets/find_three/shopping-food/mantou.webp"
+    },
+    "crackers": {
+      "name": "饼干",
+      "asset": "res://assets/find_three/shopping-food/crackers.webp"
+    },
+    "tofu": {
+      "name": "盒装豆腐",
+      "asset": "res://assets/find_three/shopping-food/tofu.webp"
+    },
+    "dumplings": {
+      "name": "饺子",
+      "asset": "res://assets/find_three/shopping-food/dumplings.webp"
+    },
+    "oats": {
+      "name": "燕麦",
+      "asset": "res://assets/find_three/shopping-food/oats.webp"
+    },
+    "cheese": {
+      "name": "奶酪",
+      "asset": "res://assets/find_three/shopping-food/cheese.webp"
+    },
+    "corn": {
+      "name": "玉米粒",
+      "asset": "res://assets/find_three/shopping-food/corn.webp"
+    },
+    "beans": {
+      "name": "干豆",
+      "asset": "res://assets/find_three/shopping-food/beans.webp"
+    },
+    "deli_ham": {
+      "name": "火腿片",
+      "asset": "res://assets/find_three/shopping-food/deli_ham.webp"
+    },
+    "steak": {
+      "name": "牛排",
+      "asset": "res://assets/find_three/shopping-food/steak.webp"
+    },
+    "noodles": {
+      "name": "干面条",
+      "asset": "res://assets/find_three/shopping-food/noodles.webp"
+    },
+    "cream": {
+      "name": "鲜奶油",
+      "asset": "res://assets/find_three/shopping-food/cream.webp"
+    },
+    "granola": {
+      "name": "谷物脆",
+      "asset": "res://assets/find_three/shopping-food/granola.webp"
+    },
+    "chicken_breast": {
+      "name": "鸡胸肉",
+      "asset": "res://assets/find_three/shopping-food/chicken_breast.webp"
+    },
+    "candy": {
+      "name": "硬糖",
+      "asset": "res://assets/find_three/shopping-food/candy.webp"
+    },
+    "kefir": {
+      "name": "开菲尔发酵乳",
+      "asset": "res://assets/find_three/shopping-food/kefir.webp"
+    },
+    "smoked_salmon": {
+      "name": "烟熏三文鱼",
+      "asset": "res://assets/find_three/shopping-food/smoked_salmon.webp"
+    },
+    "frozen_blueberries": {
+      "name": "冷冻蓝莓",
+      "asset": "res://assets/find_three/shopping-food/frozen_blueberries.webp"
+    },
+    "frozen_broccoli": {
+      "name": "速冻西兰花",
+      "asset": "res://assets/find_three/shopping-food/frozen_broccoli.webp"
+    },
+    "frozen_edamame": {
+      "name": "速冻毛豆",
+      "asset": "res://assets/find_three/shopping-food/frozen_edamame.webp"
+    },
+    "frozen_hashbrowns": {
+      "name": "冷冻薯饼",
+      "asset": "res://assets/find_three/shopping-food/frozen_hashbrowns.webp"
+    },
+    "pasta": {
+      "name": "干意面",
+      "asset": "res://assets/find_three/shopping-food/pasta.webp"
+    },
+    "lentils": {
+      "name": "干扁豆",
+      "asset": "res://assets/find_three/shopping-food/lentils.webp"
+    },
+    "cereal": {
+      "name": "谷物圈",
+      "asset": "res://assets/find_three/shopping-food/cereal.webp"
+    },
+    "walnuts": {
+      "name": "袋装核桃仁",
+      "asset": "res://assets/find_three/shopping-food/walnuts.webp"
+    }
+  },
+  "boards": [
+    {
+      "id": "breakfast",
+      "name": "早餐单",
+      "required": [
+        "milk",
+        "oats",
+        "yoghurt"
+      ],
+      "pieces": [
+        {
+          "id": "milk",
+          "x": 4,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "id": "oats",
+          "x": 3,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "id": "yoghurt",
+          "x": 4,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "id": "flour",
+          "x": 0,
+          "y": 0,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "id": "tofu",
+          "x": 3,
+          "y": 1,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "id": "fish",
+          "x": 1,
+          "y": 2,
+          "width": 2,
+          "height": 1
+        },
+        {
+          "id": "granola",
+          "x": 2,
+          "y": 4,
+          "width": 2,
+          "height": 1
+        },
+        {
+          "id": "fresh_juice",
+          "x": 2,
+          "y": 0,
+          "width": 1,
+          "height": 2
+        },
+        {
+          "id": "noodles",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 2
+        },
+        {
+          "id": "peas",
+          "x": 3,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "id": "cheese",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "id": "beans",
+          "x": 1,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "id": "lunch",
+      "name": "午餐单",
+      "required": [
+        "rice",
+        "chicken_breast",
+        "frozen_broccoli"
+      ],
+      "pieces": [
+        {
+          "id": "rice",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "id": "chicken_breast",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "id": "frozen_broccoli",
+          "x": 4,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "id": "dumplings",
+          "x": 3,
+          "y": 0,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "id": "steak",
+          "x": 1,
+          "y": 4,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "id": "frozen_hashbrowns",
+          "x": 3,
+          "y": 4,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "id": "deli_ham",
+          "x": 0,
+          "y": 1,
+          "width": 2,
+          "height": 1
+        },
+        {
+          "id": "smoked_salmon",
+          "x": 1,
+          "y": 3,
+          "width": 2,
+          "height": 1
+        },
+        {
+          "id": "kefir",
+          "x": 2,
+          "y": 0,
+          "width": 1,
+          "height": 2
+        },
+        {
+          "id": "cream",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 2
+        },
+        {
+          "id": "corn",
+          "x": 1,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "id": "frozen_blueberries",
+          "x": 3,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "id": "snack",
+      "name": "加餐单",
+      "required": [
+        "crackers",
+        "walnuts",
+        "candy"
+      ],
+      "pieces": [
+        {
+          "id": "crackers",
+          "x": 4,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "id": "walnuts",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "id": "candy",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "id": "pasta",
+          "x": 0,
+          "y": 0,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "id": "lentils",
+          "x": 0,
+          "y": 2,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "id": "cereal",
+          "x": 2,
+          "y": 2,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "id": "frozen_edamame",
+          "x": 3,
+          "y": 4,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "id": "fish",
+          "x": 1,
+          "y": 4,
+          "width": 2,
+          "height": 1
+        },
+        {
+          "id": "mantou",
+          "x": 1,
+          "y": 5,
+          "width": 2,
+          "height": 1
+        },
+        {
+          "id": "fresh_juice",
+          "x": 2,
+          "y": 0,
+          "width": 1,
+          "height": 2
+        },
+        {
+          "id": "cream",
+          "x": 4,
+          "y": 0,
+          "width": 1,
+          "height": 2
+        },
+        {
+          "id": "frozen_blueberries",
+          "x": 4,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    }
+  ]
+}

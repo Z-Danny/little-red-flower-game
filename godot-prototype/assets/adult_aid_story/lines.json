@@ -1,0 +1,90 @@
+{
+  "cpr-brief-1": {
+    "subtitle": "一位成人突然倒下。先确认现场安全，轻拍并呼唤，看看他有没有正常呼吸。",
+    "duration": 8.22
+  },
+  "cpr-brief-2": {
+    "subtitle": "如果没有反应，呼吸也不正常，比如只有断续喘息，就请旁人拨打120、取来除颤器，自己马上开始按压。",
+    "duration": 11.378
+  },
+  "cpr-brief-3": {
+    "subtitle": "把掌根放在胸部中央、胸骨下半部。每分钟按压100–120次，深5–6厘米，每次让胸廓完全回弹。",
+    "duration": 11.993
+  },
+  "cpr-coach-position": {
+    "subtitle": "请跪到患者胸部旁边，这样双手才能垂直向下按压。",
+    "duration": 4.656
+  },
+  "cpr-coach-hands": {
+    "subtitle": "把一只手的掌根放在胸部中央、胸骨下半部，另一只手叠上去。",
+    "duration": 6.525
+  },
+  "cpr-coach-posture": {
+    "subtitle": "双臂伸直，肩膀对准双手正上方。每次按压后让胸廓完全回弹。",
+    "duration": 7.5
+  },
+  "cpr-coach-fast": {
+    "subtitle": "有点快，跟着节拍稍微放慢。",
+    "duration": 2.926
+  },
+  "cpr-coach-slow": {
+    "subtitle": "有点慢，跟着节拍稍微加快。",
+    "duration": 3.019
+  },
+  "cpr-outro": {
+    "subtitle": "同伴已经接手，继续胸外按压。保持救助，等急救人员到场接手。",
+    "duration": 6.711
+  },
+  "aed-brief-1": {
+    "subtitle": "已经呼叫120，旁人还在做心肺复苏。自动体外除颤器送到了，你来操作。",
+    "duration": 7.233
+  },
+  "aed-brief-2": {
+    "subtitle": "开机听提示。露出胸部，擦干汗水。按图贴在患者右上胸、锁骨下方，以及左侧胸、腋窝下方。",
+    "duration": 11.192
+  },
+  "aed-brief-3": {
+    "subtitle": "分析和电击时，所有人都放手。电击后，或设备说不用电击时，马上恢复按压。",
+    "duration": 8.266
+  },
+  "aed-coach-wrong-upper": {
+    "subtitle": "按设备图示，把一号贴片贴在患者右上胸、锁骨下方。",
+    "duration": 5.817
+  },
+  "aed-coach-wrong-side": {
+    "subtitle": "按设备图示，把二号贴片贴在患者左侧胸、腋窝下方。",
+    "duration": 5.55
+  },
+  "aed-coach-early-clear": {
+    "subtitle": "准备设备时，让同伴继续按压。等贴好两片、设备开始提示分析时，再请大家放手。",
+    "duration": 8.22
+  },
+  "aed-coach-unsafe-shock": {
+    "subtitle": "等设备建议电击并提示就绪，确认没人碰患者，再按电击键。",
+    "duration": 6.571
+  },
+  "aed-coach-early-resume": {
+    "subtitle": "分析或电击时，所有人都要放手。听到设备提示再马上恢复按压。",
+    "duration": 6.444
+  },
+  "aed-coach-keep-compressions": {
+    "subtitle": "让同伴继续按压，你准备除颤器。贴好以后按设备提示来。",
+    "duration": 6.13
+  },
+  "aed-outro": {
+    "subtitle": "同伴已经恢复胸外按压。贴片保持连接，跟随设备提示，直到急救人员接手。",
+    "duration": 7.546
+  },
+  "aed-coach-no-shock": {
+    "subtitle": "设备说不建议电击。请同伴马上恢复胸外按压。",
+    "duration": 4.621
+  },
+  "aed-coach-device-drop": {
+    "subtitle": "把除颤仪放在患者身旁干燥、平稳的地方。",
+    "duration": 3.82
+  },
+  "aed-coach-cloth-drop": {
+    "subtitle": "用干毛巾擦干胸前的汗水，让贴片贴牢。",
+    "duration": 4.481
+  }
+}

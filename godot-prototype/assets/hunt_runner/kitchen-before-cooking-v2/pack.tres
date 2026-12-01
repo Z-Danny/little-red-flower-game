@@ -1,70 +1,156 @@
-[gd_resource type="Resource" load_steps=12 format=3]
+[gd_resource type="Resource" load_steps=55 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/scene.webp" id="1"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/clean.webp" id="2"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/ending.webp" id="3"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/family.png" id="4"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/id-mask.png" id="5"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/gas_hose.png" id="6"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/paper_near_hob.png" id="7"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/greasy_filter.png" id="8"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/sideways_cylinder.png" id="9"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/damaged_kettle.png" id="10"]
-[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/character-mask.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/kitchen/scene.webp" id="1"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/kitchen/clean.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/kitchen/ending.webp" id="3"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/kitchen/family.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/kitchen/id-mask.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/kitchen/gas_hose.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/kitchen/paper_near_hob.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/kitchen/greasy_filter.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/kitchen/sideways_cylinder.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/kitchen/damaged_kettle.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/kitchen/character-mask.png" id="11"]
+
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/living-room/scene.webp" id="12"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/living-room/ending.webp" id="13"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/living-room/id-mask.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/living-room/clean.webp" id="15"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/living-room/family.png" id="16"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/living-room/linked_power_strips.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/living-room/rug_power_cord.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/living-room/curtain_candle.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/living-room/character-mask.png" id="20"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/corridor/scene.webp" id="21"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/corridor/ending.webp" id="22"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/corridor/id-mask.png" id="23"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/corridor/clean.webp" id="24"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/corridor/family.png" id="25"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/corridor/blocked_path.png" id="26"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/corridor/ebike_charging.png" id="27"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/corridor/blocked_hydrant.png" id="28"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/corridor/character-mask.png" id="29"]
+
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/cobalt-comic/collection/gas_hose.webp" id="30"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/cobalt-comic/collection/paper_near_hob.webp" id="31"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/cobalt-comic/collection/greasy_filter.webp" id="32"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/cobalt-comic/collection/sideways_cylinder.webp" id="33"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/cobalt-comic/collection/damaged_kettle.webp" id="34"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/cobalt-comic/collection/linked_power_strips.webp" id="35"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/cobalt-comic/collection/rug_power_cord.webp" id="36"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/cobalt-comic/collection/curtain_candle.webp" id="37"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/cobalt-comic/collection/blocked_path.webp" id="38"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/cobalt-comic/collection/ebike_charging.webp" id="39"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/cobalt-comic/collection/blocked_hydrant.webp" id="40"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/portraits/mother-idle.png" id="41"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/portraits/mother-right.png" id="42"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/portraits/mother-wrong.png" id="43"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/portraits/child-idle.png" id="44"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/portraits/child-right.png" id="45"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/portraits/child-wrong.png" id="46"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/portraits/reaction-right.png" id="47"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/portraits/reaction-wrong.png" id="48"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/kitchen/photo-heads-body.png" id="49"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/living-room/photo-heads-body.png" id="50"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/corridor/photo-heads-body.png" id="51"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/room-switch/kitchen.png" id="52"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/room-switch/living-room.png" id="53"]
+[ext_resource type="Texture2D" path="res://assets/hunt_runner/kitchen-before-cooking-v2/hybrid-comic/room-switch/corridor.png" id="54"]
 
 [resource]
 metadata/rules = {
   "feedbackVersion": 2,
   "id": "kitchen-before-cooking-v2",
-  "title": "开火前的厨房",
+  "title": "居家隐患大搜查",
   "order": 15,
-  "seconds": 50,
+  "seconds": 90,
   "markMs": 800,
   "revealMs": 5500,
   "targets": [
     {
       "id": "gas_hose",
       "name": "老化开裂的燃气软管",
-      "lesson": "燃气软管开裂，应停用报修。"
+      "lesson": "燃气软管开裂，应停用报修。",
+      "shortName": "燃气软管"
     },
     {
       "id": "paper_near_hob",
       "name": "炉头旁的纸巾",
-      "lesson": "开火前先移开炉边纸巾。"
+      "lesson": "开火前先移开炉边纸巾。",
+      "shortName": "炉边纸巾"
     },
     {
       "id": "greasy_filter",
       "name": "油垢积聚的油烟机滤网",
-      "lesson": "油烟机积油要及时清理。"
+      "lesson": "油烟机积油要及时清理。",
+      "shortName": "油烟滤网"
     },
     {
       "id": "sideways_cylinder",
       "name": "横卧的液化气钢瓶",
-      "lesson": "液化气钢瓶不能卧放使用。"
+      "lesson": "液化气钢瓶不能卧放使用。",
+      "shortName": "横卧气瓶"
     },
     {
       "id": "damaged_kettle",
       "name": "电热水壶的破损电源线",
-      "lesson": "电源线破损，应停止使用。"
+      "lesson": "电源线破损，应停止使用。",
+      "shortName": "水壶破线"
+    },
+    {
+      "id": "linked_power_strips",
+      "name": "串接在一起的插排",
+      "lesson": "插排别一个接一个串起来。",
+      "shortName": "串接插排"
+    },
+    {
+      "id": "rug_power_cord",
+      "name": "被地毯压住的电线",
+      "lesson": "电线别压在地毯下面。",
+      "shortName": "地毯压线"
+    },
+    {
+      "id": "curtain_candle",
+      "name": "紧挨窗帘的点燃蜡烛",
+      "lesson": "点燃的蜡烛要远离窗帘。",
+      "shortName": "窗帘旁蜡烛"
+    },
+    {
+      "id": "blocked_path",
+      "name": "堵路纸箱",
+      "lesson": "纸箱挡住了疏散通道。",
+      "shortName": "堵路纸箱"
+    },
+    {
+      "id": "ebike_charging",
+      "name": "楼道充电的电动自行车",
+      "lesson": "电动自行车不能在楼道充电。",
+      "shortName": "电动自行车"
+    },
+    {
+      "id": "blocked_hydrant",
+      "name": "被柜子挡住的消火栓",
+      "lesson": "消火栓前不能堆放物品。",
+      "shortName": "遮挡的柜子"
     }
   ],
-  "summary": "开火前移开炉边可燃物，及时清理油烟机积油。燃气软管开裂应停用报修，液化气钢瓶不能卧放使用，电源线破损的电器应停用。",
+  "summary": "厨房开火前清理炉边杂物，燃气设备异常先告诉成人。客厅插排别串接，电线别埋在地毯下，蜡烛远离窗帘。楼道和消火栓前保持畅通。",
   "timeout": "fail"
 }
 metadata/skin = {
   "version": 1,
   "width": 720,
   "height": 1280,
-  "scene": "/levels/hazard-batch-v2/kitchen-before-cooking-v2/scene.webp",
-  "clean": "/levels/hazard-batch-v2/kitchen-before-cooking-v2/clean.webp",
-  "safe": "/levels/hazard-batch-v2/kitchen-before-cooking-v2/ending.webp",
-  "mask": "/levels/hazard-batch-v2/kitchen-before-cooking-v2/id-mask.png",
-  "family": "/levels/hazard-batch-v2/kitchen-before-cooking-v2/family.png",
+  "scene": "/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/scene.webp",
+  "clean": "/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/clean.webp",
+  "safe": "/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/ending.webp",
+  "mask": "/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/id-mask.png",
+  "family": "/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/family.png",
   "familyBox": {
-    "x": 560,
-    "y": 179,
-    "w": 160,
-    "h": 499
+    "x": 506,
+    "y": 380,
+    "w": 145,
+    "h": 302
   },
   "targets": {
     "gas_hose": {
@@ -74,12 +160,12 @@ metadata/skin = {
         0
       ],
       "bounds": {
-        "x": 151,
-        "y": 497,
-        "w": 183,
-        "h": 189
+        "x": 137,
+        "y": 712,
+        "w": 177,
+        "h": 149
       },
-      "icon": "/levels/hazard-batch-v2/kitchen-before-cooking-v2/gas_hose.png"
+      "icon": "/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/gas_hose.png"
     },
     "paper_near_hob": {
       "color": [
@@ -88,12 +174,12 @@ metadata/skin = {
         0
       ],
       "bounds": {
-        "x": 182,
-        "y": 402,
-        "w": 93,
-        "h": 57
+        "x": 195,
+        "y": 588,
+        "w": 110,
+        "h": 68
       },
-      "icon": "/levels/hazard-batch-v2/kitchen-before-cooking-v2/paper_near_hob.png"
+      "icon": "/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/paper_near_hob.png"
     },
     "greasy_filter": {
       "color": [
@@ -102,12 +188,12 @@ metadata/skin = {
         255
       ],
       "bounds": {
-        "x": 106,
-        "y": 161,
-        "w": 251,
-        "h": 62
+        "x": 122,
+        "y": 391,
+        "w": 240,
+        "h": 73
       },
-      "icon": "/levels/hazard-batch-v2/kitchen-before-cooking-v2/greasy_filter.png"
+      "icon": "/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/greasy_filter.png"
     },
     "sideways_cylinder": {
       "color": [
@@ -116,12 +202,12 @@ metadata/skin = {
         0
       ],
       "bounds": {
-        "x": 334,
-        "y": 606,
-        "w": 224,
-        "h": 136
+        "x": 301,
+        "y": 781,
+        "w": 238,
+        "h": 128
       },
-      "icon": "/levels/hazard-batch-v2/kitchen-before-cooking-v2/sideways_cylinder.png"
+      "icon": "/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/sideways_cylinder.png"
     },
     "damaged_kettle": {
       "color": [
@@ -130,16 +216,62 @@ metadata/skin = {
         255
       ],
       "bounds": {
-        "x": 432,
-        "y": 780,
-        "w": 283,
-        "h": 283
+        "x": 168,
+        "y": 954,
+        "w": 348,
+        "h": 215
       },
-      "icon": "/levels/hazard-batch-v2/kitchen-before-cooking-v2/damaged_kettle.png"
+      "icon": "/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/damaged_kettle.png"
     }
   },
   "effects": {
-    "characterMask": "/levels/hazard-batch-v2/kitchen-before-cooking-v2/character-mask.png"
+    "characterMask": "/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/character-mask.png"
+  },
+  "criticalRegions": [
+    {
+      "x": 510,
+      "y": 379,
+      "w": 112,
+      "h": 117
+    },
+    {
+      "x": 555,
+      "y": 478,
+      "w": 95,
+      "h": 112
+    }
+  ],
+  "photoHeads": [
+    {
+      "id": "mother",
+      "pivotX": 552,
+      "pivotY": 490,
+      "w": 123,
+      "h": 136,
+      "anchorX": 0.42,
+      "anchorY": 0.93
+    },
+    {
+      "id": "child",
+      "pivotX": 601,
+      "pivotY": 581,
+      "w": 112,
+      "h": 124,
+      "anchorX": 0.4,
+      "anchorY": 0.95
+    }
+  ],
+  "photoHeadsBodyBox": {
+    "x": 505,
+    "y": 465,
+    "w": 148,
+    "h": 219
+  },
+  "photoHeadEmojiBox": {
+    "x": 447,
+    "y": 364,
+    "w": 38,
+    "h": 38
   }
 }
 metadata/presentation = {
@@ -148,15 +280,18 @@ metadata/presentation = {
   "characters": "breathing",
   "audio": "quiet_electric",
   "timer": "pressure-bar",
-  "opening": "开火前，找出厨房的五处隐患。",
-  "reveal": "图示为专业维护后。开火前应完成检查。",
-  "completeTitle": "五处已识别，开火前先检查",
-  "pauseNote": "这是未开火、未出现泄漏征兆时的识别训练，不是燃气泄漏处置演练。儿童只观察并告知成人，成人也不要自行修理燃气设施。计时仅为训练用时，不是事故倒计时。",
-  "endingNote": "图示为燃气服务专业人员维护、检查后的另一个时点。成人不应自行修理燃气设施，应联系有资质的燃气服务人员；破损电器已停用待修，不因圈出问题就恢复使用。",
-  "preview": "灶台尚未开火。找出厨房里五处可见隐患，区分日常检查与应由专业人员完成的维护。",
+  "opening": "点右上角换房，在厨房、客厅和楼道找齐 11 处隐患。",
+  "reveal": "三处隐患已经找齐。再看看整理后的房间。",
+  "completeTitle": "十一处隐患都找到了",
+  "pauseNote": "在厨房、客厅和楼道找出 11 处隐患。点右上角换房，底部提示会显示线索剪影。发现隐患先告诉大人。",
+  "endingNote": "结局画面示意检查、清理或专业处理后的状态。燃气异常应由成人联系有资质的人员。",
+  "preview": "检查厨房、客厅和楼道，找出十一处生活隐患。",
   "warnings": [],
   "celebration": false,
-  "clues": "on-demand"
+  "clues": "on-demand",
+  "collectionTray": true,
+  "sceneRoomSwitch": true,
+  "roomSwitchLabels": true
 }
 metadata/performance = {
   "version": 2,
@@ -222,8 +357,8 @@ metadata/source = {
     "sha256": "bbb34a8bc29cb7e6d7f69f37d59a9c9f31464c4779110567a5c034294f9c78c0"
   },
   "skin": {
-    "path": "content/scenes/kitchen-before-cooking-v2/skin.json",
-    "sha256": "f072e65279d1c14842b90a8054a71553a2e6dad60c5f432e64a1a98414768871"
+    "path": "content/scenes/kitchen-before-cooking-v2/skins/cobalt-photoheads.json",
+    "sha256": "8213d721fe603b4b69423a5006fda4671c92ce8c8ac7b3c538a74ab60e43d745"
   },
   "presentation": {
     "path": "content/scenes/kitchen-before-cooking-v2/presentation.json",
@@ -234,60 +369,549 @@ metadata/source = {
     "sha256": "32892b327e085bf3ecce1a5a704db644f8e913292ac342727ca449a5b421d4b7"
   },
   "scene": {
-    "path": "public/levels/hazard-batch-v2/kitchen-before-cooking-v2/scene.webp",
-    "sha256": "431021839f820878cce325c825eeb0f403d1de188a674abd5035ab6d9ee0ddb3"
+    "path": "public/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/scene.webp",
+    "sha256": "535bf452896742bea801d90036d2c6393484081bcf7167e01d891cff062c910a"
   },
   "clean": {
-    "path": "public/levels/hazard-batch-v2/kitchen-before-cooking-v2/clean.webp",
-    "sha256": "3e8fb90926743fcc81d8d7414120758fc94438bb449aee0e3857d20fdfa853ad"
+    "path": "public/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/clean.webp",
+    "sha256": "90371807e92cfdf3dc3e2d07f3b47f58a8e9e2c45851a585def980b3d300e2bc"
   },
   "safe": {
-    "path": "public/levels/hazard-batch-v2/kitchen-before-cooking-v2/ending.webp",
-    "sha256": "45d8c4749c5c53b00d1193e99d6d761d0c7fd0f1cdfb95343946f91d3bf74556"
+    "path": "public/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/ending.webp",
+    "sha256": "e3742d0490c276e025f8dbb91e1a64dcb5cce426c62c65c896b9329e74e7148f"
   },
   "family": {
-    "path": "public/levels/hazard-batch-v2/kitchen-before-cooking-v2/family.png",
-    "sha256": "09d7b66fe24e26a401210fce7f568d5111ec7a48c35dedc8dcc9264496cdeb6e"
+    "path": "public/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/family.png",
+    "sha256": "09da093b1cffe2e164a561f67efee84640d7b486e072ee30b381d9ab790483ed"
   },
   "mask": {
-    "path": "public/levels/hazard-batch-v2/kitchen-before-cooking-v2/id-mask.png",
-    "sha256": "ee01c55641ff31639b1b038acea0b0de902aae57dae366667b5b21ed518add21"
+    "path": "public/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/id-mask.png",
+    "sha256": "dec50570d6ffa975a32b218d0069a6f52e12dd45dffb311b4254b40d53e780eb"
   },
   "icon:gas_hose": {
-    "path": "public/levels/hazard-batch-v2/kitchen-before-cooking-v2/gas_hose.png",
-    "sha256": "7e209a6f7166147b554baffa678c15bce094482411d5b8996ee9e2564ec9736e"
+    "path": "public/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/gas_hose.png",
+    "sha256": "e8e7b6325e7631a0816e8283d9cd766d846597e15c8c16dd0832c816280ca1d1"
   },
   "icon:paper_near_hob": {
-    "path": "public/levels/hazard-batch-v2/kitchen-before-cooking-v2/paper_near_hob.png",
-    "sha256": "0f761ed9b3128cac1b9cfaef91ac4d359e8c0b25418c6c5b4e4d14e9f1002c1d"
+    "path": "public/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/paper_near_hob.png",
+    "sha256": "80f11ada00dbf5535392cd3c5b5b12e8015872d145c358e97388e13e65675185"
   },
   "icon:greasy_filter": {
-    "path": "public/levels/hazard-batch-v2/kitchen-before-cooking-v2/greasy_filter.png",
-    "sha256": "a5493ef8fcbdb3573ee6bf99e38749358054db397875533e85432232b8e5f940"
+    "path": "public/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/greasy_filter.png",
+    "sha256": "c5426ae599b7cdf4e6e8f3a2d76a5b5c3b947a28c2c2c83527f0be1fb5c13ec6"
   },
   "icon:sideways_cylinder": {
-    "path": "public/levels/hazard-batch-v2/kitchen-before-cooking-v2/sideways_cylinder.png",
-    "sha256": "fb4b2335db50a944897626b3e9d4f8b13c21c2a460e3c74fac4319638d2e183c"
+    "path": "public/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/sideways_cylinder.png",
+    "sha256": "c0a2329c893004a2e40747810ac86ce548a4e57ce93b8b2727f6f54b3c807333"
   },
   "icon:damaged_kettle": {
-    "path": "public/levels/hazard-batch-v2/kitchen-before-cooking-v2/damaged_kettle.png",
-    "sha256": "44e4f122d55aa6dd5bde52385883f9938464f6b1b13b00443e18a3623c2aa5a2"
+    "path": "public/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/damaged_kettle.png",
+    "sha256": "ee94c486b16a3d629d1ded52e8a20ea8ea3c2014249242c822510dbfdf2b4a07"
   },
   "characterMask": {
-    "path": "public/levels/hazard-batch-v2/kitchen-before-cooking-v2/character-mask.png",
-    "sha256": "9beb33bf19fdcb637e5e5b1719a3721546220dc6495a7715d59080a0ddb0603c"
+    "path": "public/levels/hunts/kitchen-before-cooking-v2/cobalt-photoheads/character-mask.png",
+    "sha256": "423b1c88f53c140b407108d5222919f17cdc7583eca5bdcc445b37e18f58b424"
+  },
+  "room:corridor:skin": {
+    "path": "content/scenes/home-safety-comic-corridor/skins/cobalt-photoheads.json",
+    "sha256": "85c4b6f8c7c68ec2e7fe1b24e915125036cb52ea3caf40dcbdced067ae8ccf3c"
+  },
+  "room:corridor:rules": {
+    "path": "content/scenes/clear-corridor-check-v2/rules.json",
+    "sha256": "2f23a6fda0af02c0dc4075b420687767f445a1ebca36cb962112a08311141b89"
+  },
+  "room:corridor:scene": {
+    "path": "public/levels/hunts/home-safety-comic-corridor/cobalt-photoheads/scene.webp",
+    "sha256": "bd9f027bd72a54b467c40dd44ce174391168aa5d07286dcbbb363eed9fc5981f"
+  },
+  "room:corridor:safe": {
+    "path": "public/levels/hunts/home-safety-comic-corridor/cobalt-photoheads/ending.webp",
+    "sha256": "d2033eace630758f8d3409ba51118084871814e47e47bfb1aa914d9fab8fb923"
+  },
+  "room:corridor:mask": {
+    "path": "public/levels/hunts/home-safety-comic-corridor/cobalt-photoheads/id-mask.png",
+    "sha256": "a5ab4d29b840d4084551ecf6afed282aedf53fea97eb258806c0eea27f134e73"
+  },
+  "room:corridor:clean": {
+    "path": "public/levels/hunts/home-safety-comic-corridor/cobalt-photoheads/clean.webp",
+    "sha256": "701a1b1feb232993fbd81ba5e8165b47294c3a66a64f063187c450270f822af9"
+  },
+  "room:corridor:family": {
+    "path": "public/levels/hunts/home-safety-comic-corridor/cobalt-photoheads/family.png",
+    "sha256": "e65dd1e0aaa84f1abcc136ad739541b6993c415056b5779f216248db1c7e0613"
+  },
+  "room:corridor:icon:blocked_path": {
+    "path": "public/levels/hunts/home-safety-comic-corridor/cobalt-photoheads/blocked_path.png",
+    "sha256": "b04d7c5a551d4753f0afe24f3435b5eeb34d73a4347ba052af7c505d091b9333"
+  },
+  "room:corridor:icon:ebike_charging": {
+    "path": "public/levels/hunts/home-safety-comic-corridor/cobalt-photoheads/ebike_charging.png",
+    "sha256": "d2438db7d4a6d2dad0a7da253a025b9c5f76bb9721168a13ba46627aac5d0d51"
+  },
+  "room:corridor:icon:blocked_hydrant": {
+    "path": "public/levels/hunts/home-safety-comic-corridor/cobalt-photoheads/blocked_hydrant.png",
+    "sha256": "1167d995b0e0309e37b89543f56deba1fb179f791ba6ab9b51b71d4ae18fdbd2"
+  },
+  "room:corridor:characterMask": {
+    "path": "public/levels/hunts/home-safety-comic-corridor/cobalt-photoheads/character-mask.png",
+    "sha256": "6c0a2ffce876eea5dfaf38c2c5212f67328f578a67b0bca8a80caf9d79665568"
+  },
+  "room:living-room:scene": {
+    "path": "public/levels/hunts/home-safety-comic-living-room/cobalt-photoheads/scene.webp",
+    "sha256": "c8a592ebdd3dffd6b59bc88a4e17204c530e2b8376e4e9aa84f071b9eb5dd7af"
+  },
+  "room:living-room:safe": {
+    "path": "public/levels/hunts/home-safety-comic-living-room/cobalt-photoheads/ending.webp",
+    "sha256": "3c395e23db0731fd34d7ce7ada750d9f65869f821f12ac464835824719af5062"
+  },
+  "room:living-room:mask": {
+    "path": "public/levels/hunts/home-safety-comic-living-room/cobalt-photoheads/id-mask.png",
+    "sha256": "b595566d1fbadf8bf48005e739dc004e30e3f9f4dc179a83bf7ad76273599684"
+  },
+  "room:living-room:clean": {
+    "path": "public/levels/hunts/home-safety-comic-living-room/cobalt-photoheads/clean.webp",
+    "sha256": "a7f4719658849d35f449f731b5576b4fdce18a257361e04b36acfe5b5b3da603"
+  },
+  "room:living-room:family": {
+    "path": "public/levels/hunts/home-safety-comic-living-room/cobalt-photoheads/family.png",
+    "sha256": "f7ce22c6d5784af34f65e08976f8607907e338d97b13144d791ceeb787bb1cb1"
+  },
+  "room:living-room:icon:linked_power_strips": {
+    "path": "public/levels/hunts/home-safety-comic-living-room/cobalt-photoheads/linked_power_strips.png",
+    "sha256": "cced280e03d83bfb6756200b7704dec33498ff7e06e4870dccbeaf4795551785"
+  },
+  "room:living-room:icon:rug_power_cord": {
+    "path": "public/levels/hunts/home-safety-comic-living-room/cobalt-photoheads/rug_power_cord.png",
+    "sha256": "c971b2c74dc8ebd029d4960d0a3b822eb7ebe9d2786932490b30e01499bab2e5"
+  },
+  "room:living-room:icon:curtain_candle": {
+    "path": "public/levels/hunts/home-safety-comic-living-room/cobalt-photoheads/curtain_candle.png",
+    "sha256": "864b4b8bc820e4d5cb76cd488b5c63396c0bb2c0f6629f5d36686d2785e38a81"
+  },
+  "room:living-room:characterMask": {
+    "path": "public/levels/hunts/home-safety-comic-living-room/cobalt-photoheads/character-mask.png",
+    "sha256": "6679ec98b5b5bfc0c5f532ba3ab697f13d05a602d7bdbbe376ca863085c954bd"
+  },
+  "room:living-room:skin": {
+    "path": "content/scenes/home-safety-comic-living-room/skins/cobalt-photoheads.json",
+    "sha256": "5311aebfe3ef62dd02558282ebc86193ac790a458c1dd44105c0c623dc19681d"
+  },
+  "room:living-room:rules": {
+    "path": "content/scenes/home-safety-comic-living-room/rules.json",
+    "sha256": "c8278bd106aed45ed9641729468d6fbcbd0a260e765e17aa690c0b43240d2861"
+  },
+  "collection:gas_hose": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/final-collection-photos/gas_hose.webp",
+    "sha256": "d048b9c01135a0bf18e161eaf5bad77a6dbd22faf3250ecb5916443e6d2d10c7"
+  },
+  "collection:paper_near_hob": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/final-collection-photos/paper_near_hob.webp",
+    "sha256": "1ed254d04622fd45c930178e1bf440d6ea6f341e6dd14b8351a6512e1867f289"
+  },
+  "collection:greasy_filter": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/final-collection-photos/greasy_filter.webp",
+    "sha256": "b16ad9ff89fbcece5137d73d364ac1fc57e77d1bf7a3375d6533e8eb72c6c2de"
+  },
+  "collection:sideways_cylinder": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/final-collection-photos/sideways_cylinder.webp",
+    "sha256": "88a0732f736f0dd632faf378a887fd01bd1c8ee6694525c47d1c0b8aa3e05ad2"
+  },
+  "collection:damaged_kettle": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/final-collection-photos/damaged_kettle.webp",
+    "sha256": "402f6a565e5127222889ed15af909ee562bbe6605b33bfd5c009cad1156b9adf"
+  },
+  "room:living-room:collection:linked_power_strips": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/final-collection-photos/linked_power_strips.webp",
+    "sha256": "a2c0b6309b0ff2aa766c8a689f0b27311622461463350e398c74c6c4d280801c"
+  },
+  "room:living-room:collection:rug_power_cord": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/final-collection-photos/rug_power_cord.webp",
+    "sha256": "10bc4a487acb3c1d67ef8181bca761087611d245cb5375f6b0576d39ac78fe22"
+  },
+  "room:living-room:collection:curtain_candle": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/final-collection-photos/curtain_candle.webp",
+    "sha256": "f3ce3ce795a7387f9ce52736d7b85dba6449964cec57d5546dc085dcfbeaa940"
+  },
+  "room:corridor:collection:blocked_path": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/final-collection-photos/blocked_path.webp",
+    "sha256": "02533134ac09ff2e78c6ff73f88b8bdfc7ac5c93f3f399374a3ce112304d0e10"
+  },
+  "room:corridor:collection:ebike_charging": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/final-collection-photos/ebike_charging.webp",
+    "sha256": "d0aef13f03b3a72736d80658433a8da1ffe51486ca347673ef7863dbb9d485bc"
+  },
+  "room:corridor:collection:blocked_hydrant": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/final-collection-photos/blocked_hydrant.webp",
+    "sha256": "78fae2b40d514d5cb03a1ee76abe4fee53f346537c45ce870f9aa39bdc46ffc7"
+  },
+  "photoHead:mother:idle": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/sticker-sprites/mother-idle.png",
+    "sha256": "36abc6a286a6312bf29f45bd0126abe82a13c4fe59b62f0fe7897f528c57c9cc"
+  },
+  "photoHead:mother:right": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/sticker-sprites/mother-right.png",
+    "sha256": "2851d202b482813a53ad14cac56ca545349bd989394b3f4090f0a8ff5d87bf86"
+  },
+  "photoHead:mother:wrong": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/sticker-sprites/mother-wrong.png",
+    "sha256": "321fec55cbafeb4277970b82e11b156611df25b7da9d27b4ae4df64c8b11d59f"
+  },
+  "photoHead:child:idle": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/sticker-sprites/child-idle.png",
+    "sha256": "fec36e856c03f517cadf033412e93c688a9fbb58ddb241e7912c52c8cb64dd70"
+  },
+  "photoHead:child:right": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/sticker-sprites/child-right.png",
+    "sha256": "997cecc081d6c727e749a3ab212d4689ec489dc0cdc5866090baaa6f06b9a88c"
+  },
+  "photoHead:child:wrong": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/sticker-sprites/child-wrong.png",
+    "sha256": "1efff1f0a56b1f762aa6419dd28c4e45399324f593c93ab70ad9a65bb4de3153"
+  },
+  "photoHeadEmoji:right": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/sticker-sprites/reaction-right.png",
+    "sha256": "dc04fad5eb009f3976a86f5a4d3796c570ca8e57990d948ae19c9c0b27622e34"
+  },
+  "photoHeadEmoji:wrong": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/sticker-sprites/reaction-wrong.png",
+    "sha256": "678255fa4329c189dd8b5b36662734780681c87e91ea74186a5bf08f637080dc"
+  },
+  "photoHeadsBody": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/headless-body.png",
+    "sha256": "d1037ec47b9293c93e0ac03cc165d6c61c7c3ffdb00c41b52f0dba22c8f4c073"
+  },
+  "room:living-room:photoHeadsBody": {
+    "path": "art-source/hunts/home-safety-comic-living-room/cobalt-photoheads/headless-body.png",
+    "sha256": "cc2f122f5881fd88f74d75e2a114d0397316afbfcea87adaeb12de4686b6b24d"
+  },
+  "room:corridor:photoHeadsBody": {
+    "path": "art-source/hunts/home-safety-comic-corridor/cobalt-photoheads/headless-body.png",
+    "sha256": "65ab83b6519479abfab2bbfab68570ecff23a7ef8cb186a9dff0737a7050e6ce"
+  },
+  "roomSwitch:kitchen": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/room-switch-icons/kitchen.png",
+    "sha256": "1b09e3a1061a6484146d51567764a991ee8a5a4a871ca5c5b2bc6ddd75920506"
+  },
+  "roomSwitch:living-room": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/room-switch-icons/living-room.png",
+    "sha256": "edb3fd4bc21f7fc6ac4c9c16e94cc9046d081bdc86ea65157eb3ccad0f8c22a4"
+  },
+  "roomSwitch:corridor": {
+    "path": "art-source/hunts/kitchen-before-cooking-v2/cobalt-photoheads/room-switch-icons/corridor.png",
+    "sha256": "cfe2d809dd3c67ff7901c75ce10318e1e8cbca45635412f1d8c7c2b162c5c9a3"
   }
 }
 metadata/resources = {
-"scene": ExtResource("1"),
-"clean": ExtResource("2"),
-"safe": ExtResource("3"),
-"family": ExtResource("4"),
-"mask": ExtResource("5"),
-"icon:gas_hose": ExtResource("6"),
-"icon:paper_near_hob": ExtResource("7"),
-"icon:greasy_filter": ExtResource("8"),
-"icon:sideways_cylinder": ExtResource("9"),
-"icon:damaged_kettle": ExtResource("10"),
-"characterMask": ExtResource("11")
+  "scene": ExtResource("1"),
+  "clean": ExtResource("2"),
+  "safe": ExtResource("3"),
+  "family": ExtResource("4"),
+  "mask": ExtResource("5"),
+  "icon:gas_hose": ExtResource("6"),
+  "icon:paper_near_hob": ExtResource("7"),
+  "icon:greasy_filter": ExtResource("8"),
+  "icon:sideways_cylinder": ExtResource("9"),
+  "icon:damaged_kettle": ExtResource("10"),
+  "characterMask": ExtResource("11"),
+  "collection:gas_hose": ExtResource("30"),
+  "collection:paper_near_hob": ExtResource("31"),
+  "collection:greasy_filter": ExtResource("32"),
+  "collection:sideways_cylinder": ExtResource("33"),
+  "collection:damaged_kettle": ExtResource("34"),
+  "photoHead:mother:idle": ExtResource("41"),
+  "photoHead:mother:right": ExtResource("42"),
+  "photoHead:mother:wrong": ExtResource("43"),
+  "photoHead:child:idle": ExtResource("44"),
+  "photoHead:child:right": ExtResource("45"),
+  "photoHead:child:wrong": ExtResource("46"),
+  "photoHeadEmoji:right": ExtResource("47"),
+  "photoHeadEmoji:wrong": ExtResource("48"),
+  "photoHeadsBody": ExtResource("49"),
+  "roomSwitch:kitchen": ExtResource("52"),
+  "roomSwitch:living-room": ExtResource("53"),
+  "roomSwitch:corridor": ExtResource("54")
 }
+metadata/rooms = [
+  {
+    "id": "kitchen",
+    "title": "厨房"
+  },
+  {
+    "id": "living-room",
+    "title": "客厅",
+    "skin": {
+      "version": 1,
+      "width": 720,
+      "height": 1280,
+      "scene": "/levels/hunts/home-safety-comic-living-room/cobalt-photoheads/scene.webp",
+      "clean": "/levels/hunts/home-safety-comic-living-room/cobalt-photoheads/clean.webp",
+      "safe": "/levels/hunts/home-safety-comic-living-room/cobalt-photoheads/ending.webp",
+      "mask": "/levels/hunts/home-safety-comic-living-room/cobalt-photoheads/id-mask.png",
+      "family": "/levels/hunts/home-safety-comic-living-room/cobalt-photoheads/family.png",
+      "familyBox": {
+        "x": 435,
+        "y": 371,
+        "w": 147,
+        "h": 413
+      },
+      "targets": {
+        "linked_power_strips": {
+          "color": [
+            255,
+            0,
+            0
+          ],
+          "bounds": {
+            "x": 86,
+            "y": 667,
+            "w": 271,
+            "h": 53
+          },
+          "icon": "/levels/hunts/home-safety-comic-living-room/cobalt-photoheads/linked_power_strips.png"
+        },
+        "rug_power_cord": {
+          "color": [
+            0,
+            255,
+            0
+          ],
+          "bounds": {
+            "x": 529,
+            "y": 1024,
+            "w": 83,
+            "h": 50
+          },
+          "icon": "/levels/hunts/home-safety-comic-living-room/cobalt-photoheads/rug_power_cord.png"
+        },
+        "curtain_candle": {
+          "color": [
+            0,
+            0,
+            255
+          ],
+          "bounds": {
+            "x": 564,
+            "y": 634,
+            "w": 80,
+            "h": 93
+          },
+          "icon": "/levels/hunts/home-safety-comic-living-room/cobalt-photoheads/curtain_candle.png"
+        }
+      },
+      "effects": {
+        "characterMask": "/levels/hunts/home-safety-comic-living-room/cobalt-photoheads/character-mask.png"
+      },
+      "criticalRegions": [
+        {
+          "x": 439,
+          "y": 372,
+          "w": 106,
+          "h": 115
+        },
+        {
+          "x": 488,
+          "y": 472,
+          "w": 88,
+          "h": 103
+        }
+      ],
+      "photoHeads": [
+        {
+          "id": "mother",
+          "pivotX": 486,
+          "pivotY": 483,
+          "w": 121,
+          "h": 136,
+          "anchorX": 0.42,
+          "anchorY": 0.93
+        },
+        {
+          "id": "child",
+          "pivotX": 532,
+          "pivotY": 573,
+          "w": 113,
+          "h": 125,
+          "anchorX": 0.4,
+          "anchorY": 0.95
+        }
+      ],
+      "photoHeadsBodyBox": {
+        "x": 433,
+        "y": 462,
+        "w": 151,
+        "h": 321
+      },
+      "photoHeadEmojiBox": {
+        "x": 380,
+        "y": 368,
+        "w": 38,
+        "h": 38
+      }
+    },
+    "resources": {
+      "scene": ExtResource("12"),
+      "safe": ExtResource("13"),
+      "mask": ExtResource("14"),
+      "clean": ExtResource("15"),
+      "family": ExtResource("16"),
+      "characterMask": ExtResource("20"),
+      "icon:linked_power_strips": ExtResource("17"),
+      "icon:rug_power_cord": ExtResource("18"),
+      "icon:curtain_candle": ExtResource("19"),
+      "collection:linked_power_strips": ExtResource("35"),
+      "collection:rug_power_cord": ExtResource("36"),
+      "collection:curtain_candle": ExtResource("37"),
+      "photoHead:mother:idle": ExtResource("41"),
+      "photoHead:mother:right": ExtResource("42"),
+      "photoHead:mother:wrong": ExtResource("43"),
+      "photoHead:child:idle": ExtResource("44"),
+      "photoHead:child:right": ExtResource("45"),
+      "photoHead:child:wrong": ExtResource("46"),
+      "photoHeadEmoji:right": ExtResource("47"),
+      "photoHeadEmoji:wrong": ExtResource("48"),
+      "photoHeadsBody": ExtResource("50")
+    },
+    "presentation": {
+      "characters": "breathing"
+    }
+  },
+  {
+    "id": "corridor",
+    "title": "楼道",
+    "skin": {
+      "version": 1,
+      "width": 720,
+      "height": 1280,
+      "scene": "/levels/hunts/home-safety-comic-corridor/cobalt-photoheads/scene.webp",
+      "clean": "/levels/hunts/home-safety-comic-corridor/cobalt-photoheads/clean.webp",
+      "safe": "/levels/hunts/home-safety-comic-corridor/cobalt-photoheads/ending.webp",
+      "mask": "/levels/hunts/home-safety-comic-corridor/cobalt-photoheads/id-mask.png",
+      "family": "/levels/hunts/home-safety-comic-corridor/cobalt-photoheads/family.png",
+      "familyBox": {
+        "x": 324,
+        "y": 456,
+        "w": 117,
+        "h": 237
+      },
+      "targets": {
+        "blocked_path": {
+          "color": [
+            255,
+            0,
+            0
+          ],
+          "bounds": {
+            "x": 130,
+            "y": 844,
+            "w": 347,
+            "h": 245
+          },
+          "icon": "/levels/hunts/home-safety-comic-corridor/cobalt-photoheads/blocked_path.png"
+        },
+        "ebike_charging": {
+          "color": [
+            0,
+            255,
+            0
+          ],
+          "bounds": {
+            "x": 121,
+            "y": 615,
+            "w": 294,
+            "h": 241
+          },
+          "icon": "/levels/hunts/home-safety-comic-corridor/cobalt-photoheads/ebike_charging.png"
+        },
+        "blocked_hydrant": {
+          "color": [
+            0,
+            0,
+            255
+          ],
+          "bounds": {
+            "x": 436,
+            "y": 657,
+            "w": 160,
+            "h": 259
+          },
+          "icon": "/levels/hunts/home-safety-comic-corridor/cobalt-photoheads/blocked_hydrant.png"
+        }
+      },
+      "effects": {
+        "characterMask": "/levels/hunts/home-safety-comic-corridor/cobalt-photoheads/character-mask.png"
+      },
+      "criticalRegions": [
+        {
+          "x": 336,
+          "y": 457,
+          "w": 74,
+          "h": 77
+        },
+        {
+          "x": 363,
+          "y": 527,
+          "w": 76,
+          "h": 77
+        }
+      ],
+      "photoHeads": [
+        {
+          "id": "mother",
+          "pivotX": 370,
+          "pivotY": 528,
+          "w": 93,
+          "h": 103,
+          "anchorX": 0.42,
+          "anchorY": 0.93
+        },
+        {
+          "id": "child",
+          "pivotX": 400,
+          "pivotY": 600,
+          "w": 91,
+          "h": 101,
+          "anchorX": 0.4,
+          "anchorY": 0.95
+        }
+      ],
+      "photoHeadsBodyBox": {
+        "x": 329,
+        "y": 513,
+        "w": 114,
+        "h": 207
+      },
+      "photoHeadEmojiBox": {
+        "x": 285,
+        "y": 421,
+        "w": 36,
+        "h": 36
+      }
+    },
+    "resources": {
+      "scene": ExtResource("21"),
+      "safe": ExtResource("22"),
+      "mask": ExtResource("23"),
+      "clean": ExtResource("24"),
+      "family": ExtResource("25"),
+      "icon:blocked_path": ExtResource("26"),
+      "icon:ebike_charging": ExtResource("27"),
+      "icon:blocked_hydrant": ExtResource("28"),
+      "characterMask": ExtResource("29"),
+      "collection:blocked_path": ExtResource("38"),
+      "collection:ebike_charging": ExtResource("39"),
+      "collection:blocked_hydrant": ExtResource("40"),
+      "photoHead:mother:idle": ExtResource("41"),
+      "photoHead:mother:right": ExtResource("42"),
+      "photoHead:mother:wrong": ExtResource("43"),
+      "photoHead:child:idle": ExtResource("44"),
+      "photoHead:child:right": ExtResource("45"),
+      "photoHead:child:wrong": ExtResource("46"),
+      "photoHeadEmoji:right": ExtResource("47"),
+      "photoHeadEmoji:wrong": ExtResource("48"),
+      "photoHeadsBody": ExtResource("51")
+    },
+    "presentation": {
+      "characters": "breathing"
+    }
+  }
+]

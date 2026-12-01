@@ -61,7 +61,8 @@ func _run() -> void:
 			else:
 				map._back()
 	_check(new_unlocked == additions.size(), "every explicitly added level launches")
-	_check(locked == 34 - new_unlocked, "remaining draft entries stay locked")
+	var draft_count := int(source.totals.preview) + int(source.totals.placeholder)
+	_check(locked == draft_count - new_unlocked, "remaining draft entries stay locked")
 	_check(unlocked == catalog.playable_ids().size(), "map and progress agree on eligible levels")
 	_check(app._save.total(catalog.playable_ids()) == 0, "entering and exiting a level never awards flowers")
 	var expected := OS.get_environment("GODOT_MIGRATION_EXPECTED").to_int()

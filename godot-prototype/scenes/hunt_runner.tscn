@@ -4,9 +4,14 @@
 [ext_resource type="Theme" path="res://theme/storybook.tres" id="2_theme"]
 
 [node name="HuntRunner" type="Control"]
-layout_mode = 0
-offset_right = 576.0
-offset_bottom = 1024.0
+layout_mode = 3
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -288.0
+offset_right = 288.0
+grow_horizontal = 2
+grow_vertical = 2
 clip_contents = true
 mouse_filter = 2
 theme = ExtResource("2_theme")

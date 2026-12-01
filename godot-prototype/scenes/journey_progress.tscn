@@ -113,23 +113,11 @@ text = "0 朵小红花"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Totals" type="Label" parent="Card"]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 60.0
-offset_top = 306.0
-offset_right = 470.0
-offset_bottom = 345.0
-mouse_filter = 2
-theme_override_font_sizes/font_size = 21
-text = "已完成 0 / 26 关"
-horizontal_alignment = 1
-
 [node name="IslandScroll" type="ScrollContainer" parent="Card"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 54.0
-offset_top = 349.0
+offset_top = 318.0
 offset_right = 476.0
 offset_bottom = 675.0
 horizontal_scroll_mode = 0
@@ -173,14 +161,3 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 6
-
-[node name="Note" type="Label" parent="Card"]
-layout_mode = 0
-offset_left = 57.0
-offset_top = 690.0
-offset_right = 473.0
-offset_bottom = 733.0
-mouse_filter = 2
-theme_override_font_sizes/font_size = 17
-text = "重玩只补发超过原成绩的小红花。"
-horizontal_alignment = 1

@@ -1,0 +1,14 @@
+{
+  "method": "Codex built-in ImageGen (codex exec), 2026-11-30",
+  "style_references": [
+    "assets/scene_actions/campus-stairs-check-v1/turn-incident.webp",
+    "assets/scene_actions/campus-playground-check-v1/whistle-photoheads-lineup.webp"
+  ],
+  "prompt_file": "PROMPT.md (copied alongside)",
+  "images": [
+    "shop-base.webp (generated)",
+    "notebook-bought.webp, rules-read.webp, friend-stopped.webp, going-home.webp (edits of shop-base)",
+    "box-check.webp (edit of notebook-bought, Codex built-in ImageGen, 2026-11-30)"
+  ],
+  "export": "941x1672 PNG resized to 720x1280, cwebp -q 86"
+}

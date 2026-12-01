@@ -34,7 +34,7 @@ func build(pack: Pack, silent: bool) -> void:
 	name = "HuntAudio"
 	_pack = pack
 	muted = silent
-	_sparks = _pack.skin.get("effects", {}).get("electricSparks", [])
+	set_room_art(pack)
 	if _pack.performance.is_empty():
 		_route = "legacy/" + str(_pack.presentation["audio"])
 		if _route == "legacy/storm":
@@ -58,6 +58,12 @@ func build(pack: Pack, silent: bool) -> void:
 		_effects.append(_player())
 	for i in range(4):
 		_music.append(_player("HuntMusic" + str(i)))
+
+func set_room_art(art: Pack) -> void:
+	var sparks: Array = art.skin.get("effects", {}).get("electricSparks", [])
+	if _sparks != sparks:
+		_sparks = sparks
+		_spark_slots.clear()
 
 func _player(player_name := "") -> AudioStreamPlayer:
 	var player := AudioStreamPlayer.new()

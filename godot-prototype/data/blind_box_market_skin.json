@@ -1,0 +1,75 @@
+{
+  "levels": {
+    "campus-rain-check-v1": {
+      "background": "res://assets/scene_actions/campus-blind-box/shop-photoheads.webp",
+      "sheet": "res://assets/scene_actions/campus-blind-box/props.webp",
+      "objects": {
+        "pencil": [
+          88,
+          137,
+          253,
+          335
+        ],
+        "notebook": [
+          414,
+          135,
+          291,
+          325
+        ],
+        "closed": [
+          789,
+          145,
+          285,
+          309
+        ],
+        "open": [
+          1146,
+          108,
+          341,
+          351
+        ],
+        "star": [
+          79,
+          618,
+          276,
+          284
+        ],
+        "berry": [
+          437,
+          595,
+          276,
+          306
+        ],
+        "moon": [
+          804,
+          623,
+          240,
+          263
+        ]
+      },
+      "machine": "res://assets/scene_actions/campus-blind-box/machine.webp",
+      "prize_sheet": "res://assets/scene_actions/campus-blind-box/prizes.webp",
+      "prizes": {
+        "star": [
+          66,
+          304,
+          378,
+          432
+        ],
+        "berry": [
+          571,
+          277,
+          382,
+          462
+        ],
+        "moon": [
+          1049,
+          313,
+          428,
+          420
+        ]
+      },
+      "art_style": "混合风"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/energy_counter.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/home_menu/energy-bolt.webp" id="8"]
+[ext_resource type="FontFile" path="res://assets/home_menu/fredoka-energy-count.woff2" id="17"]
+[ext_resource type="FontFile" path="res://assets/home_menu/baloo-energy-timer.woff2" id="18"]
+[ext_resource type="Texture2D" path="res://assets/home_menu/energy-plus.webp" id="19"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_seeds"]
+bg_color = Color(1, 0.96, 0.855, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.62, 0.489, 0.291, 0.82)
+corner_radius_top_left = 17
+corner_radius_top_right = 17
+corner_radius_bottom_right = 17
+corner_radius_bottom_left = 17
+shadow_color = Color(0.25, 0.18, 0.09, 0.22)
+shadow_size = 2
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_energy_button"]
+
+[node name="SeedCounter" type="Button"]
+offset_right = 135.0
+offset_bottom = 66.0
+mouse_default_cursor_shape = 2
+tooltip_text = "查看体力恢复"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_energy_button")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_energy_button")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_energy_button")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_energy_button")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_energy_button")
+script = ExtResource("1")
+metadata/page_layout_dynamic_text = true
+
+[node name="SeedPlate" type="Panel" parent="."]
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 125.0
+offset_bottom = 47.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_seeds")
+
+[node name="SeedArt" type="TextureRect" parent="."]
+offset_top = 2.0
+offset_right = 48.0
+offset_bottom = 50.0
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="SeedCount" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 125.0
+offset_bottom = 47.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.128, 0.249, 0.164, 1)
+theme_override_fonts/font = ExtResource("17")
+theme_override_font_sizes/font_size = 29
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SeedRefill" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+offset_left = 17.0
+offset_top = 43.0
+offset_right = 125.0
+offset_bottom = 62.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.967, 0.87, 1)
+theme_override_colors/font_outline_color = Color(0.32, 0.21, 0.12, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("18")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/page_layout_dynamic_text = true
+
+[node name="EnergyPlus" type="TextureRect" parent="."]
+offset_left = 110.0
+offset_top = 15.0
+offset_right = 134.0
+offset_bottom = 39.0
+mouse_filter = 2
+texture = ExtResource("19")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SeedTimer" type="Timer" parent="."]
+unique_name_in_owner = true

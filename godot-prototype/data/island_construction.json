@@ -1,0 +1,200 @@
+{
+  "schema_version": 3,
+  "currency": "flowers",
+  "islands": {
+    "campus": {
+      "title": "校园安全岛",
+      "site_label": "应急物资柜",
+      "facility": "应急物资柜",
+      "stages": [
+        {
+          "id": "level_1",
+          "title": "应急物资柜 1级",
+          "cost": 2,
+          "art": "res://assets/island_construction/facilities/cabinet-1.webp"
+        },
+        {
+          "id": "level_2",
+          "title": "应急物资柜 2级",
+          "cost": 4,
+          "art": "res://assets/island_construction/facilities/cabinet-2.webp"
+        },
+        {
+          "id": "level_3",
+          "title": "应急物资柜 3级",
+          "cost": 6,
+          "art": "res://assets/island_construction/facilities/cabinet-3.webp"
+        }
+      ],
+      "plot": "res://assets/island_construction/campus/plot.webp",
+      "empty_art": "res://assets/island_construction/facilities/cabinet-1.webp"
+    },
+    "home": {
+      "title": "居家安全岛",
+      "site_label": "燃气报警器",
+      "facility": "燃气报警器",
+      "stages": [
+        {
+          "id": "level_1",
+          "title": "燃气报警器 1级",
+          "cost": 4,
+          "art": "res://assets/island_construction/facilities/gas-1.webp"
+        },
+        {
+          "id": "level_2",
+          "title": "燃气报警器 2级",
+          "cost": 8,
+          "art": "res://assets/island_construction/facilities/gas-2.webp"
+        },
+        {
+          "id": "level_3",
+          "title": "燃气报警器 3级",
+          "cost": 12,
+          "art": "res://assets/island_construction/facilities/gas-3.webp"
+        }
+      ],
+      "plot": "res://assets/island_construction/home/plot.webp",
+      "empty_art": "res://assets/island_construction/facilities/gas-1.webp"
+    },
+    "fire_blanket": {
+      "title": "灭火毯",
+      "site_label": "灭火毯",
+      "facility": "灭火毯",
+      "stages": [
+        {
+          "id": "level_1",
+          "title": "灭火毯 1级",
+          "cost": 3,
+          "art": "res://assets/island_construction/facilities/blanket-1.webp"
+        },
+        {
+          "id": "level_2",
+          "title": "灭火毯 2级",
+          "cost": 6,
+          "art": "res://assets/island_construction/facilities/blanket-2.webp"
+        },
+        {
+          "id": "level_3",
+          "title": "灭火毯 3级",
+          "cost": 13,
+          "art": "res://assets/island_construction/facilities/blanket-3.webp"
+        }
+      ],
+      "empty_art": "res://assets/island_construction/facilities/blanket-1.webp"
+    },
+    "smoke_alarm": {
+      "title": "烟雾报警器",
+      "site_label": "烟雾报警器",
+      "facility": "烟雾报警器",
+      "stages": [
+        {
+          "id": "level_1",
+          "title": "烟雾报警器 1级",
+          "cost": 4,
+          "art": "res://assets/island_construction/facilities/smoke-1.webp"
+        },
+        {
+          "id": "level_2",
+          "title": "烟雾报警器 2级",
+          "cost": 7,
+          "art": "res://assets/island_construction/facilities/smoke-2.webp"
+        },
+        {
+          "id": "level_3",
+          "title": "烟雾报警器 3级",
+          "cost": 13,
+          "art": "res://assets/island_construction/facilities/smoke-3.webp"
+        }
+      ],
+      "empty_art": "res://assets/island_construction/facilities/smoke-1.webp"
+    },
+    "bath_mat": {
+      "title": "防滑垫",
+      "site_label": "防滑垫",
+      "facility": "防滑垫",
+      "stages": [
+        {
+          "id": "level_1",
+          "title": "防滑垫 1级",
+          "cost": 2,
+          "art": "res://assets/island_construction/facilities/mat-1.webp"
+        },
+        {
+          "id": "level_2",
+          "title": "防滑垫 2级",
+          "cost": 5,
+          "art": "res://assets/island_construction/facilities/mat-2.webp"
+        },
+        {
+          "id": "level_3",
+          "title": "防滑垫 3级",
+          "cost": 11,
+          "art": "res://assets/island_construction/facilities/mat-3.webp"
+        }
+      ],
+      "empty_art": "res://assets/island_construction/facilities/mat-1.webp"
+    },
+    "exit_light": {
+      "title": "应急照明灯",
+      "site_label": "应急照明灯",
+      "facility": "应急照明灯",
+      "stages": [
+        {
+          "id": "level_1",
+          "title": "应急照明灯 1级",
+          "cost": 3,
+          "art": "res://assets/island_construction/facilities/light-1.webp"
+        },
+        {
+          "id": "level_2",
+          "title": "应急照明灯 2级",
+          "cost": 6,
+          "art": "res://assets/island_construction/facilities/light-2.webp"
+        },
+        {
+          "id": "level_3",
+          "title": "应急照明灯 3级",
+          "cost": 12,
+          "art": "res://assets/island_construction/facilities/light-3.webp"
+        }
+      ],
+      "empty_art": "res://assets/island_construction/facilities/light-1.webp"
+    },
+    "plaza": {
+      "title": "露台",
+      "site_label": "露台",
+      "plot": "res://assets/island_construction/community.webp",
+      "empty_art": "res://assets/island_construction/plaza/closed.webp",
+      "stages": [
+        {
+          "id": "clearing",
+          "title": "整理露台",
+          "action": "开拓场地",
+          "cost": 3,
+          "art": "res://assets/island_construction/plaza/cleared.webp"
+        },
+        {
+          "id": "bench_1",
+          "title": "休息长椅 1级",
+          "action": "建造",
+          "cost": 5,
+          "art": "res://assets/island_construction/plaza/bench-1.webp"
+        },
+        {
+          "id": "bench_2",
+          "title": "休息长椅 2级",
+          "cost": 7,
+          "art": "res://assets/island_construction/plaza/bench-2.webp"
+        },
+        {
+          "id": "bench_3",
+          "title": "休息长椅 3级",
+          "cost": 8,
+          "art": "res://assets/island_construction/plaza/bench-3.webp"
+        }
+      ],
+      "expansion_first": true,
+      "facility": "休息长椅"
+    }
+  }
+}

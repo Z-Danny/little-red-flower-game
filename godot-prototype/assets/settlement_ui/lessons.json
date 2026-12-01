@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
   "source_sha256": {
-    "app/game/journey/knowledge.ts": "68999e39543d3d0776ee59b00c7d4882699359f3d0eabbe821c788b8127301e0",
+    "app/game/journey/knowledge.ts": "3bcacd4f383962476edef6492172877a5ae7787a31b15f1a186f4e33a2b1687f",
     "app/game/first-aid/cpr-content.ts": "815bd6970963fdc6855f2af60d699ed60193026d4a48310473e30ae04e08df65",
-    "app/game/first-aid/aed-content.ts": "326c4bd78cd2b198da97ecae15c4ab32c5586fe54bcde03fe81f9dd5e05b28b4"
+    "app/game/first-aid/aed-content.ts": "e2bfa2a3609cfa07e8a239fadce82c886af124d3716165e6f534e675616d5768"
   },
   "levels": {
     "bedroom-night-check-v2": {
-      "summary": "睡前关闭非必要电源、熄灭明火，让可燃杂物远离火源。",
-      "publisher": "伦敦消防局",
-      "url": "https://www.london-fire.gov.uk/safety/the-home/electrical-items/batteries-and-chargers/",
-      "message": "这片儿的安稳一夜，有你的细心。",
+      "summary": "睡前看看充电和取暖设备。洗手间里，电器远离水，烛火远离纸巾，地面积水及时清理，刀片收好。孩子发现异常先告诉大人。",
+      "publisher": "晋城市人民政府 · 应急管理部科普",
+      "url": "https://www.jcgov.gov.cn/dtxx/zxts/202605/t20260519_2351387.shtml",
+      "message": "两间房的十处隐患都找到了。",
       "points": [
         {
           "title": "睡前看看充电处",
-          "body": "被褥别盖住充电设备，破损线和鼓胀电池应停用；睡前停止不必要的充电，异常交专业处理。"
+          "body": "别用枕头或被子盖住充电设备。破损充电线应停用更换；鼓胀电池应停用，交专业人员处理，别拆壳或挤压。"
         },
         {
           "title": "电热毯不要折叠通电",
@@ -23,28 +23,60 @@
         {
           "title": "取暖器不兼作烘衣架",
           "body": "衣物覆盖取暖器或离得太近可能被引燃，保持与床品、窗帘的距离；入睡或离开前关闭。"
+        },
+        {
+          "title": "洗手间电器远离水",
+          "body": "带电的吹风机远离洗手盆。插座出现烧焦、发黑等异常，应停用并找专业人员检查。"
+        },
+        {
+          "title": "睡前熄灭蜡烛",
+          "body": "纸巾和毛巾要远离明火。离开前熄灭蜡烛。"
+        },
+        {
+          "title": "地面擦干，刀片收好",
+          "body": "淋浴后及时擦干地面积水。剃须刀妥善收在孩子拿不到的位置。"
         }
       ],
       "sources": [
         {
-          "publisher": "伦敦消防局",
-          "url": "https://www.london-fire.gov.uk/safety/the-home/electrical-items/batteries-and-chargers/"
+          "publisher": "晋城市人民政府 · 应急管理部科普",
+          "url": "https://www.jcgov.gov.cn/dtxx/zxts/202605/t20260519_2351387.shtml"
+        },
+        {
+          "publisher": "应急管理部 · 安全取暖",
+          "url": "https://www.mem.gov.cn/xw/xwfbh/2025n12y17xwfbh_6744/wzsl_4260/202512/t20251217_588934.shtml"
         },
         {
           "publisher": "江苏省消防救援总队",
-          "url": "https://js.119.gov.cn/202012/jsxfww-menu-gzdt_c_7e56d84cf82447f387aa.html"
+          "url": "https://js.119.gov.cn/202406/fcad183dfc5444a7b16647be70f37090_c_3dc29efb4d5849a9b7d3.html"
         },
         {
-          "publisher": "伦敦消防局",
-          "url": "https://www.london-fire.gov.uk/safety/the-home/bedtime-checks/"
+          "publisher": "上海市市场监督管理局",
+          "url": "https://scjgj.sh.gov.cn/923/20231121/2c984a728bdfc867018befd3f87a2d1c.html"
+        },
+        {
+          "publisher": "新疆维吾尔自治区市场监督管理局",
+          "url": "https://scjgj.xinjiang.gov.cn/xjaic/cpzlzdly/202309/471d503b74ca4cabb0a1a25d32c917c4.shtml"
+        },
+        {
+          "publisher": "国家消防救援局",
+          "url": "https://js.119.gov.cn/202304/jsxfww-menu-xfyw_c_4de7726996534594a699.html"
+        },
+        {
+          "publisher": "福建省卫生健康委员会",
+          "url": "https://wjw.fj.gov.cn/ztzl/jkjy/jksh/202403/t20240325_6418826.htm"
+        },
+        {
+          "publisher": "北京市疾病预防控制中心",
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261103_4929878.html"
         }
       ]
     },
     "car-window-practice": {
       "summary": "本情境侧窗仍可打开，应尽早利用可用出口离车；不能把本关操作泛化为所有车型的破窗方法。",
       "result": "本情境离车与水面求助练习完成",
-      "publisher": "国家消防救援局",
-      "url": "https://www.119.gov.cn/kp/zjts/qtzh/2023/38098.shtml",
+      "publisher": "应急管理部 · 车辆落水自救",
+      "url": "https://www.mem.gov.cn/xw/jyll/202507/t20250706_549186.shtml",
       "message": "这片儿的离车本领，你多懂了一分。",
       "points": [
         {
@@ -62,49 +94,15 @@
       ],
       "sources": [
         {
-          "publisher": "国家消防救援局",
-          "url": "https://www.119.gov.cn/kp/zjts/qtzh/2023/38098.shtml"
-        },
-        {
-          "publisher": "美国国家气象局（NWS）",
-          "url": "https://www.weather.gov/safety/flood-during"
-        }
-      ]
-    },
-    "charging-bedroom": {
-      "summary": "充电设备不要被织物覆盖；发现电池鼓胀，应停止使用并联系厂家或专业人员。",
-      "publisher": "伦敦消防局",
-      "url": "https://www.london-fire.gov.uk/safety/the-home/electrical-items/batteries-and-chargers/",
-      "message": "这片儿的充电角落，多了你的细心。",
-      "points": [
-        {
-          "title": "充电也需要散热",
-          "body": "手机和充电器不要被枕头、被褥覆盖，避免热量积聚；按说明使用匹配合格的充电设备。"
-        },
-        {
-          "title": "破损线别凑合用",
-          "body": "破损的充电线和插头应停用更换，不用胶布随意修补；不要用手触碰裸露导线试探。"
-        },
-        {
-          "title": "鼓胀电池交专业处理",
-          "body": "发现电池鼓胀应停止使用，不拆壳、不挤压，联系厂家或专业人员；出现烟火先远离求助。"
-        }
-      ],
-      "sources": [
-        {
-          "publisher": "伦敦消防局",
-          "url": "https://www.london-fire.gov.uk/safety/the-home/electrical-items/batteries-and-chargers/"
-        },
-        {
-          "publisher": "伦敦消防局",
-          "url": "https://www.london-fire.gov.uk/safety/the-home/electrical-items/cables-fuses-and-leads/"
+          "publisher": "应急管理部 · 车辆落水自救",
+          "url": "https://www.mem.gov.cn/xw/jyll/202507/t20250706_549186.shtml"
         }
       ]
     },
     "clear-corridor": {
       "summary": "楼道和安全出口不堆杂物，始终为自己和邻居留出逃生通道。",
-      "publisher": "伦敦消防局",
-      "url": "https://www.london-fire.gov.uk/safety/the-home/escape-plan/escape-plan-blocks-of-flats/",
+      "publisher": "应急管理部 · 高层建筑消防管理",
+      "url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/gz11/202106/t20210621_405573.shtml",
       "message": "这片儿回家的路，被你理顺了。",
       "points": [
         {
@@ -122,15 +120,19 @@
       ],
       "sources": [
         {
-          "publisher": "伦敦消防局",
-          "url": "https://www.london-fire.gov.uk/safety/the-home/escape-plan/escape-plan-blocks-of-flats/"
+          "publisher": "应急管理部 · 高层建筑消防管理",
+          "url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/gz11/202106/t20210621_405573.shtml"
+        },
+        {
+          "publisher": "应急管理部 · 冬季消防安全",
+          "url": "https://www.mem.gov.cn/xw/xwfbh/2025n12y17xwfbh_6744/wzsl_4260/202512/t20251217_588934.shtml"
         }
       ]
     },
     "clear-corridor-check-v2": {
       "summary": "楼道和安全出口不堆杂物，始终为自己和邻居留出逃生通道。",
-      "publisher": "伦敦消防局",
-      "url": "https://www.london-fire.gov.uk/safety/the-home/escape-plan/escape-plan-blocks-of-flats/",
+      "publisher": "应急管理部 · 高层建筑消防管理",
+      "url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/gz11/202106/t20210621_405573.shtml",
       "message": "这片儿的生命通道，你替大家惦记着。",
       "points": [
         {
@@ -148,20 +150,20 @@
       ],
       "sources": [
         {
-          "publisher": "伦敦消防局",
-          "url": "https://www.london-fire.gov.uk/safety/the-home/escape-plan/escape-plan-blocks-of-flats/"
+          "publisher": "应急管理部 · 高层建筑消防管理",
+          "url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/gz11/202106/t20210621_405573.shtml"
         },
         {
-          "publisher": "伦敦消防局",
-          "url": "https://www.london-fire.gov.uk/safety/the-home/electrical-items/batteries-and-chargers/"
+          "publisher": "应急管理部 · 冬季消防安全",
+          "url": "https://www.mem.gov.cn/xw/xwfbh/2025n12y17xwfbh_6744/wzsl_4260/202512/t20251217_588934.shtml"
         }
       ]
     },
     "collapse-signal-practice": {
       "summary": "被困时防护头部和口鼻，利用通信或适度敲击帮助定位，减少无谓活动，等待专业救援。",
       "result": "已发出求救信号，继续保持待援",
-      "publisher": "美国疾控中心（CDC）",
-      "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
+      "publisher": "应急管理部 · 地震自救互救",
+      "url": "https://www.mem.gov.cn/kp/zrzh/201902/t20190226_366163.shtml",
       "message": "这片儿的等待，有了你发出的信号。",
       "points": [
         {
@@ -179,73 +181,85 @@
       ],
       "sources": [
         {
-          "publisher": "美国疾控中心（CDC）",
-          "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html"
+          "publisher": "应急管理部 · 地震自救互救",
+          "url": "https://www.mem.gov.cn/kp/zrzh/201902/t20190226_366163.shtml"
         },
         {
-          "publisher": "美国疾控中心（CDC）",
-          "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html"
+          "publisher": "应急管理部 · 地震避险",
+          "url": "https://www.mem.gov.cn/xw/xwfbh/2025n05y12xwfbh/"
         }
       ]
     },
     "fire-shelter-practice": {
-      "summary": "路线已被浓烟封堵时，在可暂时隔烟处关闭门、减少进烟并报告被困位置；继续关注现场变化与专业指引。",
+      "summary": "疏散路线被浓烟封堵时，留在能暂时隔烟的房间，关门并立即拨打119，报告被困位置和人数。",
       "result": "已隔烟并报告位置，继续待援",
-      "publisher": "伦敦消防局",
-      "url": "https://www.london-fire.gov.uk/safety/the-home/escape-plan/escape-plan-blocks-of-flats/",
+      "publisher": "应急管理部 · 冬季消防安全",
+      "url": "https://www.mem.gov.cn/xw/xwfbh/2025n12y17xwfbh_6744/wzsl_4260/202512/t20251217_588934.shtml",
       "message": "这片儿的求助声，你替一家人传到了。",
       "points": [
         {
           "title": "浓烟封路，别硬闯",
-          "body": "逃生路线被浓烟阻断时，选择远离烟火、可暂时隔烟的房间并关门；别开门探查或冲过浓烟。"
+          "body": "浓烟已经堵住退路时，立即关门，留在远离烟火、能暂时隔烟的房间。"
         },
         {
-          "title": "堵缝只能减少进烟",
-          "body": "用手边材料封堵门缝，不能为找毛巾或胶带延误求助；封堵不能隔绝全部毒气，仍须留意变化。"
+          "title": "先报警，再就近堵缝",
+          "body": "先拨打119说明楼栋、楼层、房间、人数和联系方式。手边有湿毛巾时可堵门缝，别为找材料耽误报警。"
         },
         {
           "title": "报清位置，安全示警",
-          "body": "拨打119说明楼栋、楼层、房间和人数，按接警员指引行动；不翻窗，保持联系继续待援。"
+          "body": "仅在窗外无烟火、室内位置安全时向外示警。留在室内，保持联络，按接警员指引等待救援。"
         }
       ],
       "sources": [
         {
-          "publisher": "伦敦消防局",
-          "url": "https://www.london-fire.gov.uk/safety/the-home/escape-plan/escape-plan-blocks-of-flats/"
+          "publisher": "应急管理部 · 冬季消防安全",
+          "url": "https://www.mem.gov.cn/xw/xwfbh/2025n12y17xwfbh_6744/wzsl_4260/202512/t20251217_588934.shtml"
+        },
+        {
+          "publisher": "国家卫生健康委",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202405/f251e896a50a49ff8c632b4b3da93126/files/1734001844015_12363.pdf"
         }
       ]
     },
     "fire-stairs-practice": {
-      "summary": "需要撤离且路线明确可用时，按指引走楼梯，不乘普通电梯、不返回取物，到安全处报告情况。",
-      "result": "本情境楼梯撤离与安全处报告完成",
-      "publisher": "伦敦消防局",
-      "url": "https://www.london-fire.gov.uk/safety/the-home/escape-plan/escape-plan-blocks-of-flats/",
+      "summary": "门不烫、门外无烟且楼梯可用时，沿楼梯撤离，随手关门。发现火情立即报警。",
+      "result": "本情境已沿楼梯撤离并补报平安",
+      "publisher": "应急管理部 · 冬季消防安全",
+      "url": "https://www.mem.gov.cn/xw/xwfbh/2025n12y17xwfbh_6744/wzsl_4260/202512/t20251217_588934.shtml",
       "message": "这片儿的平安路，你和家人一起走到了。",
       "points": [
         {
           "title": "先看路线是否可用",
-          "body": "需要撤离且楼梯路线可用时，按指引有序离开；浓烟封堵时不能硬闯，也不乘普通电梯。"
+          "body": "开门前先试门板或把手温度。门不烫时轻开门缝查烟，确认楼梯可用再撤离。本关已确认这些条件。"
         },
         {
           "title": "随手关门，不折返",
-          "body": "撤离时随手关上身后的门，减少烟火蔓延；不长期顶开防火门，不为财物返回屋内。"
+          "body": "沿可用楼梯有序下行，随手关上经过的门。不乘普通电梯，不穿越浓烟，不折返取物。"
         },
         {
-          "title": "到安全处再报告",
-          "body": "远离楼门、外墙和坠物区域，到安全处拨打119说明地址和所知火情；不要假定已有别人报警。"
+          "title": "及时报警，安全处补报",
+          "body": "发现火情应立即拨打119。本关开场已报警，到室外安全处再补报地址、已知情况和人员平安。"
         }
       ],
       "sources": [
         {
-          "publisher": "伦敦消防局",
-          "url": "https://www.london-fire.gov.uk/safety/the-home/escape-plan/escape-plan-blocks-of-flats/"
+          "publisher": "应急管理部 · 冬季消防安全",
+          "url": "https://www.mem.gov.cn/xw/xwfbh/2025n12y17xwfbh_6744/wzsl_4260/202512/t20251217_588934.shtml"
+        },
+        {
+          "publisher": "国家卫生健康委",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202405/f251e896a50a49ff8c632b4b3da93126/files/1734001844015_12363.pdf"
+        },
+        {
+          "publisher": "应急管理部 · 高层建筑消防管理",
+          "url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/gz11/202106/t20210621_405573.shtml"
         }
       ]
     },
     "first-aid-aed": {
       "summary": "按设备提示准备与贴片，分析和电击时清场，随后立即恢复CPR。",
-      "publisher": "美国红十字会",
-      "url": "https://www.redcross.org/take-a-class/aed/using-an-aed/aed-steps",
+      "publisher": "烟台市蓬莱区刘家沟卫生院",
+      "url": "https://www.yantai.gov.cn/art/2025/2/25/art_80425_3240376.html",
       "result": "AED设备操作与双人配合练习完成，救助仍在继续",
       "message": "设备操作与救助接力已经完成。这里完成的是游戏练习，不代表患者已经恢复，也不代替实际急救培训。",
       "points": [
@@ -264,8 +278,12 @@
       ],
       "sources": [
         {
-          "publisher": "美国红十字会 · AED Steps",
-          "url": "https://www.redcross.org/take-a-class/aed/using-an-aed/aed-steps"
+          "publisher": "烟台市蓬莱区刘家沟卫生院",
+          "url": "https://www.yantai.gov.cn/art/2025/2/25/art_80425_3240376.html"
+        },
+        {
+          "publisher": "国家卫生健康委",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202405/f251e896a50a49ff8c632b4b3da93126/files/1734001844015_12363.pdf"
         }
       ]
     },
@@ -299,8 +317,8 @@
     "flood-highground-practice": {
       "summary": "洪水围困且退路不可用时，向当前可达的可靠高处转移并求助；不要为取物涉水或接近受淹电器。",
       "result": "已转移并求助，继续在高处待援",
-      "publisher": "美国国家气象局（NWS）",
-      "url": "https://www.weather.gov/safety/flood-during",
+      "publisher": "应急管理部 · 汛期避险",
+      "url": "https://www.mem.gov.cn/xw/xwfbh/2025n08y05xwfbh/wzsl_4260/202508/t20250805_553395.shtml",
       "message": "这片儿的求助信号，你传出去了。",
       "points": [
         {
@@ -318,8 +336,8 @@
       ],
       "sources": [
         {
-          "publisher": "美国国家气象局（NWS）",
-          "url": "https://www.weather.gov/safety/flood-during"
+          "publisher": "应急管理部 · 汛期避险",
+          "url": "https://www.mem.gov.cn/xw/xwfbh/2025n08y05xwfbh/wzsl_4260/202508/t20250805_553395.shtml"
         },
         {
           "publisher": "江苏省消防救援总队",
@@ -329,8 +347,8 @@
     },
     "flood-house-response-v1": {
       "summary": "听从预警和转移指引，及时到安全地带；远离断裂电线和可能被洪水冲毁的地方。",
-      "publisher": "美国国家气象局（NWS）",
-      "url": "https://www.weather.gov/safety/flood-during",
+      "publisher": "应急管理部 · 汛期避险",
+      "url": "https://www.mem.gov.cn/xw/xwfbh/2025n08y05xwfbh/wzsl_4260/202508/t20250805_553395.shtml",
       "result": "已到高处，安全待援",
       "message": "这片儿的守望，有你一份。",
       "points": [
@@ -349,8 +367,8 @@
       ],
       "sources": [
         {
-          "publisher": "美国国家气象局（NWS）",
-          "url": "https://www.weather.gov/safety/flood-during"
+          "publisher": "应急管理部 · 汛期避险",
+          "url": "https://www.mem.gov.cn/xw/xwfbh/2025n08y05xwfbh/wzsl_4260/202508/t20250805_553395.shtml"
         },
         {
           "publisher": "江苏省消防救援总队",
@@ -384,20 +402,20 @@
           "url": "https://www.mem.gov.cn/kp/shaq/202011/t20201129_372149.shtml"
         },
         {
-          "publisher": "美国国家气象局（NWS）",
-          "url": "https://www.weather.gov/safety/flood-during"
+          "publisher": "应急管理部 · 汛期避险",
+          "url": "https://www.mem.gov.cn/xw/xwfbh/2025n08y05xwfbh/wzsl_4260/202508/t20250805_553395.shtml"
         }
       ]
     },
     "forest-fire-sources-v2": {
-      "summary": "不带火种进山入林，不烧枯枝落叶，不乱丢烟头。",
+      "summary": "禁火林区不点明火、不留火种。",
       "publisher": "应急管理部",
-      "url": "https://www.mem.gov.cn/xw/mtxx/202004/t20200409_349694.shtml",
-      "message": "这片儿的火源隐患，瞒不过你。",
+      "url": "https://www.mem.gov.cn/xw/xwfbh/2025n03y21xwfbh/wzsl_4260/202503/t20250321_516998.shtml",
+      "message": "空地和步道的十处火险都找到了。",
       "points": [
         {
           "title": "小火种也别带进山",
-          "body": "林区禁火要求要遵守，不吸烟、不烧烤、不烧纸或燃放烟花；一粒火星也可能引燃枯草。"
+          "body": "遵守林区禁火要求。炉火、蜡烛、蚊香和未熄的灰烬都可能引燃枯枝落叶。"
         },
         {
           "title": "发现火情先远离",
@@ -411,19 +429,19 @@
       "sources": [
         {
           "publisher": "应急管理部",
-          "url": "https://www.mem.gov.cn/xw/mtxx/202004/t20200409_349694.shtml"
+          "url": "https://www.mem.gov.cn/xw/xwfbh/2025n03y21xwfbh/wzsl_4260/202503/t20250321_516998.shtml"
         },
         {
-          "publisher": "淮南市人民政府",
-          "url": "https://www.huainan.gov.cn/zwgk/jrhn/1260914663.html"
+          "publisher": "浙江消防 · 户外露营防火",
+          "url": "https://zj.119.gov.cn/art/2022/5/20/art_1229454594_1826.html"
         }
       ]
     },
     "kitchen-before-cooking-v2": {
-      "summary": "灶台附近不堆可燃物；用火时有人照看，用完及时关闭火源。",
-      "publisher": "台北市政府消防局",
-      "url": "https://www.119.gov.taipei/News_Content.aspx?n=0EDB9C505FE8B199&s=1756F0CA3C948F0C&sms=18AF49168D1E8B97",
-      "message": "这片儿的烟火气，有你照看着。",
+      "summary": "从厨房到客厅和楼道，检查火源、电器和疏散通道。孩子发现异常先告诉大人。",
+      "publisher": "深圳市住房和建设局 · 安全用气",
+      "url": "https://zjj.sz.gov.cn/csml/rqfzybzc_333/zmhd_350/cjwtjd_352/content/post_13035942.html",
+      "message": "厨房、客厅和楼道的十一处隐患都找到了。",
       "points": [
         {
           "title": "炉边少一份可燃物",
@@ -436,33 +454,57 @@
         {
           "title": "破损电器别再试",
           "body": "水壶等电器的电源线破损就停用报修或更换，不缠胶布继续用；手湿时不要插拔电源。"
+        },
+        {
+          "title": "插排和电线留意摆放",
+          "body": "插排不要串接。电线别压在地毯下，防止破损和积热。"
+        },
+        {
+          "title": "蜡烛远离窗帘",
+          "body": "点燃的蜡烛要远离窗帘等可燃物。离开房间前，先请大人熄灭蜡烛。"
+        },
+        {
+          "title": "楼道和消火栓前要畅通",
+          "body": "纸箱别堆在疏散通道或消火栓前。电动自行车到指定区域充电，发现堵塞可请成人联系物业。"
         }
       ],
       "sources": [
         {
-          "publisher": "台北市政府消防局",
-          "url": "https://www.119.gov.taipei/News_Content.aspx?n=0EDB9C505FE8B199&s=1756F0CA3C948F0C&sms=18AF49168D1E8B97"
+          "publisher": "深圳市住房和建设局 · 安全用气",
+          "url": "https://zjj.sz.gov.cn/csml/rqfzybzc_333/zmhd_350/cjwtjd_352/content/post_13035942.html"
         },
         {
-          "publisher": "国家消防救援局",
-          "url": "https://www.119.gov.cn/xw/xfyw/2022/14384.shtml"
+          "publisher": "江苏省消防救援总队",
+          "url": "https://js.119.gov.cn/202406/fcad183dfc5444a7b16647be70f37090_c_3dc29efb4d5849a9b7d3.html"
         },
         {
-          "publisher": "伦敦消防局",
-          "url": "https://www.london-fire.gov.uk/safety/the-home/electrical-items/cables-fuses-and-leads/"
+          "publisher": "应急管理部 · 家庭用电",
+          "url": "https://www.mem.gov.cn/kp/shaq/201904/t20190403_365937.shtml"
+        },
+        {
+          "publisher": "应急管理部 · 高层建筑消防管理",
+          "url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/gz11/202106/t20210621_405573.shtml"
+        },
+        {
+          "publisher": "ESFI · 电线与插排安全",
+          "url": "https://www.esfi.org/extension-cord-safety-video-short"
+        },
+        {
+          "publisher": "伦敦消防局 · 蜡烛安全",
+          "url": "https://www.london-fire.gov.uk/safety/the-home/candles/"
         }
       ]
     },
     "lift-contact-practice": {
-      "summary": "普通故障困梯时，使用紧急通话说明位置和人员情况，远离门缝等待专业处置，不自行扒门钻出。",
+      "summary": "普通故障困梯时，优先用轿厢紧急通话。无回应且手机有信号时，拨打标牌上的救援电话，留在轿厢内等候。",
       "result": "已建立联系，继续在轿厢内待援",
       "publisher": "北京市市场监督管理局、北京市消防救援局",
       "url": "https://www.beijing.gov.cn/cs/gncs/zcwj/202603/t20260327_4568251.html",
       "message": "这片儿的救援定位，有你说清的一步。",
       "points": [
         {
-          "title": "位置要报到电梯",
-          "body": "用紧急通话说明小区、楼栋和轿厢内的电梯编号，帮助救援人员定位；别只报显示的楼层。"
+          "title": "先联络，再报梯号",
+          "body": "按紧急通话按钮。无回应且有信号时，拨打标牌上的救援电话。说明小区、楼栋和轿厢内的电梯编号。"
         },
         {
           "title": "人员情况如实说",
@@ -517,8 +559,8 @@
     },
     "oil-fire": {
       "summary": "在能够安全靠近的小油锅火情中，关闭热源并盖严锅盖，切勿泼水；无法控制时立即撤离求助。",
-      "publisher": "台北市政府消防局",
-      "url": "https://www.119.gov.taipei/News_Content.aspx?n=0EDB9C505FE8B199&s=1756F0CA3C948F0C&sms=18AF49168D1E8B97",
+      "publisher": "福建省消防救援总队 · 莆田支队",
+      "url": "https://fj.119.gov.cn/ztzl/kp/hzyf/202502/t20250208_107005.htm",
       "message": "这片儿的平安，有你一份。",
       "points": [
         {
@@ -536,50 +578,58 @@
       ],
       "sources": [
         {
-          "publisher": "台北市政府消防局",
-          "url": "https://www.119.gov.taipei/News_Content.aspx?n=0EDB9C505FE8B199&s=1756F0CA3C948F0C&sms=18AF49168D1E8B97"
+          "publisher": "福建省消防救援总队 · 莆田支队",
+          "url": "https://fj.119.gov.cn/ztzl/kp/hzyf/202502/t20250208_107005.htm"
         },
         {
-          "publisher": "伦敦消防局",
-          "url": "https://www.london-fire.gov.uk/safety/the-home/cooking/pan-fires/"
+          "publisher": "国家卫生健康委",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202405/f251e896a50a49ff8c632b4b3da93126/files/1734001844015_12363.pdf"
         }
       ]
     },
     "quake-bedroom-v2": {
-      "summary": "平时固定高大家具，重物不要放在高处，保持家中通道畅通。",
-      "publisher": "美国疾控中心（CDC）",
-      "url": "https://www.cdc.gov/earthquakes/safety/index.html",
-      "message": "这片儿的家，多了一份稳妥。",
+      "summary": "台风前收好阳台物品、关紧门窗。风雨来时离开玻璃和积水，平时清出门口，把重物放在低处。",
+      "publisher": "北京市地震局",
+      "url": "https://yjglj.beijing.gov.cn/art/2024/5/8/art_2754_244262.html",
+      "message": "客厅和卧室都检查完了。",
       "points": [
         {
-          "title": "把重物留在低处",
-          "body": "高柜要可靠固定，重物放低处，床上方避免悬挂厚重物件，减少震动时倾倒和坠落。"
+          "title": "风雨前检查阳台和门窗",
+          "body": "提前收好花盆和晾晒物，关好门窗。风雨猛烈时，远离阳台和玻璃。"
         },
         {
-          "title": "给避险留出空间",
-          "body": "平时清出门口通道和坚固桌下空间，并避开玻璃与坠物；不是任何一张桌子都能掩护。"
+          "title": "用电先看是否安全",
+          "body": "不必要的电源应在手和环境干燥时提前断开；电器周围已进水，就别再靠近操作。"
         },
         {
-          "title": "调整布置要在平时",
-          "body": "家具固定和重物搬移请成人或专业人员完成；震动发生时先护头避险，不临时搬家具。"
+          "title": "远离玻璃和积水",
+          "body": "台风中发现玻璃开裂或地面进水，先绕开并告诉大人。风雨猛烈时别靠近窗户或阳台。"
+        },
+        {
+          "title": "为通行腾出地方",
+          "body": "平时把纸箱移出门口、行李箱放到低处，床上方避免悬挂厚重物件。"
         }
       ],
       "sources": [
         {
-          "publisher": "美国疾控中心（CDC）",
-          "url": "https://www.cdc.gov/earthquakes/safety/index.html"
+          "publisher": "应急管理部",
+          "url": "https://www.mem.gov.cn/kp/zrzh/202208/t20220809_419856.shtml"
         },
         {
-          "publisher": "美国疾控中心（CDC）",
-          "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html"
+          "publisher": "深圳市气象局",
+          "url": "https://weather.sz.gov.cn/zhuanti/TyphoonDefense/content/post_9694210.html"
+        },
+        {
+          "publisher": "北京市地震局",
+          "url": "https://yjglj.beijing.gov.cn/art/2024/5/8/art_2754_244262.html"
         }
       ]
     },
     "quake-cover-practice": {
       "summary": "震动时就近降低姿态、保护头颈并抓牢掩护；震动停止后再关注指引、检查自身和联系家人。",
       "result": "本情境防护与震后联络练习完成",
-      "publisher": "美国疾控中心（CDC）",
-      "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
+      "publisher": "应急管理部 · 地震避险",
+      "url": "https://www.mem.gov.cn/xw/xwfbh/2025n05y12xwfbh/",
       "message": "这片儿的避震本领，你记牢了。",
       "points": [
         {
@@ -597,20 +647,20 @@
       ],
       "sources": [
         {
-          "publisher": "美国疾控中心（CDC）",
-          "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html"
+          "publisher": "应急管理部 · 地震避险",
+          "url": "https://www.mem.gov.cn/xw/xwfbh/2025n05y12xwfbh/"
         },
         {
-          "publisher": "美国疾控中心（CDC）",
-          "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html"
+          "publisher": "应急管理部 · 地震自救互救",
+          "url": "https://www.mem.gov.cn/kp/zrzh/201902/t20190226_366163.shtml"
         }
       ]
     },
     "quake-exit-practice": {
       "summary": "震动停止且需要撤离时，保护双脚，留意受损环境，按指引走可用路线到集合处，不返回取物。",
       "result": "已在模拟集合处完成位置报告",
-      "publisher": "美国疾控中心（CDC）",
-      "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
+      "publisher": "应急管理部 · 地震自救互救",
+      "url": "https://www.mem.gov.cn/kp/zrzh/201902/t20190226_366163.shtml",
       "message": "这片儿的集合处，有你报来的平安。",
       "points": [
         {
@@ -628,16 +678,16 @@
       ],
       "sources": [
         {
-          "publisher": "美国疾控中心（CDC）",
-          "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html"
+          "publisher": "应急管理部 · 地震自救互救",
+          "url": "https://www.mem.gov.cn/kp/zrzh/201902/t20190226_366163.shtml"
         },
         {
-          "publisher": "美国疾控中心（CDC）",
-          "url": "https://www.cdc.gov/earthquakes/safety/index.html"
+          "publisher": "北京市地震局",
+          "url": "https://yjglj.beijing.gov.cn/art/2024/5/8/art_2754_244262.html"
         },
         {
-          "publisher": "美国疾控中心（CDC）",
-          "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html"
+          "publisher": "应急管理部 · 地震避险",
+          "url": "https://www.mem.gov.cn/xw/xwfbh/2025n05y12xwfbh/"
         }
       ]
     },
@@ -666,8 +716,8 @@
           "url": "https://www.lg.gov.cn/bmzz/btjdb/xxgk/yjgl/content/post_7750659.html"
         },
         {
-          "publisher": "美国国家气象局（NWS）",
-          "url": "https://www.weather.gov/safety/flood-during"
+          "publisher": "应急管理部 · 汛期避险",
+          "url": "https://www.mem.gov.cn/xw/xwfbh/2025n08y05xwfbh/wzsl_4260/202508/t20250805_553395.shtml"
         },
         {
           "publisher": "应急管理部",
@@ -676,39 +726,43 @@
       ]
     },
     "storm-street-check-v2": {
-      "summary": "暴雨中避开低洼积水路段，远离电线杆，不冒险涉水。",
-      "publisher": "深圳市龙岗区人民政府",
-      "url": "https://www.lg.gov.cn/bmzz/btjdb/xxgk/yjgl/content/post_7750659.html",
-      "message": "这片儿的危险路口，你看清了。",
+      "summary": "暴雨大风时减少出行，避开低洼积水、受淹电力设施和风吹易倒设施。",
+      "publisher": "北京市应急管理局",
+      "url": "https://yjglj.beijing.gov.cn/art/2025/1/20/art_10660_3600.html",
+      "message": "街上的避险提醒，你找齐了。",
       "points": [
         {
-          "title": "积水下面看不清",
-          "body": "浑水可能盖住缺失井盖和受损路面，不要试探深浅；避开地下通道等低洼积水区域。"
+          "title": "看不清积水深浅就绕开",
+          "body": "绕开低洼积水和进水的地下通道。水下可能有井口、坏路面或落地电线。"
         },
         {
-          "title": "危险设施绕远些",
-          "body": "受淹电箱、断线可能带电，松动广告牌和围挡可能倒落；不要靠近检查或自行修理。"
+          "title": "避开受风雨影响的设施",
+          "body": "绕开受淹的电箱和断线，远离松动招牌及摇晃的室外设施。发现险情时，在安全处报告，交由专业人员处置。"
         },
         {
-          "title": "看清危险仍须避险",
-          "body": "暴雨大风中优先进入地势较高的坚固建筑，远离窗玻璃；圈出危险不代表街道已安全。"
+          "title": "待在安全处",
+          "body": "暴雨大风时减少出行。需要避险时进入附近坚固建筑，听从封控和转移指引。"
         }
       ],
       "sources": [
         {
-          "publisher": "深圳市龙岗区人民政府",
-          "url": "https://www.lg.gov.cn/bmzz/btjdb/xxgk/yjgl/content/post_7750659.html"
+          "publisher": "北京市应急管理局",
+          "url": "https://yjglj.beijing.gov.cn/art/2025/1/20/art_10660_3600.html"
         },
         {
-          "publisher": "美国国家气象局（NWS）",
-          "url": "https://www.weather.gov/safety/flood-during"
+          "publisher": "应急管理部",
+          "url": "https://www.mem.gov.cn/xw/gdyj/202311/t20231116_468814.shtml"
+        },
+        {
+          "publisher": "应急管理部 · 汛期避险",
+          "url": "https://www.mem.gov.cn/xw/xwfbh/2025n08y05xwfbh/wzsl_4260/202508/t20250805_553395.shtml"
         }
       ]
     },
     "thunder-park-v2": {
       "summary": "雷雨时不要在水边游玩、垂钓，也不要在户外继续骑行。",
-      "publisher": "美国国家气象局（NWS）",
-      "url": "https://www.weather.gov/safety/lightning-tips",
+      "publisher": "中国气象局",
+      "url": "https://www.cma.gov.cn/gzk/202005/W020220628619402421665.pdf",
       "message": "这片儿的避雷误区，你分清了。",
       "points": [
         {
@@ -726,12 +780,12 @@
       ],
       "sources": [
         {
-          "publisher": "美国国家气象局（NWS）",
-          "url": "https://www.weather.gov/safety/lightning-tips"
+          "publisher": "中国气象局",
+          "url": "https://www.cma.gov.cn/gzk/202005/W020220628619402421665.pdf"
         },
         {
-          "publisher": "美国国家气象局（NWS）",
-          "url": "https://www.weather.gov/safety/lightning-outdoors"
+          "publisher": "深圳市福田区人民政府",
+          "url": "https://www.szft.gov.cn/xxgk/zwgk/yjgl/yjcs/content/post_10123881.html"
         }
       ]
     },
@@ -760,8 +814,8 @@
           "url": "https://www.mem.gov.cn/kp/zrzh/202208/t20220809_419856.shtml"
         },
         {
-          "publisher": "美国国家气象局（NWS）",
-          "url": "https://www.weather.gov/safety/flood-during"
+          "publisher": "应急管理部 · 汛期避险",
+          "url": "https://www.mem.gov.cn/xw/xwfbh/2025n08y05xwfbh/wzsl_4260/202508/t20250805_553395.shtml"
         }
       ]
     },

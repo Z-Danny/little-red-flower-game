@@ -2,7 +2,7 @@ extends Control
 
 signal back_requested
 signal island_opened(index: int, island: Resource)
-signal selection_settled
+signal selection_arriving
 
 const IslandInfo = preload("res://scripts/island_info.gd")
 const IslandCard = preload("res://scripts/island_card.gd")
@@ -13,6 +13,10 @@ const ARC_RADIUS := 240.0
 const ARC_STEP := PI * 80.0 / 180.0
 const DRAG_THRESHOLD := 20.0
 const CENTER_SLOT := 2
+const ARRIVAL_LIFT := 14.0
+const ARRIVAL_SCALE := 0.045
+const ARRIVAL_DURATION := 0.22
+const ARRIVAL_DISTANCE := 0.30
 
 @export var islands: Array[Resource] = []
 
@@ -24,8 +28,11 @@ var _shown_islands: Array[int] = []
 var _counts: Array[Vector2i] = []
 var _index := -1
 var _settled_index := -1
+var _arrived_index := -1
 var _position := 0.0
 var _snap: Tween
+var _arrival: Tween
+var _arrival_amount := 0.0
 var _touch := -1
 var _mouse_dragging := false
 var _drag_origin := Vector2.ZERO
@@ -48,6 +55,7 @@ func _ready() -> void:
 			_carousel.add_child(portrait)
 		_portraits.append(portrait)
 		_shown_islands.append(-1)
+	_selected.start_flag_sway()
 	_carousel.resized.connect(func() -> void:
 		if _index >= 0:
 			_place_islands(_position)
@@ -73,7 +81,13 @@ func set_current(index: int, notify := false) -> void:
 	if islands.is_empty():
 		return
 	_stop_snap()
-	_settle_at(clampi(index, 0, islands.size() - 1), notify)
+	_clear_arrival()
+	var target := clampi(index, 0, islands.size() - 1)
+	var changed := _settled_index != target
+	_settle_at(target, notify)
+	_arrived_index = target
+	if changed and notify:
+		_play_arrival()
 
 func _place_islands(position_on_arc: float, refresh := false) -> void:
 	_position = position_on_arc
@@ -91,9 +105,13 @@ func _place_islands(position_on_arc: float, refresh := false) -> void:
 			portrait.display(islands[island_index] as IslandInfo, _counts[island_index])
 			_shown_islands[slot] = island_index
 		var center := _arc_origin() + Vector2.from_angle(relative * ARC_STEP) * ARC_RADIUS
+		var card_scale := lerpf(1.0, 0.60, smoothstep(0.0, 1.0, distance))
+		if step == 0:
+			center.y -= ARRIVAL_LIFT * _arrival_amount
+			card_scale *= 1.0 + ARRIVAL_SCALE * _arrival_amount
 		# The portrait and its progress move as one transform, without relaying out text.
 		portrait.position = center - portrait.pivot_offset
-		portrait.scale = Vector2.ONE * lerpf(1.0, 0.60, smoothstep(0.0, 1.0, distance))
+		portrait.scale = Vector2.ONE * card_scale
 		portrait.z_index = 2 - roundi(distance)
 		portrait.modulate.a = 1.0 - smoothstep(1.0, 1.65, distance)
 	_index = wrapi(nearest, 0, islands.size())
@@ -160,7 +178,7 @@ func _process(delta: float) -> void:
 	if absf(next - _drag_target) < 0.001:
 		next = _drag_target
 		set_process(false)
-	_place_islands(next)
+	_move_islands(next)
 
 func _angle_at(at: Vector2) -> float:
 	var relative := at - _arc_origin()
@@ -201,8 +219,23 @@ func _turn(step: int) -> void:
 func _snap_to(slot: int) -> void:
 	_stop_snap()
 	_snap = create_tween().set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
-	_snap.tween_method(_place_islands, _position, float(slot), 0.30)
+	_snap.tween_method(_move_islands, _position, float(slot), 0.30)
 	_snap.tween_callback(_settle_at.bind(wrapi(slot, 0, islands.size()), true))
+
+func _move_islands(position_on_arc: float) -> void:
+	var nearest := roundi(position_on_arc)
+	if nearest != roundi(_position):
+		_clear_arrival()
+	_place_islands(position_on_arc)
+	if _index == _arrived_index or absf(float(nearest) - position_on_arc) > ARRIVAL_DISTANCE:
+		return
+	_arrived_index = _index
+	_play_arrival()
+
+func _play_arrival() -> void:
+	_arrival = create_tween()
+	_arrival.tween_method(_set_arrival_phase, 0.0, 1.0, ARRIVAL_DURATION)
+	selection_arriving.emit()
 
 func _settle_at(index: int, notify: bool) -> void:
 	var changed := _settled_index != index
@@ -210,12 +243,20 @@ func _settle_at(index: int, notify: bool) -> void:
 	_place_islands(float(index))
 	if changed and notify:
 		_selected.animate_earned_stars()
-		selection_settled.emit()
+
+func _set_arrival_phase(phase: float) -> void:
+	_arrival_amount = sin(PI * phase) if phase < 1.0 else 0.0
+	_place_islands(_position)
 
 func _stop_snap() -> void:
 	set_process(false)
 	if is_instance_valid(_snap):
 		_snap.kill()
+
+func _clear_arrival() -> void:
+	if is_instance_valid(_arrival):
+		_arrival.kill()
+	_arrival_amount = 0.0
 
 func _open() -> void:
 	if _index >= 0:

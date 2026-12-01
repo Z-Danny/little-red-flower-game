@@ -1,0 +1,66 @@
+{
+  "task": "野餐前，把三张备餐单上的食材装好。每袋三件，按品名逐件核对。",
+  "play_type": "清单核对 · 限时装袋",
+  "result": "三张备餐单的食材都装好了",
+  "finish_button": "完成装袋",
+  "complete_notice": "三袋都核对好了，交给大人备餐。",
+  "time_limit_seconds": 50,
+  "wrong_pick_penalty_seconds": 5,
+  "timeout_title": "食材装袋超时",
+  "timeout_reason": "未在限时内按清单装齐三袋食材并确认。",
+  "summary": "外观相似的包装也可能装着不同食材。装袋前，按清单逐件核对品名和数量。",
+  "unit": "件",
+  "slot_limit": 3,
+  "show_order_items": true,
+  "orders": [
+    {"id": "breakfast", "name": "早餐单", "target_amount": 3, "clue": "照卡位上的品名，各拿一件。", "required": ["milk", "oats", "yoghurt"]},
+    {"id": "lunch", "name": "午餐单", "target_amount": 3, "clue": "照卡位上的品名，各拿一件。", "required": ["rice", "chicken_breast", "frozen_broccoli"]},
+    {"id": "snack", "name": "加餐单", "target_amount": 3, "clue": "照卡位上的品名，各拿一件。", "required": ["crackers", "walnuts", "candy"]}
+  ],
+  "foods": [
+    {"id": "yoghurt", "name": "酸奶", "amount": 1, "storage": "breakfast", "storage_label": "早餐单", "hint": "这件酸奶属于早餐单。", "asset": "res://assets/find_three/shopping-food/yoghurt.webp"},
+    {"id": "flour", "name": "面粉", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有面粉。", "asset": "res://assets/find_three/shopping-food/flour.webp"},
+    {"id": "peas", "name": "青豆", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有青豆。", "asset": "res://assets/find_three/shopping-food/peas.webp"},
+    {"id": "milk", "name": "鲜奶", "amount": 1, "storage": "breakfast", "storage_label": "早餐单", "hint": "这件鲜奶属于早餐单。", "asset": "res://assets/find_three/shopping-food/milk.webp"},
+
+    {"id": "fish", "name": "鱼片", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有鱼片。", "asset": "res://assets/find_three/shopping-food/fish.webp"},
+    {"id": "fresh_juice", "name": "鲜果汁", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有鲜果汁。", "asset": "res://assets/find_three/shopping-food/fresh_juice.webp"},
+    {"id": "rice", "name": "大米", "amount": 1, "storage": "lunch", "storage_label": "午餐单", "hint": "这件大米属于午餐单。", "asset": "res://assets/find_three/shopping-food/rice.webp"},
+    {"id": "mantou", "name": "馒头", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有馒头。", "asset": "res://assets/find_three/shopping-food/mantou.webp"},
+
+    {"id": "crackers", "name": "饼干", "amount": 1, "storage": "snack", "storage_label": "加餐单", "hint": "这件饼干属于加餐单。", "asset": "res://assets/find_three/shopping-food/crackers.webp"},
+    {"id": "tofu", "name": "盒装豆腐", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有盒装豆腐。", "asset": "res://assets/find_three/shopping-food/tofu.webp"},
+    {"id": "dumplings", "name": "饺子", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有饺子。", "asset": "res://assets/find_three/shopping-food/dumplings.webp"},
+    {"id": "oats", "name": "燕麦", "amount": 1, "storage": "breakfast", "storage_label": "早餐单", "hint": "这件燕麦属于早餐单。", "asset": "res://assets/find_three/shopping-food/oats.webp"},
+
+    {"id": "cheese", "name": "奶酪", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有奶酪。", "asset": "res://assets/find_three/shopping-food/cheese.webp"},
+    {"id": "corn", "name": "玉米粒", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有玉米粒。", "asset": "res://assets/find_three/shopping-food/corn.webp"},
+    {"id": "beans", "name": "干豆", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有干豆。", "asset": "res://assets/find_three/shopping-food/beans.webp"},
+    {"id": "deli_ham", "name": "火腿片", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有火腿片。", "asset": "res://assets/find_three/shopping-food/deli_ham.webp"},
+
+    {"id": "steak", "name": "牛排", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有牛排。", "asset": "res://assets/find_three/shopping-food/steak.webp"},
+    {"id": "noodles", "name": "干面条", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有干面条。", "asset": "res://assets/find_three/shopping-food/noodles.webp"},
+    {"id": "cream", "name": "鲜奶油", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有鲜奶油。", "asset": "res://assets/find_three/shopping-food/cream.webp"},
+    {"id": "ice_cream", "name": "冰淇淋", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有冰淇淋。", "asset": "res://assets/find_three/shopping-food/ice_cream.webp"},
+
+    {"id": "granola", "name": "谷物脆", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有谷物脆。", "asset": "res://assets/find_three/shopping-food/granola.webp"},
+    {"id": "chicken_breast", "name": "鸡胸肉", "amount": 1, "storage": "lunch", "storage_label": "午餐单", "hint": "这件鸡胸肉属于午餐单。", "asset": "res://assets/find_three/shopping-food/chicken_breast.webp"},
+    {"id": "shrimp", "name": "虾仁", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有虾仁。", "asset": "res://assets/find_three/shopping-food/shrimp.webp"},
+    {"id": "candy", "name": "硬糖", "amount": 1, "storage": "snack", "storage_label": "加餐单", "hint": "这件硬糖属于加餐单。", "asset": "res://assets/find_three/shopping-food/candy.webp"},
+
+    {"id": "greek_yoghurt", "name": "希腊酸奶", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有希腊酸奶。", "asset": "res://assets/find_three/shopping-food/greek_yoghurt.webp"},
+    {"id": "kefir", "name": "开菲尔发酵乳", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有开菲尔发酵乳。", "asset": "res://assets/find_three/shopping-food/kefir.webp"},
+    {"id": "cream_cheese", "name": "奶油奶酪", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有奶油奶酪。", "asset": "res://assets/find_three/shopping-food/cream_cheese.webp"},
+    {"id": "smoked_salmon", "name": "烟熏三文鱼", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有烟熏三文鱼。", "asset": "res://assets/find_three/shopping-food/smoked_salmon.webp"},
+
+    {"id": "frozen_blueberries", "name": "冷冻蓝莓", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有冷冻蓝莓。", "asset": "res://assets/find_three/shopping-food/frozen_blueberries.webp"},
+    {"id": "frozen_broccoli", "name": "速冻西兰花", "amount": 1, "storage": "lunch", "storage_label": "午餐单", "hint": "这件速冻西兰花属于午餐单。", "asset": "res://assets/find_three/shopping-food/frozen_broccoli.webp"},
+    {"id": "frozen_edamame", "name": "速冻毛豆", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有速冻毛豆。", "asset": "res://assets/find_three/shopping-food/frozen_edamame.webp"},
+    {"id": "frozen_hashbrowns", "name": "冷冻薯饼", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有冷冻薯饼。", "asset": "res://assets/find_three/shopping-food/frozen_hashbrowns.webp"},
+
+    {"id": "pasta", "name": "干意面", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有干意面。", "asset": "res://assets/find_three/shopping-food/pasta.webp"},
+    {"id": "lentils", "name": "干扁豆", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有干扁豆。", "asset": "res://assets/find_three/shopping-food/lentils.webp"},
+    {"id": "cereal", "name": "谷物圈", "amount": 1, "storage": "distractor", "storage_label": "不在清单上", "hint": "三张订单都没有谷物圈。", "asset": "res://assets/find_three/shopping-food/cereal.webp"},
+    {"id": "walnuts", "name": "袋装核桃仁", "amount": 1, "storage": "snack", "storage_label": "加餐单", "hint": "这件袋装核桃仁属于加餐单。", "asset": "res://assets/find_three/shopping-food/walnuts.webp"}
+  ]
+}

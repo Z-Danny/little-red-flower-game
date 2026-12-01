@@ -1,0 +1,194 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/island_community.gd" id="1"]
+[ext_resource type="Theme" path="res://theme/storybook.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/island_construction/community.webp" id="3"]
+
+[ext_resource type="Texture2D" path="res://assets/home_menu/construction-flower.webp" id="4"]
+
+[ext_resource type="Texture2D" path="res://assets/island_construction/catalog/closed-book-red-brown.webp" id="5"]
+
+[ext_resource type="StyleBox" path="res://theme/resource-counter-plate.tres" id="6"]
+[ext_resource type="FontFile" path="res://assets/home_menu/fredoka-energy-count.woff2" id="7"]
+
+[ext_resource type="PackedScene" path="res://scenes/energy_counter.tscn" id="8"]
+[ext_resource type="Texture2D" path="res://assets/map_ui/navigation-back-green.webp" id="9"]
+[ext_resource type="Texture2D" path="res://assets/map_ui/map_corner_focus.svg" id="10"]
+
+[ext_resource type="FontVariation" path="res://theme/button-title-font.tres" id="11"]
+
+[ext_resource type="Texture2D" path="res://assets/island_construction/catalog/catalog-porcelain-plate.webp" id="12"]
+[ext_resource type="Shader" path="res://assets/map_ui/map-back-enamel.gdshader" id="13"]
+
+[sub_resource type="ShaderMaterial" id="BackEnamel"]
+shader = ExtResource("13")
+
+[sub_resource type="StyleBoxEmpty" id="CatalogClear"]
+
+[sub_resource type="StyleBoxFlat" id="Facility"]
+bg_color = Color(1, 0.931, 0.781, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.63, 0.418, 0.195, 1)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+shadow_color = Color(0.12, 0.08, 0.04, 0.60)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
+
+[node name="IslandCommunity" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+facility_style = SubResource("Facility")
+
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+
+[node name="Sites" type="Control" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="HeaderControls" type="Control" parent="." groups=["wechat_below_capsule"]]
+offset_left = 22.0
+offset_top = 115.0
+offset_right = 357.0
+offset_bottom = 181.0
+mouse_filter = 2
+
+[node name="Back" type="TextureButton" parent="HeaderControls"]
+material = SubResource("BackEnamel")
+unique_name_in_owner = true
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 56.0
+offset_bottom = 56.0
+mouse_default_cursor_shape = 2
+tooltip_text = "返回上一级"
+accessibility_name = "返回上一级"
+texture_normal = ExtResource("9")
+texture_focused = ExtResource("10")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SeedCounter" parent="HeaderControls" instance=ExtResource("8")]
+unique_name_in_owner = true
+offset_left = 63.0
+offset_right = 198.0
+focus_mode = 0
+mouse_filter = 2
+tooltip_text = ""
+display_only = true
+
+[node name="Wallet" type="Control" parent="HeaderControls"]
+unique_name_in_owner = true
+offset_left = 209.0
+offset_right = 335.0
+offset_bottom = 54.0
+mouse_filter = 2
+
+[node name="WalletCount" type="Label" parent="HeaderControls/Wallet"]
+unique_name_in_owner = true
+offset_left = 18.0
+offset_top = 6.0
+offset_right = 126.0
+offset_bottom = 47.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.128, 0.249, 0.164, 1)
+theme_override_fonts/font = ExtResource("7")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = ExtResource("6")
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "0"
+
+[node name="Flower" type="TextureRect" parent="HeaderControls/Wallet"]
+offset_left = -5.0
+offset_right = 49.0
+offset_bottom = 54.0
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Play" type="Button" parent="." groups=["wechat_bottom"]]
+unique_name_in_owner = true
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -98.0
+offset_right = 150.0
+offset_bottom = -22.0
+theme_override_fonts/font = ExtResource("11")
+theme_override_font_sizes/font_size = 31
+text = "闯关拿小红花"
+
+
+[node name="Catalog" type="Button" parent="." groups=["wechat_bottom"]]
+unique_name_in_owner = true
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -192.0
+offset_right = 108.0
+offset_bottom = -104.0
+accessibility_name = "打开设施图鉴"
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("CatalogClear")
+theme_override_styles/hover = SubResource("CatalogClear")
+theme_override_styles/pressed = SubResource("CatalogClear")
+theme_override_styles/hover_pressed = SubResource("CatalogClear")
+theme_override_styles/disabled = SubResource("CatalogClear")
+
+[node name="Plate" type="TextureRect" parent="Catalog"]
+offset_left = 13.0
+offset_top = 21.0
+offset_right = 75.0
+offset_bottom = 83.0
+mouse_filter = 2
+texture = ExtResource("12")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="Catalog"]
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 78.0
+offset_bottom = 73.0
+mouse_filter = 2
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Caption" type="Label" parent="Catalog"]
+offset_left = 8.0
+offset_top = 62.0
+offset_right = 80.0
+offset_bottom = 88.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.965, 0.902, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.92)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 20
+text = "图鉴"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -14,6 +14,56 @@
           "y": 2
         }
       }
+    },
+    "runner/home-food-storage-v1": {
+      "Design/Feedback": {
+        "offset": {
+          "x": 93,
+          "y": 616
+        }
+      },
+      "Design/Tabletop/Item_phone": {
+        "offset": {
+          "x": 14,
+          "y": 16
+        }
+      }
+    },
+    "runner/campus-lab-check-v1": {
+      "HUD/Caption/Text": {
+        "offset": {
+          "x": -1,
+          "y": -1
+        }
+      }
+    },
+    "runner/flood-kit": {
+      "Design/Feedback": {
+        "offset": {
+          "x": 95,
+          "y": 11
+        }
+      },
+      "Design/Feedback/Notice": {
+        "offset": {
+          "x": 0,
+          "y": -1
+        }
+      }
+    },
+    "runner/network-message-check-v1": {
+      "Interface/SafetyDevice/StudentPoint": {
+        "offset": {
+          "x": 18,
+          "y": 550
+        }
+      },
+      "Interface/SafetyDevice/StudentRest": {
+        "offset": {
+          "x": 10,
+          "y": 570
+        }
+      }
     }
   }
 }

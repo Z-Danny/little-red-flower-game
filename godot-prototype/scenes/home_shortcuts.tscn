@@ -1,0 +1,100 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/home_shortcuts.gd" id="1"]
+[ext_resource type="Theme" path="res://theme/storybook.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/restored_ui/settings-panel.webp" id="3"]
+
+[node name="HomeShortcuts" type="ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.078, 0.153, 0.11, 0.55)
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="Card" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -241.0
+offset_top = -326.0
+offset_right = 241.0
+offset_bottom = 326.0
+mouse_filter = 0
+
+[node name="Art" type="NinePatchRect" parent="Card"]
+layout_mode = 0
+offset_right = 800.0
+offset_bottom = 1082.0
+scale = Vector2(0.6025, 0.6025)
+mouse_filter = 2
+texture = ExtResource("3")
+patch_margin_left = 180
+patch_margin_top = 170
+patch_margin_right = 180
+patch_margin_bottom = 192
+
+[node name="Title" type="Label" parent="Card"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 107.0
+offset_top = 15.0
+offset_right = 375.0
+offset_bottom = 83.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.954, 0.825, 1)
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Collection" type="Control" parent="Card"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 48.0
+offset_top = 111.0
+offset_right = 434.0
+offset_bottom = 548.0
+mouse_filter = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Card/Collection"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+horizontal_scroll_mode = 0
+
+[node name="Entries" type="VBoxContainer" parent="Card/Collection/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="Empty" type="Label" parent="Card/Collection"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_right = -26.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 23
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Close" type="Button" parent="Card"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 144.0
+offset_top = 580.0
+offset_right = 338.0
+offset_bottom = 630.0
+theme_override_font_sizes/font_size = 22
+text = "关闭"

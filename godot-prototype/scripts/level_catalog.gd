@@ -36,8 +36,7 @@ func _init() -> void:
 	for map: Dictionary in data.get("maps", []):
 		_maps[map.id] = map
 		var order: Array[String] = []
-		for entry: Dictionary in map.stops:
-			var item := entry.duplicate()
+		for item: Dictionary in map.stops:
 			item["island_id"] = map.id
 			_levels[item.id] = item
 			order.append(item.id)
@@ -49,6 +48,7 @@ func _init() -> void:
 	var additions := read_json(NEW_LEVELS)
 	if int(additions.get("schema_version", 0)) != 1:
 		return
+	var merged_stops: Array[String] = []
 	for id: String in additions.get("levels", {}):
 		var entry := entry_for(id)
 		var record: Dictionary = additions.levels[id]
@@ -57,14 +57,31 @@ func _init() -> void:
 		if entry.is_empty() or entry.was_playable or not RUNNERS.has(record.get("engine")) or not has_content:
 			push_error("Invalid new island level: " + id)
 			continue
+		var replaced_id := str(record.get("replaces", ""))
+		if not replaced_id.is_empty():
+			var replaced := entry_for(replaced_id)
+			if replaced.get("island_id") != entry.island_id or replaced.get("was_playable", false) or additions.levels.has(replaced_id):
+				push_error("Invalid replaced map stop: " + replaced_id)
+				continue
+			var map: Dictionary = _maps[entry.island_id]
+			map.stops.erase(replaced)
+			_island_order[entry.island_id].erase(replaced_id)
+			_levels.erase(replaced_id)
+			merged_stops.append(id)
 		entry["engine"] = record.engine
 		entry["content_path"] = path
+		if record.has("runner_path"):
+			entry["runner_path"] = record.runner_path
 		if record.has("skin_path"):
 			entry["skin_path"] = record.skin_path
+		entry["title"] = record.get("title", entry.title)
 		entry["description"] = record.get("description", entry.description)
 		entry["knowledge"] = record.get("knowledge", entry.knowledge)
 		entry["fixed_reward"] = 3
 		_new_levels[id] = true
+	for id in merged_stops:
+		var previous := prerequisite_for(id)
+		entry_for(id)["unlock_after"] = previous if not previous.is_empty() else null
 
 static func read_json(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
@@ -97,13 +114,15 @@ func runner_for(id: String) -> String:
 	if not _new_levels.has(id) and not entry.get("was_playable", false):
 		return ""
 	var engine: String = entry.get("engine", "")
-	var path: String = RUNNERS.get(engine, "")
+	var path: String = entry.get("runner_path", RUNNERS.get(engine, ""))
 	if path.is_empty() or not ResourceLoader.exists(path, "PackedScene"):
 		return ""
 	if _new_levels.has(id):
 		return path
 	if engine == "kitchen-v1":
 		return path if id == "oil-fire" else ""
+	if engine == "safety-choices":
+		return path if FileAccess.file_exists(entry.get("content_path", "")) else ""
 	var record: Variant = _ready_engines.get(engine, {}).get(id, {})
 	return path if record is Dictionary and record.get("ready", false) == true else ""
 
@@ -122,7 +141,10 @@ func can_play(id: String, progress: Save, test_unlock: bool = false) -> bool:
 	return status_for(id, progress, test_unlock) in ["available", "complete"]
 
 func prerequisite_for(id: String) -> String:
-	var order: Array = _island_order.get(entry_for(id).get("island_id"), [])
+	var entry := entry_for(id)
+	if entry.get("section_start", false):
+		return ""
+	var order: Array = _island_order.get(entry.get("island_id", ""), [])
 	for i in range(order.find(id) - 1, -1, -1):
 		if not runner_for(order[i]).is_empty():
 			return order[i]
@@ -134,6 +156,8 @@ func next_for(id: String, progress: Save, test_unlock := false) -> String:
 	if index < 0:
 		return ""
 	for i in range(index + 1, order.size()):
+		if entry_for(order[i]).get("section_start", false):
+			break
 		if status_for(order[i], progress, test_unlock) == "available":
 			return order[i]
 	return ""

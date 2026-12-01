@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "note": "Building areas in each map's source pixels [x, y, width, height]. Locked levels grey out this area.",
+  "maps": {
+    "campus": {
+      "campus-rain-check-v1": [0, 1435, 341, 327],
+      "campus-stairs-check-v1": [418, 1080, 350, 504],
+      "campus-playground-check-v1": [0, 845, 499, 490],
+      "campus-lab-check-v1": [398, 538, 370, 389],
+      "campus-classroom-check-v1": [5, 293, 384, 331],
+      "first-aid-nosebleed": [422, 62, 346, 336]
+    },
+    "home": {
+      "home-kitchen-hygiene-v1": [0, 1435, 336, 389],
+      "fire-stairs-practice": [422, 1080, 346, 518],
+      "fire-shelter-practice": [0, 830, 379, 384],
+      "kitchen-before-cooking-v2": [398, 542, 370, 394],
+      "bedroom-night-check-v2": [0, 298, 389, 374],
+      "oil-fire": [422, 62, 346, 336]
+    },
+    "food": {
+      "food-school-lunch-check-v1": [0, 1469, 336, 370],
+      "home-food-storage-v1": [422, 1195, 346, 398],
+      "food-picnic-check-v1": [0, 912, 451, 442],
+      "food-market-check-v1": [394, 571, 374, 374],
+      "food-fridge-check-v1": [0, 298, 389, 341],
+      "food-table-check-v1": [408, 48, 360, 350]
+    }
+  }
+}

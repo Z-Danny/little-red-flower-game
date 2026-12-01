@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "levels": {
+    "food-picnic-check-v1": {
+      "mode": "dialogue",
+      "art_style": "混合风",
+      "background": "res://assets/mushroom_trail/encounter.webp",
+      "show_stage_header": false,
+      "opening": {
+        "video": "res://assets/mushroom_trail/intro.ogv",
+        "poster": "res://assets/mushroom_trail/intro-poster.webp",
+        "title": "林间遇见野蘑菇",
+        "synopsis": "小远和妈妈沿着林间步道散步，发现树根旁长了几朵野蘑菇。",
+        "autoplay": true,
+        "duration": 6.0,
+        "painted_frame": true,
+        "full_bleed": true,
+        "captions": [
+          { "at": 1.65, "text": "妈妈，树根旁边长了几朵蘑菇。" },
+          { "at": 4.6, "text": "" }
+        ]
+      },
+      "summary": "野生蘑菇不采、不尝。\n误食后马上告诉大人，尽快就医。",
+      "sources": [
+        "https://www.chinacdc.cn/jkkp/zyjk/zdzs/202606/t20260628_1837503.html",
+        "https://niohp.chinacdc.cn/zdyyjzt/zdzt/201309/t20130910_87983.htm",
+        "https://scjgj.gz.gov.cn/ztzl/spaqxczl/content/post_10790719.html"
+      ],
+      "stages": [
+        {
+          "title": "发现野蘑菇",
+          "speaker": "left",
+          "speaker_name": "小远",
+          "instruction": "树根旁有几朵蘑菇，咱们带回家吗？",
+          "reply_speaker": "right",
+          "reply_name": "妈妈",
+          "controls": [
+            {
+              "id": "taste_mushroom",
+              "kind": "reject",
+              "label": "尝一口，看看好不好吃",
+              "feedback": "误食毒菇可能肚子痛、呕吐。\n严重时会伤到肝肾。"
+            },
+            {
+              "id": "leave_mushrooms",
+              "kind": "advance",
+              "label": "留在原地，继续走",
+              "feedback": "好，让它们留在树根边。野生蘑菇不采、不尝。"
+            },
+            {
+              "id": "take_home",
+              "kind": "reject",
+              "label": "摘回家，煮熟再吃",
+              "feedback": "有些毒素煮熟了也还在。野生蘑菇留在原地。"
+            }
+          ]
+        },
+        {
+          "title": "看起来像食用菇",
+          "speaker": "left",
+          "speaker_name": "小远",
+          "instruction": "这朵颜色很普通，看着跟超市卖的差不多。能吃吗？",
+          "reply_speaker": "right",
+          "reply_name": "妈妈",
+          "controls": [
+            {
+              "id": "trust_plain_color",
+              "kind": "reject",
+              "label": "颜色普通就能吃",
+              "feedback": "有些毒蘑菇看着也很普通，颜色说明不了什么。"
+            },
+            {
+              "id": "judge_by_bugs",
+              "kind": "reject",
+              "label": "虫子啃过就能吃",
+              "feedback": "虫子能吃的东西，人吃了也可能中毒。"
+            },
+            {
+              "id": "appearance_not_enough",
+              "kind": "advance",
+              "label": "单看样子判断不了",
+              "feedback": "对，哪怕和超市卖的很像，也留在原地。"
+            }
+          ]
+        },
+        {
+          "title": "提醒同伴",
+          "speaker": "left",
+          "speaker_name": "小远",
+          "instruction": "要是同伴伸手去摘，我该怎么提醒？",
+          "reply_speaker": "right",
+          "reply_name": "妈妈",
+          "controls": [
+            {
+              "id": "stop_and_tell_adult",
+              "kind": "advance",
+              "label": "先叫住他，再告诉大人",
+              "feedback": "对。你可以说：先别摘，咱们去找大人。"
+            },
+            {
+              "id": "pick_for_photo",
+              "kind": "reject",
+              "label": "让他摘下来拍张照",
+              "feedback": "在原处就能看，蘑菇不用摘下来。"
+            },
+            {
+              "id": "bring_to_someone",
+              "kind": "reject",
+              "label": "让他摘了再去问别人",
+              "feedback": "先叫住他。找大人时，蘑菇留在原地。"
+            }
+          ]
+        },
+        {
+          "title": "如果已经尝过",
+          "speaker": "left",
+          "speaker_name": "小远",
+          "instruction": "万一我已经尝了一口，现在还没觉得难受呢？",
+          "background": "res://assets/mushroom_trail/help.webp",
+          "reply_speaker": "right",
+          "reply_name": "妈妈",
+          "controls": [
+            {
+              "id": "wait_for_pain",
+              "kind": "reject",
+              "label": "等肚子疼了再说",
+              "feedback": "有些中毒症状要过一阵才出现。现在就告诉我。"
+            },
+            {
+              "id": "keep_quiet",
+              "kind": "reject",
+              "label": "只有一小口，先不告诉大人",
+              "feedback": "只尝一口也可能中毒。把吃了什么、什么时候吃的告诉大人。"
+            },
+            {
+              "id": "tell_an_adult",
+              "kind": "advance",
+              "label": "马上告诉大人，尽快去医院",
+              "feedback": "我这就带你去医院。见了医生，咱们把经过说清楚。"
+            }
+          ]
+        },
+        {
+          "title": "向医生说明经过",
+          "speaker": "left",
+          "speaker_name": "小远",
+          "instruction": "见了医生，我该先说什么？",
+          "background": "res://assets/mushroom_trail/help.webp",
+          "reply_speaker": "right",
+          "reply_name": "妈妈",
+          "controls": [
+            {
+              "id": "describe_only_discomfort",
+              "kind": "reject",
+              "label": "只说现在难不难受",
+              "feedback": "还要说你吃过野蘑菇，是什么时候吃的。"
+            },
+            {
+              "id": "describe_food_and_time",
+              "kind": "advance",
+              "label": "说清吃了什么、什么时候吃的",
+              "feedback": "记得多少就说多少。医生问起来，咱们照实说。"
+            },
+            {
+              "id": "omit_unknown_mushroom",
+              "kind": "reject",
+              "label": "不知道蘑菇名字，就先不提",
+              "feedback": "名字说不上来，也要告诉医生你吃的是野蘑菇。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

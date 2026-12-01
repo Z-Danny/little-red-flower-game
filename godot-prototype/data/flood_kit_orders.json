@@ -1,0 +1,71 @@
+{
+  "task": "提前备好汛期物资，把需要的物品分装进三个袋子。",
+  "play_type": "物资挑选 · 分类装包",
+  "result": "应急包备好了",
+  "complete_notice": "应急包备齐了。",
+  "finish_button": "确认备齐",
+  "unit": "件",
+  "time_limit_seconds": 50,
+  "summary": "收到转移通知就及时撤离。平时按家人需要备好应急包。",
+  "slot_limit": 3,
+  "completion_cue": "bag-complete",
+  "orders": [
+    {
+      "id": "supplies",
+      "name": "饮水食品袋",
+      "target_amount": 3,
+      "clue": "备好瓶装饮用水，再选两件即食食品。",
+      "required": ["water"]
+    },
+    {
+      "id": "signal",
+      "name": "照明联络袋",
+      "target_amount": 3,
+      "clue": "备好收音机、救生哨，再选一件照明用品。",
+      "required": ["radio", "whistle"]
+    },
+    {
+      "id": "care",
+      "name": "随身保障袋",
+      "target_amount": 3,
+      "clue": "备好雨衣、急救包，再选一件随身用品。",
+      "required": ["first_aid", "raincoat"]
+    }
+  ],
+  "foods": [
+    {"id": "water", "name": "瓶装饮用水", "amount": 1, "storage": "supplies", "storage_label": "饮水食品", "hint": "密封瓶装饮用水可放进饮水食品袋。", "asset": "res://assets/configured_runner/art/levels/transcript-v1/water.png"},
+    {"id": "tv-remote", "name": "电视遥控器", "amount": 1, "storage": "distractor", "storage_label": "留在家里", "hint": "遥控器只能操作电视，接收应急广播要用收音机。", "asset": "res://assets/configured_runner/art/levels/flood-kit-distractors/tv-remote.png"},
+    {"id": "headlamp", "name": "头灯", "amount": 1, "storage": "signal", "storage_label": "照明联络", "hint": "头灯可以在停电时照明，还能腾出双手。", "asset": "res://assets/configured_runner/art/levels/flood-kit-order/headlamp.webp"},
+    {"id": "raincoat", "name": "雨衣", "amount": 1, "storage": "care", "storage_label": "随身保障", "hint": "雨衣可以挡雨，穿着时双手能空出来。", "asset": "res://assets/configured_runner/art/levels/flood-kit-order/raincoat.webp"},
+
+    {"id": "radio", "name": "收音机", "amount": 1, "storage": "signal", "storage_label": "照明联络", "hint": "这台便携收音机可以接收应急广播。", "asset": "res://assets/configured_runner/art/levels/transcript-v1/radio.png"},
+    {"id": "energy_bar", "name": "能量棒", "amount": 1, "storage": "supplies", "storage_label": "饮水食品", "hint": "独立包装的能量棒便于携带，拆开就能吃。", "asset": "res://assets/configured_runner/art/levels/flood-kit-order/energy_bar.webp"},
+    {"id": "waterproof_pouch", "name": "防水收纳袋", "amount": 1, "storage": "care", "storage_label": "随身保障", "hint": "防水收纳袋可以保护证件和应急联系卡。", "asset": "res://assets/configured_runner/art/levels/flood-kit-order/waterproof_pouch.webp"},
+    {"id": "ceramic-ornament", "name": "陶瓷摆件", "amount": 1, "storage": "distractor", "storage_label": "留在家里", "hint": "陶瓷摆件容易摔碎，留在家里即可。", "asset": "res://assets/configured_runner/art/levels/flood-kit-distractors/ceramic-ornament.png"},
+
+    {"id": "food", "name": "即食食品", "amount": 1, "storage": "supplies", "storage_label": "饮水食品", "hint": "这包食品拆开就能吃，适合提前备好。", "asset": "res://assets/configured_runner/art/levels/transcript-v1/food.png"},
+    {"id": "first_aid", "name": "急救包", "amount": 1, "storage": "care", "storage_label": "随身保障", "hint": "急救包可装纱布、绷带等基础用品。", "asset": "res://assets/configured_runner/art/levels/flood-kit-order/first_aid.webp"},
+    {"id": "toy_car", "name": "玩具车", "amount": 1, "storage": "distractor", "storage_label": "留在家里", "hint": "把玩具车留在家里，腾出位置装应急用品。", "asset": "res://assets/configured_runner/art/levels/flood-kit-order/toy_car.webp"},
+    {"id": "whistle", "name": "救生哨", "amount": 1, "storage": "signal", "storage_label": "照明联络", "hint": "需要求救时，可用救生哨发出信号。", "asset": "res://assets/configured_runner/art/levels/transcript-v1/whistle.png"},
+
+    {"id": "gloves", "name": "防护手套", "amount": 1, "storage": "care", "storage_label": "随身保障", "hint": "防护手套可以保护双手。", "asset": "res://assets/configured_runner/art/levels/flood-kit-order/gloves.webp"},
+    {"id": "torch", "name": "手电筒", "amount": 1, "storage": "signal", "storage_label": "照明联络", "hint": "停电时，手电筒可以照亮脚下。", "asset": "res://assets/configured_runner/art/levels/transcript-v1/torch.png"},
+    {"id": "canned_food", "name": "即食罐头", "amount": 1, "storage": "supplies", "storage_label": "饮水食品", "hint": "这盒拉环罐头开罐即食，储备时记得核对保质期。", "asset": "res://assets/configured_runner/art/levels/flood-kit-order/canned_food.webp"},
+    {"id": "mug", "name": "马克杯", "amount": 1, "storage": "distractor", "storage_label": "留在家里", "hint": "空杯子里没有饮用水。应急包里要备密封瓶装水。", "asset": "res://assets/configured_runner/art/levels/flood-kit-order/mug.webp"},
+
+    {"id": "spare_batteries", "name": "备用电池", "amount": 1, "storage": "care", "storage_label": "随身保障", "hint": "型号合适的备用电池可以给手电筒或收音机换电。", "asset": "res://assets/configured_runner/art/levels/flood-kit-order/spare_batteries.webp"},
+    {"id": "meds", "name": "随身药盒", "amount": 1, "storage": "care", "storage_label": "随身保障", "hint": "请大人按家人的需要，提前备齐平时要用的药。", "asset": "res://assets/configured_runner/art/levels/flood-kit-order/meds.webp"},
+    {"id": "power_bank", "name": "充电宝", "amount": 1, "storage": "care", "storage_label": "随身保障", "hint": "平时把充电宝充好电，停电时可给手机补电。", "asset": "res://assets/configured_runner/art/levels/flood-kit-order/power_bank.webp"},
+
+    {"id": "emergency_biscuits", "name": "独立包装饼干", "amount": 1, "storage": "supplies", "storage_label": "饮水食品", "hint": "密封包装的饼干便于保存和携带，出发前可提前备好。", "asset": "res://assets/configured_runner/art/levels/flood-kit-order/emergency_biscuits.webp"},
+    {"id": "glow_sticks", "name": "应急荧光棒", "amount": 1, "storage": "signal", "storage_label": "照明联络", "hint": "停电时可以用应急荧光棒提供微光，标示自己所在的位置。", "asset": "res://assets/configured_runner/art/levels/flood-kit-order/glow_sticks.webp"},
+    {"id": "travel_towel", "name": "便携毛巾", "amount": 1, "storage": "care", "storage_label": "随身保障", "hint": "便携毛巾可以擦干雨水，平时可装在防水袋里备着。", "asset": "res://assets/configured_runner/art/levels/flood-kit-order/travel_towel.webp"},
+    {"id": "game_controller", "name": "游戏手柄", "amount": 1, "storage": "distractor", "storage_label": "留在家里", "hint": "游戏手柄留在家里，把包里的空间留给应急用品。", "asset": "res://assets/configured_runner/art/levels/flood-kit-order/game_controller.webp"},
+    {"id": "photo_frame", "name": "木质相框", "amount": 1, "storage": "distractor", "storage_label": "留在家里", "hint": "相框容易磕坏，收到转移通知时不用回去拿它。", "asset": "res://assets/configured_runner/art/levels/flood-kit-order/photo_frame.webp"},
+    {"id": "reed_diffuser", "name": "香薰瓶", "amount": 1, "storage": "distractor", "storage_label": "留在家里", "hint": "香薰瓶是易碎的家居用品，留在家里就好。", "asset": "res://assets/configured_runner/art/levels/flood-kit-order/reed_diffuser.webp"}
+  ],
+  "source": {
+    "publisher": "中华人民共和国应急管理部",
+    "url": "https://www.mem.gov.cn/kp/shaq/202011/t20201129_372149.shtml"
+  }
+}
