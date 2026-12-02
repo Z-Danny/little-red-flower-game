@@ -5,18 +5,14 @@
 - 编辑入口为 `project.godot`。提交场景、脚本、素材、资源导入配置和工具；不提交 `.godot/`、导出包、实际 AppID、本机预览地址或任何凭据。
 - 保留仓库根目录 `AGENTS.md` 的关卡规则和浏览器验收要求。Godot 回归先运行 `tests/`；改 Web 导出再核对实际 HTML/WASM，微信运行环境单独验证。
 
-## 微信正式版分支（2026-12-01 起）
+## 微信正式版分支与合成预览（2026-12-02 起）
 
-- 要发布到微信小游戏的修改都提交到 `wechat-release`。`competition-web-source` 停在 `5f17212`「51 关草率制作」，作为试错阶段的存档，不再往上提交。
-- 所有改关对话共用主工程 `~/dannyprojects/aigame/go-out-competition-editor` 和同一个工作台 `http://127.0.0.1:8787/`，Denny 在这一个工作台看全部对话的改动。Paseo 可以照常给每个对话新建 worktree（起点选 `wechat-release`），worktree 只作对话的落脚点，改动一律做进主工程的草稿；主工程保持在 `wechat-release`，不切分支。
-- 改动照旧做成草稿，运行 `review.mjs build` 后请 Denny 在 8787 试玩。build 会带上其他对话的草稿，预览坏了先确认是不是自己的改动造成的，别人的改动不撤、不覆盖。
-- 记下本对话改过的每个文件。Denny 说这项可以后：在工作台写回（写回是整批的，会带上其他对话的草稿，这没关系），然后只提交本对话的文件，用 `git commit -m "…" -- 文件1 文件2…` 列明路径，不用 `git add -A`，再推送 `origin wechat-release`。提交和推送不再另问 Denny。别的对话写回后留在工作区、尚未提交的文件，不要顺手提交。
-- 共用文件（如 `data/page_layout_overrides.json`、`data/map_positions.json`、`project.godot`、首页和地图公共脚本）改前先看 `git diff` 有没有别人的未提交改动；有就只改自己那几行，提交时用 `git add -p` 只暂存自己的部分。
-- Denny 不要某项改动时，由做这项的对话撤回自己的文件，不动别人的。
-
-## 魔搭参赛版的逐关审阅
-
-- Denny 要在关卡工作台审阅的修改先做成草稿。布局走 `tools/layout-editor/review.mjs layout-read/layout`，场景、判定、玩法和素材在 `.layout-editor-review/project/` 修改，再运行 `review.mjs build`。
-- 工作台在同一网页直达关卡。Denny 试玩确认后，在网页上写入正式工程。Agent 交付待审草稿时记录关卡名、页 ID 和所改文件。操作入口见 [README](README.md#关卡工作台)。
+- 要发布到微信小游戏的修改都进 `wechat-release`。`competition-web-source` 停在 `5f17212`「51 关草率制作」，作为试错阶段存档，不再往上提交。
+- 每个改关对话在 Paseo 分配的 worktree 里改（起点 `wechat-release`），只改自己的 worktree，不改主工程 `~/dannyprojects/aigame/go-out-competition-editor`。主工程保持在 `wechat-release`，只用来合并和跑工作台。
+- 改完运行 `node godot-prototype/tools/layout-editor/review.mjs build`（在 worktree 里运行也会指向主工程）。它把 `wechat-release` 和所有 worktree 的当前状态（含未提交改动）拼成一份，导出到 8787。不需要先 commit。然后请 Denny 在 `http://127.0.0.1:8787/` 刷新试玩。
+- 工作台右侧「合成预览」列出已拼入的对话。和别的对话改到同一处时，本对话会显示「暂未拼入」和冲突文件；先同步最新 `wechat-release`（`git merge wechat-release`）并解决冲突，或请 Denny 决定保留哪一版。
+- 布局（位置、字号等）直接改本 worktree 的 `data/page_layout_overrides.json`。工作台只用来试玩，不再保存草稿、不再写回，`.layout-editor-review/` 已停用。
+- Denny 确认后，提交和合并由 Denny 在 Paseo 点，或由 Denny 在对话里说「可以」后 Agent 代做：在 worktree 里 commit，压缩合并进 `wechat-release`，推送 `origin wechat-release`，再告诉 Denny 可以归档。只 commit 不合并就归档，改动会留在对话分支上，不进正式版。
+- 合并后本对话的改动已在 `wechat-release` 里，合成预览会自动跳过该 worktree。
 
 - 游戏或工作台弹窗有新增、改名、改样式、改位置、改触发或删除时，同一批更新 `tools/layout-editor/popup-catalog.json`。外观变更后用实际导出更新对应截图和草稿编号，暂未复拍时移除旧截图的目录引用及文件。删除弹窗时同时移除目录项和截图。交付前运行 `node godot-prototype/tools/layout-editor/check-popup-catalog.mjs`，并打开工作台「弹窗目录」核对。

@@ -28,9 +28,9 @@ git clone --branch godot-mini-game https://github.com/Z-Danny/little-red-flower-
 
 Mac 上双击仓库根目录的「打开关卡编辑器.command」。浏览器会打开 `http://127.0.0.1:8787/`，关闭启动用的终端窗口即可停服务。其他系统可以在仓库根目录运行 `node godot-prototype/tools/layout-editor/server.mjs`。
 
-- 左侧按岛屿或名称选关，关卡名称下方显示美术风格和主要玩法。选「试玩本关」会重新进入当前关卡，载入已经准备好的最新草稿。上方菜单直达关内、开场、成功结算、失败结算或岛内地图。
-- 选「编辑」后，在画面上点选、拖动，或在右侧列表选重叠元素。右侧能调整位置、宽高、色调、文案和字体，也能隐藏可单独控制的装饰元素。对应字段按元素类型启用。
-- 「存为草稿」只保存暂存版本。带着尚未存档的修改点击「试玩本关」或切页时，工作台会先暂存同一页。确认后从右上「待确认改动」写入当前关卡布局或审查并写入一批源码。若正式文件已在其他地方被改过，先核对差异再应用。
+- 左侧按岛屿或名称选关，关卡名称下方显示美术风格和主要玩法。选「试玩本关」会重新进入当前关卡，载入最新的合成预览。上方菜单直达关内、开场、成功结算、失败结算或岛内地图。
+- 工作台只用来试玩。预览是「合成预览」：`wechat-release` 加上所有 worktree 的当前状态（含未提交改动）拼成一份，放在 `.layout-editor-preview/`，随时可删，刷新会重建。右侧列出已拼入的对话和冲突。
+- 工作台每 5 秒检查一次；拼合结果有变化就在后台重建（增量约 20 秒），完成后点「试玩本关」载入。
 
 #### 弹窗目录
 
@@ -42,32 +42,23 @@ Mac 上双击仓库根目录的「打开关卡编辑器.command」。浏览器�
 node godot-prototype/tools/layout-editor/check-popup-catalog.mjs
 ```
 
-#### Agent 草稿
+#### 合成预览
 
-从仓库根目录运行。布局草稿使用当前页面 ID 和元素路径，右侧属性栏可查看路径。常见页面 ID 如 `runner/campus-rain-check-v1`、`intro/campus-rain-check-v1`。
-
-```sh
-node godot-prototype/tools/layout-editor/review.mjs layout-read intro/campus-rain-check-v1
-node godot-prototype/tools/layout-editor/review.mjs layout intro/campus-rain-check-v1 /path/to/page.json
-```
-
-布局文件包含单页的元素，例如 `{"Card/Start":{"offset":{"x":16,"y":-8},"font_size":30}}`。先读取已有草稿，再把修改合进去。点「试玩本关」或切到对应页面即可读取，布局无需重新导出。
-
-玩法、道具位置、判定区、素材和脚本等改动在草稿工程里做。首次运行 `init` 后，编辑 `godot-prototype/.layout-editor-review/project/` 里的文件，使用原有各类关卡配置和校验方法。随后运行 `build`，在浏览器点「试玩本关」载入新版。浏览器会留在工作台并直达所选关卡。
+各对话在自己的 worktree 里改，改完运行下面的命令（在任何 worktree 里运行都指向主工程的那一份预览）：
 
 ```sh
-node godot-prototype/tools/layout-editor/review.mjs init
-node godot-prototype/tools/layout-editor/review.mjs build
-node godot-prototype/tools/layout-editor/review.mjs status
+node godot-prototype/tools/layout-editor/review.mjs build      # 拼合并导出，没变化时直接跳过
+node godot-prototype/tools/layout-editor/review.mjs build --force
+node godot-prototype/tools/layout-editor/review.mjs status     # 查看拼入的对话、冲突和是否需要重建
 ```
 
-构建用 Godot 4.6.2 和相同版本的 Web 发布模板。Mac 上优先使用 `~/Applications/Godot-4.6.2/Godot.app`，其他位置可用 `GODOT_BIN` 指定。共享文件会影响引用它的关卡，确认框会列出本批源码文件。需要移除的文件单独确认并按本机回收站约定处理。
+两个对话改到同一处时，后拼的那个会被跳过并列出冲突文件。合并进 `wechat-release` 的分支会自动跳过。构建用 Godot 4.6.2 和相同版本的 Web 发布模板，Mac 上优先使用 `~/Applications/Godot-4.6.2/Godot.app`，其他位置可用 `GODOT_BIN` 指定。布局直接改 `data/page_layout_overrides.json`。
 
 #### 工作台基础预览
 
-新增关卡或修改画风、玩法后，核对 `tools/layout-editor/export-catalog.gd` 的标签。草稿构建会一并导出关卡清单。
+新增关卡或修改画风、玩法后，核对 `tools/layout-editor/export-catalog.gd` 的标签。合成预览会一并导出关卡清单。
 
-更新工作台自己的 Godot 脚本后，重建下列基础预览。日常改关走上述草稿流程。
+更新工作台自己的 Godot 脚本后，重建下列基础预览。日常改关走上述合成预览。
 
 ```sh
 mkdir -p godot-prototype/.layout-editor-web

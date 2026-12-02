@@ -184,24 +184,30 @@ function pagesInScope() {
 
 function renderReview() {
   $("current-confirmed").hidden = !confirmedLevels.has(levelId);
-  const layoutCount = stagedPages().length;
-  const sourceCount = review.sourceChanges?.length ?? 0;
-  const inScope = pagesInScope();
+  const preview = review.preview || {};
+  const sources = preview.sources || [];
+  const conflicts = preview.conflicts || [];
   const latestBuild = review.buildRevision || null;
-  const conflict = (review.layoutConflicts || []).some(value => inScope.includes(typeof value === "string" ? value : value.pageId));
-  $("draft-count").textContent = String(layoutCount + sourceCount);
+  $("draft-count").textContent = String(sources.length);
   const parts = [];
-  if (confirmedLevels.has("T62")) parts.push("T62 · 共用暂停弹窗已确认。");
-  if (layoutCount) parts.push(inScope.length ? `本关或当前页面有 ${inScope.length} 页布局待确认。` : `其他页面有 ${layoutCount} 页布局待确认。`);
-  if (sourceCount) parts.push(latestBuild === mountedBuild ? `${sourceCount} 个源码文件待确认。` : "Agent 已准备了新预览。点「试玩本关」载入。");
-  if (conflict) parts.push("正式布局已变更，请让 Agent 合并冲突后再写入。");
-  $("review-summary").textContent = parts.join(" ") || "试玩时会加载 Agent 最新准备的草稿。";
-  $("apply-layout").hidden = !inScope.length;
-  $("apply-layout").disabled = conflict || busy;
-  $("apply-layout").textContent = levelId ? "写入本关布局" : "写入当前页布局";
-  $("apply-source").hidden = !sourceCount;
-  $("apply-source").disabled = latestBuild !== mountedBuild || !commands || busy;
+  const names = sources.map(item => `${item.name}${item.uncommitted ? "（未提交）" : ""}`);
+  parts.push(names.length
+    ? `正在展示 ${preview.releaseBranch || "wechat-release"} + ${names.length} 个对话：${names.join("、")}。`
+    : `正在展示 ${preview.releaseBranch || "wechat-release"}，暂无对话改动。`);
+  for (const item of conflicts) {
+    parts.push(`${item.name} 与其他对话改到同一处（${(item.conflictFiles || []).join("、")}），暂未拼入。`);
+  }
+  if (preview.error) parts.push(`上次合成失败：${preview.error}`);
+  if (preview.building) parts.push("正在合成新预览，约半分钟。");
+  else if (latestBuild && latestBuild !== mountedBuild && mountedBuild !== undefined) parts.push("新预览已就绪，点「试玩本关」载入。");
+  $("review-summary").textContent = parts.join(" ");
+  $("apply-layout").hidden = true;
+  $("apply-source").hidden = true;
 }
+
+setInterval(() => {
+  if (!previewOnly && document.visibilityState === "visible") readReview().catch(() => {});
+}, 5000);
 
 function command(name, data = {}) {
   commands?.inspect?.(name, JSON.stringify(data));
@@ -259,12 +265,13 @@ function updateMode(value) {
   editing = value;
   edit.setAttribute("aria-pressed", String(value));
   $("edit-controls").hidden = !editing;
-  $("edit-hint").textContent = editing ? "点选或拖动画面，也可从列表选择元素。" : "正在试玩。点「编辑」调整画面。";
+  $("edit-hint").textContent = "工作台只用来试玩。要改画面，在 Paseo 新开对话说明即可。";
+  $("save-draft").hidden = true;
   updateButtons();
 }
 
 function updateButtons() {
-  edit.disabled = previewOnly || !commands;
+  edit.disabled = true; // 工作台只用来试玩，改动在各对话的 worktree 里做。
   play.disabled = !commands || !levelId;
   screen.disabled = !commands || !levelId;
   $("save-draft").disabled = !editing || !inspector.dirty || !commands;

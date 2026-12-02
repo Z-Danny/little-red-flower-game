@@ -3,8 +3,8 @@ import { createReadStream, lstatSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { basename, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { fail, getLayoutReview, isObject, resolveLayoutPages, saveLayoutPage } from "./review-layout.mjs";
-import { applySourceReview, getSourceReview, reviewExportRoot } from "./review-source.mjs";
+import { fail, isObject } from "./review-layout.mjs";
+import { getSourceReview, previewLayoutFile, reviewExportRoot, startBackgroundBuild } from "./review-source.mjs";
 
 const projectRoot = fileURLToPath(new URL("../../../", import.meta.url)).replace(/[\\/]$/, "");
 const gameRoot = join(projectRoot, "godot-prototype");
@@ -39,13 +39,21 @@ function json(res, status, body) {
   respond(res, status, "application/json; charset=utf-8", JSON.stringify(body));
 }
 
-function reviewResponse(layout = getLayoutReview(gameRoot)) {
-  const { document, layoutRevision, ...status } = layout;
-  return {
-    ok: true,
-    document,
-    status: { revision: layoutRevision, layoutRevision, ...status, ...getSourceReview(gameRoot) },
-  };
+let liveCache = { at: 0, value: null };
+
+// 工作台只用来试玩：状态里带上合成预览的来源和冲突；拼合结果变了就在后台重建。
+function previewStatus() {
+  const now = Date.now();
+  if (!liveCache.value || now - liveCache.at > 3000) {
+    const value = getSourceReview(gameRoot, { live: true });
+    if (value.preview.stale && !value.preview.building && startBackgroundBuild(gameRoot)) value.preview.building = true;
+    liveCache = { at: now, value };
+  }
+  return { draftPages: [], layoutConflicts: [], ...liveCache.value };
+}
+
+function layoutDocument() {
+  return JSON.parse(readFileSync(previewLayoutFile(gameRoot), "utf8"));
 }
 
 async function readBody(req) {
@@ -127,20 +135,8 @@ const server = createServer(async (req, res) => {
     if (req.method === "POST") {
       if (req.headers.origin !== origin || req.headers["x-layout-token"] !== token ||
           req.headers["content-type"] !== "application/json") fail(403, "保存请求未授权。");
-      const body = await readBody(req);
-      let layout;
-      if (path === "/api/layout") {
-        layout = saveLayoutPage(gameRoot, body);
-      } else if (path === "/api/review/apply-layout" || path === "/api/review/discard-layout") {
-        layout = resolveLayoutPages(gameRoot, body, path.endsWith("/apply-layout"));
-      } else if (path === "/api/review/apply-source") {
-        layout = getLayoutReview(gameRoot);
-        applySourceReview(gameRoot, body.buildRevision);
-      } else {
-        fail(404, "页面不存在。");
-      }
-      json(res, 200, reviewResponse(layout));
-      return;
+      await readBody(req);
+      fail(410, "工作台只用来试玩，不再保存或写回。改动请在 Paseo 对话里提交并合并到 wechat-release。");
     }
     if (req.method !== "GET") fail(405, "请求方法不支持。");
     if (path === "/health") {
@@ -150,10 +146,9 @@ const server = createServer(async (req, res) => {
     } else if (path === "/favicon.ico") {
       res.writeHead(204).end();
     } else if (path === "/api/layout") {
-      const { document, status } = reviewResponse();
-      json(res, 200, { ok: true, document, ...(readOnly ? {} : { status }) });
+      json(res, 200, { ok: true, document: layoutDocument(), ...(readOnly ? {} : { status: previewStatus() }) });
     } else if (path === "/api/review") {
-      const status = readOnly ? { buildRevision: getSourceReview(gameRoot).buildRevision } : reviewResponse().status;
+      const status = readOnly ? { buildRevision: getSourceReview(gameRoot).buildRevision } : previewStatus();
       json(res, 200, { ok: true, status });
     } else if (path === "/api/review/session") {
       if (readOnly) fail(404, "页面不存在。");

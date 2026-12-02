@@ -6,8 +6,7 @@ import { validKey } from "./review-layout.mjs";
 export function checkPopupCatalog(gameRoot) {
   const tools = join(gameRoot, "tools", "layout-editor");
   const shots = join(tools, "popup-screenshots");
-  const draft = join(gameRoot, ".layout-editor-review", "project");
-  const gameSources = existsSync(draft) ? draft : gameRoot;
+  const gameSources = gameRoot;
   const entries = JSON.parse(readFileSync(join(tools, "popup-catalog.json"), "utf8"));
   const ids = new Set();
   const expectedShots = new Set();

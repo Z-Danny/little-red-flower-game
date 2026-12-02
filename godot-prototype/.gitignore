@@ -4,6 +4,7 @@
 /exports/
 /.layout-editor-web/
 /.layout-editor-review/
+/.layout-editor-preview/
 /data/page_layout_overrides.json.lock/
 *.pck
 *.wasm
