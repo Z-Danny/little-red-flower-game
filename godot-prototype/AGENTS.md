@@ -12,7 +12,8 @@
 - 改完运行 `node godot-prototype/tools/layout-editor/review.mjs build`（在 worktree 里运行也会指向主工程）。它把 `wechat-release` 和所有 worktree 的当前状态（含未提交改动）拼成一份，导出到 8787。不需要先 commit。然后请 Denny 在 `http://127.0.0.1:8787/` 刷新试玩。
 - 工作台右侧「合成预览」列出已拼入的对话。和别的对话改到同一处时，本对话会显示「暂未拼入」和冲突文件；先同步最新 `wechat-release`（`git merge wechat-release`）并解决冲突，或请 Denny 决定保留哪一版。
 - 布局（位置、字号等）直接改本 worktree 的 `data/page_layout_overrides.json`。工作台只用来试玩，不再保存草稿、不再写回，`.layout-editor-review/` 已停用。
-- Denny 确认后，提交和合并由 Denny 在 Paseo 点，或由 Denny 在对话里说「可以」后 Agent 代做：在 worktree 里 commit，压缩合并进 `wechat-release`，推送 `origin wechat-release`，再告诉 Denny 可以归档。只 commit 不合并就归档，改动会留在对话分支上，不进正式版。
+- Denny 确认后的提交和合并，由 Denny 在 Paseo 右上角点：commit → 「本地 merge」（合进 `wechat-release`）→ 归档；或 Denny 在对话里说「可以」后由 Agent 代做同样的步骤。`wechat-release` 上一有新提交，仓库的 post-commit / post-merge 钩子就在后台推送到 GitHub，不用手动 push。只 commit 不 merge 就归档，改动会留在对话分支上，不进正式版。
+- 对话进行中想拿到别人已合并的改动，点 Paseo 右上角「从 wechat-release 更新」。
 - 合并后本对话的改动已在 `wechat-release` 里，合成预览会自动跳过该 worktree。
 
 - 游戏或工作台弹窗有新增、改名、改样式、改位置、改触发或删除时，同一批更新 `tools/layout-editor/popup-catalog.json`。外观变更后用实际导出更新对应截图和草稿编号，暂未复拍时移除旧截图的目录引用及文件。删除弹窗时同时移除目录项和截图。交付前运行 `node godot-prototype/tools/layout-editor/check-popup-catalog.mjs`，并打开工作台「弹窗目录」核对。

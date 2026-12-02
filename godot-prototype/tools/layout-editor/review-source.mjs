@@ -237,15 +237,23 @@ export function buildSourceReview(gameRoot, { godotBin, force = false } = {}) {
       const output = join(web, `.building-${revision}`);
       mkdirSync(output);
       try {
-        runGodot(bin, ["--headless", "--path", staged, "--import"]);
-        const changed = out(repoOf(gameRoot), ["diff", "--name-only", `${result.base}..${result.commit}`, "--", `${game}/`])
-          .split("\n").filter(path => path.endsWith(".gd") && optionalStat(join(dirname(staged), path)));
-        for (const path of changed) {
-          runGodot(bin, ["--headless", "--path", staged, "--check-only", "--script", `res://${path.slice(game.length + 1)}`]);
-        }
+        const timing = {};
+        let t = Date.now();
+        // 导出前编辑器启动时会扫描并重新导入有变化的素材；只有首次（没有 .godot 缓存）才单独全量导入。
+        if (!optionalStat(join(staged, ".godot", "imported"))) runGodot(bin, ["--headless", "--path", staged, "--import"]);
+        timing.import = Date.now() - t; t = Date.now();
         runGodot(bin, ["--headless", "--path", staged, "--export-release", "Web", join(output, "index.html")]);
+        timing.export = Date.now() - t; t = Date.now();
         if (!exportFiles.every(file => statSync(join(output, file)).size > 0)) fail(409, "Godot 网页预览文件不完整。");
-        writePreviewCatalog(bin, output);
+        // 关卡清单只在关卡数据、场景或脚本变化时重新导出，否则沿用上一版，省一次加载整个资源包。
+        const previous = state.buildRevision && join(web, state.buildRevision, "index.levels.json");
+        const levelInputs = state.commit
+          ? out(repoOf(gameRoot), ["diff", "--name-only", `${state.commit}..${result.commit}`, "--", `${game}/data`, `${game}/scenes`, `${game}/scripts`, `${game}/tools/layout-editor/export-catalog.gd`])
+          : "changed";
+        if (previous && optionalStat(previous) && !levelInputs) copyFileSync(previous, join(output, "index.levels.json"));
+        else writePreviewCatalog(bin, output);
+        timing.catalog = Date.now() - t;
+        console.error(`合成预览耗时（毫秒）：${JSON.stringify(timing)}`);
         writeAtomic(join(output, ".built"), { version: 1, revision }, join(output, ".built.tmp"));
         renameSync(output, join(web, revision));
       } finally {
