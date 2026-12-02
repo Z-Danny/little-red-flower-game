@@ -8,7 +8,7 @@
 ## 微信正式版分支（2026-12-01 起）
 
 - 要发布到微信小游戏的修改都提交到 `wechat-release`。`competition-web-source` 停在 `5f17212`「51 关草率制作」，作为试错阶段的存档，不再往上提交。
-- 所有改关对话共用主工程 `~/dannyprojects/aigame/go-out-competition-editor` 和同一个工作台 `http://127.0.0.1:8787/`，Denny 在这一个工作台看全部对话的改动。不新建 worktree；Paseo 分配了 worktree 也回主工程改，主工程保持在 `wechat-release`，不切分支。
+- 所有改关对话共用主工程 `~/dannyprojects/aigame/go-out-competition-editor` 和同一个工作台 `http://127.0.0.1:8787/`，Denny 在这一个工作台看全部对话的改动。Paseo 可以照常给每个对话新建 worktree（起点选 `wechat-release`），worktree 只作对话的落脚点，改动一律做进主工程的草稿；主工程保持在 `wechat-release`，不切分支。
 - 改动照旧做成草稿，运行 `review.mjs build` 后请 Denny 在 8787 试玩。build 会带上其他对话的草稿，预览坏了先确认是不是自己的改动造成的，别人的改动不撤、不覆盖。
 - 记下本对话改过的每个文件。Denny 说这项可以后：在工作台写回（写回是整批的，会带上其他对话的草稿，这没关系），然后只提交本对话的文件，用 `git commit -m "…" -- 文件1 文件2…` 列明路径，不用 `git add -A`，再推送 `origin wechat-release`。提交和推送不再另问 Denny。别的对话写回后留在工作区、尚未提交的文件，不要顺手提交。
 - 共用文件（如 `data/page_layout_overrides.json`、`data/map_positions.json`、`project.godot`、首页和地图公共脚本）改前先看 `git diff` 有没有别人的未提交改动；有就只改自己那几行，提交时用 `git add -p` 只暂存自己的部分。
